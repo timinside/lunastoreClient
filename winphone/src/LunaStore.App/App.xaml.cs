@@ -1,0 +1,58 @@
+using LunaStore.App.Services;
+using LunaStore.Core;
+using Windows.ApplicationModel.Activation;
+using Windows.Globalization;
+using Windows.UI.Core;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+
+namespace LunaStore.App
+{
+    sealed partial class App : Application
+    {
+        public static LunaStoreClient Client { get; private set; }
+
+        public static Downloader Downloader { get; private set; }
+
+        public static Frame RootFrame { get; private set; }
+
+        public App()
+        {
+            if (!string.IsNullOrEmpty(Settings.Language))
+            {
+                ApplicationLanguages.PrimaryLanguageOverride = Settings.Language;
+            }
+
+            InitializeComponent();
+            Client = new LunaStoreClient(new VaultTokenStore());
+            Downloader = new Downloader();
+        }
+
+        protected override void OnLaunched(LaunchActivatedEventArgs e)
+        {
+            RootFrame = Window.Current.Content as Frame;
+            if (RootFrame == null)
+            {
+                RootFrame = new Frame();
+                Window.Current.Content = RootFrame;
+            }
+
+            if (!e.PrelaunchActivated && RootFrame.Content == null)
+            {
+                RootFrame.Navigate(typeof(MainPage), e.Arguments);
+            }
+
+            SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
+            Window.Current.Activate();
+        }
+
+        void OnBackRequested(object sender, BackRequestedEventArgs e)
+        {
+            if (RootFrame != null && RootFrame.CanGoBack)
+            {
+                RootFrame.GoBack();
+                e.Handled = true;
+            }
+        }
+    }
+}

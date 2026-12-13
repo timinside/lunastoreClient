@@ -1,0 +1,115 @@
+<Page
+    x:Class="LunaStore.App.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required">
+    <Page.Resources>
+        <DataTemplate x:Key="AppTemplate">
+            <Grid Style="{StaticResource CardStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Width="48" Height="48" Source="{Binding IconUrl}" Stretch="Uniform" />
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="CollectionTemplate">
+            <Grid Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock Text="{Binding ItemsCount}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Padding="12,8">
+            <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:Name="PlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
+        </StackPanel>
+
+        <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem x:Uid="CatalogTab">
+                <Grid>
+                    <ListView x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" />
+                    <TextBlock x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <ProgressRing x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
+                </Grid>
+            </PivotItem>
+
+            <PivotItem x:Uid="SearchTab">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="12,8">
+                        <TextBox x:Uid="SearchBox" x:Name="SearchInput" MinWidth="220" KeyDown="SearchInput_KeyDown" />
+                        <Button x:Uid="SearchButton" Margin="8,0,0,0" Click="Search_Click" />
+                    </StackPanel>
+                    <ListView Grid.Row="1" x:Name="SearchList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" />
+                    <TextBlock Grid.Row="1" x:Name="SearchEmpty" x:Uid="SearchEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                </Grid>
+            </PivotItem>
+
+            <PivotItem x:Uid="CollectionsTab">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="12,8">
+                        <Button x:Name="CollectionsBack" Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Visibility="Collapsed" Click="CollectionsBack_Click" />
+                        <TextBlock x:Name="CollectionsTitle" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ListView Grid.Row="1" x:Name="CollectionsList" IsItemClickEnabled="True" ItemClick="OnCollectionClick" ItemTemplate="{StaticResource AppTemplate}" />
+                    <TextBlock Grid.Row="1" x:Name="CollectionsEmpty" x:Uid="CollectionsEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                </Grid>
+            </PivotItem>
+
+            <PivotItem x:Uid="ProfileTab">
+                <ScrollViewer>
+                    <StackPanel Margin="12,8" Spacing="8">
+                        <StackPanel x:Name="SignedOut" Spacing="8">
+                            <TextBlock x:Uid="ProfileGuest" TextWrapping="Wrap" />
+                            <TextBox x:Uid="UsernameBox" x:Name="LoginUser" />
+                            <PasswordBox x:Uid="PasswordBox" x:Name="LoginPassword" />
+                            <TextBox x:Uid="TotpBox" x:Name="LoginTotp" />
+                            <Button x:Uid="LoginButton" HorizontalAlignment="Left" Click="Login_Click" />
+                        </StackPanel>
+                        <StackPanel x:Name="SignedIn" Spacing="8" Visibility="Collapsed">
+                            <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBlock x:Uid="NotificationsLabel" x:Name="NotificationCount" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" />
+                                <Button x:Uid="LogoutButton" Click="Logout_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock x:Name="ProfileStatus" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
+
+            <PivotItem x:Uid="SettingsTab">
+                <ScrollViewer>
+                    <StackPanel Margin="12,8" Spacing="8">
+                        <TextBlock x:Uid="LanguageLabel" />
+                        <ComboBox x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged" />
+                        <TextBlock x:Uid="RestartHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="AboutText" Margin="0,24,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
+        </Pivot>
+    </Grid>
+</Page>

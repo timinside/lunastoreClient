@@ -1,0 +1,132 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using LunaStore.App.Services;
+using LunaStore.Core.Models;
+using Windows.UI.Xaml.Media.Imaging;
+using Windows.System;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Navigation;
+
+namespace LunaStore.App
+{
+    public sealed partial class AppDetailPage : Page
+    {
+        const string PhonePlatform = "windows_10_mobile";
+
+        V3Application _app;
+        V3Distribution _distribution;
+
+        public AppDetailPage()
+        {
+            InitializeComponent();
+        }
+
+        protected override async void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+            if (e.Parameter is long id)
+            {
+                await LoadAsync(id);
+            }
+        }
+
+        async Task LoadAsync(long id)
+        {
+            try
+            {
+                _app = await App.Client.GetAppAsync(id);
+                Title.Text = _app.Title;
+                Author.Text = _app.User == null ? string.Empty : _app.User.Username;
+                Description.Text = _app.Description;
+                if (!string.IsNullOrEmpty(_app.IconUrl))
+                {
+                    Icon.Source = new BitmapImage(new Uri(_app.IconUrl));
+                }
+
+                var meta = new List<string>();
+                if (!string.IsNullOrEmpty(_app.Version))
+                {
+                    meta.Add(_app.Version);
+                }
+
+                if (_app.Price.HasValue)
+                {
+                    meta.Add(_app.Price.Value == 0 ? Strings.Get("FreeText") : _app.Price.Value.ToString());
+                }
+
+                meta.Add(Strings.Get("PlatformsText") + ": " + _app.Platforms.Count);
+                Meta.Text = string.Join("  ·  ", meta);
+
+                var compatible = _app.Platforms.Any(p => p.Code == PhonePlatform);
+                Compatibility.Text = compatible ? Strings.Get("CompatibleText") : Strings.Get("IncompatibleText");
+
+                var distributions = await App.Client.GetAppDistributionsAsync(id, 100);
+                _distribution = distributions.Results.FirstOrDefault(d => d.HasDownload && d.Platform != null && d.Platform.Code == PhonePlatform);
+
+                if (compatible && _distribution != null)
+                {
+                    Install.Visibility = Visibility.Visible;
+                }
+
+                if (compatible && _distribution == null)
+                {
+                    Status.Text = Strings.Get("NoFilesText");
+                }
+
+                var reviews = await App.Client.GetAppReviewsAsync(id);
+                ReviewList.ItemsSource = reviews.Results;
+                NoReviewsText.Visibility = reviews.Results.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            catch (Exception ex)
+            {
+                Status.Text = ex.Message;
+            }
+        }
+
+        async void Install_Click(object sender, RoutedEventArgs e)
+        {
+            if (_distribution == null)
+            {
+                return;
+            }
+
+            Install.IsEnabled = false;
+            Progress.Visibility = Visibility.Visible;
+            Progress.Value = 0;
+            Status.Text = Strings.Get("DownloadingText");
+            try
+            {
+                var progress = new Progress<double>(value => Progress.Value = value * 100);
+                var file = await App.Downloader.DownloadAsync(_distribution.Id, _app.Title, progress);
+                Status.Text = Strings.Get("SavedText") + " " + file.Path;
+                try
+                {
+                    await Launcher.LaunchFileAsync(file);
+                }
+                catch
+                {
+                }
+            }
+            catch (Exception ex)
+            {
+                Status.Text = ex.Message;
+            }
+            finally
+            {
+                Progress.Visibility = Visibility.Collapsed;
+                Install.IsEnabled = true;
+            }
+        }
+
+        void Back_Click(object sender, RoutedEventArgs e)
+        {
+            if (Frame.CanGoBack)
+            {
+                Frame.GoBack();
+            }
+        }
+    }
+}

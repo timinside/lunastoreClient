@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PlatformLabel.Text" xml:space="preserve"><value>Платформа</value></data>
+  <data name="CatalogTab.Header" xml:space="preserve"><value>Каталог</value></data>
+  <data name="CatalogEmpty.Text" xml:space="preserve"><value>Приложений нет</value></data>
+  <data name="SearchTab.Header" xml:space="preserve"><value>Поиск</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Название приложения</value></data>
+  <data name="SearchButton.Content" xml:space="preserve"><value>Найти</value></data>
+  <data name="SearchEmpty.Text" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="CollectionsTab.Header" xml:space="preserve"><value>Коллекции</value></data>
+  <data name="CollectionsEmpty.Text" xml:space="preserve"><value>Коллекций нет</value></data>
+  <data name="CollectionsSignIn" xml:space="preserve"><value>Войдите в профиль, чтобы открыть коллекции</value></data>
+  <data name="ProfileTab.Header" xml:space="preserve"><value>Профиль</value></data>
+  <data name="ProfileGuest.Text" xml:space="preserve"><value>Войдите, чтобы ставить лайки и собирать коллекции.</value></data>
+  <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Логин</value></data>
+  <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Пароль</value></data>
+  <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Код двухфакторной проверки</value></data>
+  <data name="LoginButton.Content" xml:space="preserve"><value>Войти</value></data>
+  <data name="LogoutButton.Content" xml:space="preserve"><value>Выйти</value></data>
+  <data name="RefreshButton.Content" xml:space="preserve"><value>Обновить</value></data>
+  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Непрочитанные уведомления</value></data>
+  <data name="SettingsTab.Header" xml:space="preserve"><value>Настройки</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>Язык интерфейса</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="LangRu" xml:space="preserve"><value>Русский</value></data>
+  <data name="LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>Смена языка применится после перезапуска приложения.</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>LunaStore для Windows 10 Mobile. Каталог приложений, сборки и загрузки LunaStore.</value></data>
+  <data name="LoginRequired" xml:space="preserve"><value>Укажите логин и пароль</value></data>
+  <data name="InstallButton.Content" xml:space="preserve"><value>Скачать</value></data>
+  <data name="ReviewsHeader.Text" xml:space="preserve"><value>Отзывы</value></data>
+  <data name="NoReviewsText.Text" xml:space="preserve"><value>Отзывов пока нет</value></data>
+  <data name="FreeText" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="PlatformsText" xml:space="preserve"><value>Платформы</value></data>
+  <data name="CompatibleText" xml:space="preserve"><value>Совместимо с этим телефоном</value></data>
+  <data name="IncompatibleText" xml:space="preserve"><value>Недоступно на этом телефоне</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>Для этого телефона файлов нет</value></data>
+  <data name="DownloadingText" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="SavedText" xml:space="preserve"><value>Файл сохранён:</value></data>
+</root>

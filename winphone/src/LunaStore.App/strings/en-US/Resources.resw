@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PlatformLabel.Text" xml:space="preserve"><value>Platform</value></data>
+  <data name="CatalogTab.Header" xml:space="preserve"><value>Catalog</value></data>
+  <data name="CatalogEmpty.Text" xml:space="preserve"><value>No applications</value></data>
+  <data name="SearchTab.Header" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Application name</value></data>
+  <data name="SearchButton.Content" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchEmpty.Text" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="CollectionsTab.Header" xml:space="preserve"><value>Collections</value></data>
+  <data name="CollectionsEmpty.Text" xml:space="preserve"><value>No collections</value></data>
+  <data name="CollectionsSignIn" xml:space="preserve"><value>Sign in to open your collections</value></data>
+  <data name="ProfileTab.Header" xml:space="preserve"><value>Profile</value></data>
+  <data name="ProfileGuest.Text" xml:space="preserve"><value>Sign in to like applications and build collections.</value></data>
+  <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Username</value></data>
+  <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Password</value></data>
+  <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Two-factor code</value></data>
+  <data name="LoginButton.Content" xml:space="preserve"><value>Sign in</value></data>
+  <data name="LogoutButton.Content" xml:space="preserve"><value>Sign out</value></data>
+  <data name="RefreshButton.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Unread notifications</value></data>
+  <data name="SettingsTab.Header" xml:space="preserve"><value>Settings</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>Interface language</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>System default</value></data>
+  <data name="LangRu" xml:space="preserve"><value>Русский</value></data>
+  <data name="LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>The language change applies after the application restarts.</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>LunaStore for Windows 10 Mobile. Applications, builds and downloads of LunaStore.</value></data>
+  <data name="LoginRequired" xml:space="preserve"><value>Enter username and password</value></data>
+  <data name="InstallButton.Content" xml:space="preserve"><value>Download</value></data>
+  <data name="ReviewsHeader.Text" xml:space="preserve"><value>Reviews</value></data>
+  <data name="NoReviewsText.Text" xml:space="preserve"><value>No reviews yet</value></data>
+  <data name="FreeText" xml:space="preserve"><value>Free</value></data>
+  <data name="PlatformsText" xml:space="preserve"><value>Platforms</value></data>
+  <data name="CompatibleText" xml:space="preserve"><value>Compatible with this phone</value></data>
+  <data name="IncompatibleText" xml:space="preserve"><value>Not available on this phone</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>No files for this phone</value></data>
+  <data name="DownloadingText" xml:space="preserve"><value>Downloading…</value></data>
+  <data name="SavedText" xml:space="preserve"><value>Saved file:</value></data>
+</root>

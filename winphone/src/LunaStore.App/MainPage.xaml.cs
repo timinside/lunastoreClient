@@ -1,0 +1,336 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using LunaStore.App.Services;
+using LunaStore.Core;
+using LunaStore.Core.Models;
+using Windows.System;
+using Windows.UI.Xaml;
+using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Navigation;
+
+namespace LunaStore.App
+{
+    public sealed partial class MainPage : Page
+    {
+        List<V3Platform> _platforms;
+        List<V3Collection> _collections;
+        bool _loadingPlatforms;
+        bool _languageReady;
+        bool _collectionsMode = true;
+        bool _initialized;
+
+        public MainPage()
+        {
+            InitializeComponent();
+        }
+
+        protected override async void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+            if (!_initialized)
+            {
+                _initialized = true;
+                SetupLanguages();
+                await LoadPlatformsAsync();
+            }
+
+            await LoadCatalogAsync();
+            if (App.Client.IsAuthenticated)
+            {
+                await LoadProfileAsync();
+            }
+        }
+
+        void SetupLanguages()
+        {
+            LanguageBox.Items.Add(Item(string.Empty, Strings.Get("LangSystem")));
+            LanguageBox.Items.Add(Item("ru-RU", Strings.Get("LangRu")));
+            LanguageBox.Items.Add(Item("en-US", Strings.Get("LangEn")));
+            var current = Settings.Language;
+            LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
+            _languageReady = true;
+        }
+
+        static ComboBoxItem Item(string tag, string text) => new ComboBoxItem { Tag = tag, Content = text };
+
+        void LanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(LanguageBox.SelectedItem is ComboBoxItem item))
+            {
+                return;
+            }
+
+            Settings.Language = (string)item.Tag;
+        }
+
+        async Task LoadPlatformsAsync()
+        {
+            _loadingPlatforms = true;
+            CatalogRing.IsActive = true;
+            try
+            {
+                var page = await App.Client.GetPlatformsAsync();
+                _platforms = page.Results;
+                PlatformBox.ItemsSource = _platforms;
+                var current = _platforms.FirstOrDefault(p => p.Code == Settings.Platform) ?? _platforms.FirstOrDefault();
+                PlatformBox.SelectedItem = current;
+                if (current != null)
+                {
+                    Settings.Platform = current.Code;
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowEmpty(CatalogEmpty, ex);
+            }
+            finally
+            {
+                CatalogRing.IsActive = false;
+                _loadingPlatforms = false;
+            }
+        }
+
+        async void PlatformBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_loadingPlatforms || !(PlatformBox.SelectedItem is V3Platform platform))
+            {
+                return;
+            }
+
+            Settings.Platform = platform.Code;
+            await LoadCatalogAsync();
+        }
+
+        async Task LoadCatalogAsync()
+        {
+            CatalogRing.IsActive = true;
+            try
+            {
+                var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 100 });
+                CatalogList.ItemsSource = page.Results;
+                ShowEmpty(CatalogEmpty, page.Results.Count == 0);
+            }
+            catch (Exception ex)
+            {
+                ShowEmpty(CatalogEmpty, ex);
+            }
+            finally
+            {
+                CatalogRing.IsActive = false;
+            }
+        }
+
+        async Task SearchAsync()
+        {
+            var text = SearchInput.Text.Trim();
+            if (text.Length == 0)
+            {
+                SearchList.ItemsSource = null;
+                ShowEmpty(SearchEmpty, true);
+                return;
+            }
+
+            try
+            {
+                var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Platform = Settings.Platform, Limit = 100 });
+                SearchList.ItemsSource = page.Results;
+                ShowEmpty(SearchEmpty, page.Results.Count == 0);
+            }
+            catch (Exception ex)
+            {
+                ShowEmpty(SearchEmpty, ex);
+            }
+        }
+
+        async void Search_Click(object sender, RoutedEventArgs e) => await SearchAsync();
+
+        async void SearchInput_KeyDown(object sender, KeyRoutedEventArgs e)
+        {
+            if (e.Key == VirtualKey.Enter)
+            {
+                await SearchAsync();
+            }
+        }
+
+        void OnAppClick(object sender, ItemClickEventArgs e)
+        {
+            if (e.ClickedItem is V3Application app)
+            {
+                Frame.Navigate(typeof(AppDetailPage), app.Id);
+            }
+        }
+
+        async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (Tabs.SelectedIndex == 2)
+            {
+                await LoadCollectionsAsync();
+            }
+            else if (Tabs.SelectedIndex == 3)
+            {
+                await LoadProfileAsync();
+            }
+        }
+
+        async Task LoadCollectionsAsync()
+        {
+            if (!App.Client.IsAuthenticated)
+            {
+                _collectionsMode = true;
+                CollectionsList.ItemTemplate = (DataTemplate)Resources["CollectionTemplate"];
+                CollectionsList.ItemsSource = null;
+                CollectionsBack.Visibility = Visibility.Collapsed;
+                CollectionsTitle.Text = string.Empty;
+                ShowEmpty(CollectionsEmpty, Strings.Get("CollectionsSignIn"));
+                return;
+            }
+
+            try
+            {
+                var me = await App.Client.GetMeAsync();
+                var page = await App.Client.GetCollectionsAsync(me.Id, 100);
+                _collections = page.Results;
+                ShowCollections();
+            }
+            catch (Exception ex)
+            {
+                ShowEmpty(CollectionsEmpty, ex);
+            }
+        }
+
+        void ShowCollections()
+        {
+            _collectionsMode = true;
+            CollectionsList.ItemTemplate = (DataTemplate)Resources["CollectionTemplate"];
+            CollectionsList.ItemsSource = _collections;
+            CollectionsBack.Visibility = Visibility.Collapsed;
+            CollectionsTitle.Text = string.Empty;
+            ShowEmpty(CollectionsEmpty, _collections == null || _collections.Count == 0);
+        }
+
+        async void OnCollectionClick(object sender, ItemClickEventArgs e)
+        {
+            if (!_collectionsMode)
+            {
+                OnAppClick(sender, e);
+                return;
+            }
+
+            if (!(e.ClickedItem is V3Collection collection))
+            {
+                return;
+            }
+
+            try
+            {
+                var page = await App.Client.GetCollectionAppsAsync(collection.Id, 100);
+                _collectionsMode = false;
+                CollectionsList.ItemTemplate = (DataTemplate)Resources["AppTemplate"];
+                CollectionsList.ItemsSource = page.Results;
+                CollectionsBack.Visibility = Visibility.Visible;
+                CollectionsTitle.Text = collection.Title;
+                ShowEmpty(CollectionsEmpty, page.Results.Count == 0);
+            }
+            catch (Exception ex)
+            {
+                ShowEmpty(CollectionsEmpty, ex);
+            }
+        }
+
+        void CollectionsBack_Click(object sender, RoutedEventArgs e)
+        {
+            ShowCollections();
+        }
+
+        async Task LoadProfileAsync()
+        {
+            if (!App.Client.IsAuthenticated)
+            {
+                SignedOut.Visibility = Visibility.Visible;
+                SignedIn.Visibility = Visibility.Collapsed;
+                ProfileStatus.Text = string.Empty;
+                return;
+            }
+
+            try
+            {
+                var me = await App.Client.GetMeAsync();
+                var notifications = await App.Client.GetNotificationsAsync();
+                ProfileName.Text = me.Username;
+                NotificationCount.Text = Strings.Get("NotificationsLabel") + ": " + notifications.UnreadCount;
+                SignedOut.Visibility = Visibility.Collapsed;
+                SignedIn.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                ProfileStatus.Text = Describe(ex);
+            }
+        }
+
+        async void Login_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileStatus.Text = string.Empty;
+            var user = LoginUser.Text.Trim();
+            var password = LoginPassword.Password;
+            if (user.Length == 0 || password.Length == 0)
+            {
+                ProfileStatus.Text = Strings.Get("LoginRequired");
+                return;
+            }
+
+            try
+            {
+                await App.Client.LoginAsync(user, password, string.IsNullOrWhiteSpace(LoginTotp.Text) ? null : LoginTotp.Text.Trim());
+                LoginPassword.Password = string.Empty;
+                LoginTotp.Text = string.Empty;
+                await LoadProfileAsync();
+                await LoadCollectionsAsync();
+            }
+            catch (Exception ex)
+            {
+                ProfileStatus.Text = Describe(ex);
+            }
+        }
+
+        async void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                await App.Client.LogoutAsync();
+            }
+            catch
+            {
+            }
+
+            await LoadProfileAsync();
+            ShowCollections();
+        }
+
+        async void ProfileRefresh_Click(object sender, RoutedEventArgs e)
+        {
+            await LoadProfileAsync();
+        }
+
+        static void ShowEmpty(TextBlock block, bool empty)
+        {
+            block.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        static void ShowEmpty(TextBlock block, string message)
+        {
+            block.Text = message;
+            block.Visibility = Visibility.Visible;
+        }
+
+        static void ShowEmpty(TextBlock block, Exception error)
+        {
+            block.Text = Describe(error);
+            block.Visibility = Visibility.Visible;
+        }
+
+        static string Describe(Exception error) => error is LunaStoreException store ? store.Message : error.Message;
+    }
+}

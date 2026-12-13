@@ -5,24 +5,44 @@ UWP client for [LunaStore](https://lunastore.app) targeting Windows 10 Mobile wi
 ## Status
 
 - Core API client and tests: ready.
-- UWP application shell: next, requires the UWP toolchain.
+- UWP application: sources ready, built on GitHub Actions because the local machine has no UWP toolchain.
 - Source code contains no comments.
 
 ## Layout
 
 ```
 winphone/
-  LunaStore.WinPhone.sln
+  LunaStore.WinPhone.sln      core and tests
   Directory.Build.props
-  src/LunaStore.Core/          API client, models, auth, pagination
-  tests/LunaStore.Core.Tests/  xUnit tests for the core
+  src/LunaStore.Core/         API client, models, auth, pagination
+  src/LunaStore.App/          UWP application, built with msbuild
+  tests/LunaStore.Core.Tests/ xUnit tests for the core
+.github/workflows/winphone.yml builds the packages
 ```
 
 ## Build and test
 
+Core and tests:
+
 ```
 dotnet test winphone/LunaStore.WinPhone.sln
 ```
+
+The UWP project needs the UWP workload and a Windows 10 SDK. It builds with msbuild, not with the .NET SDK:
+
+```
+msbuild winphone\src\LunaStore.App\LunaStore.App.csproj /restore /p:Configuration=Release /p:Platform=ARM
+```
+
+`winphone.yml` runs the tests and publishes signed ARM and x86 packages on every push to `winphone`. Packages and the signing certificate are in the `LunaStore-winphone` artifact.
+
+## Install on the phone
+
+1. Download the workflow artifact and unpack it.
+2. Install `LunaStore.cer` into the trusted root store: copy it to the phone, tap it, choose the certificate store. Alternatively upload it through the device portal under certificates.
+3. Install the package through the device portal: `https://<phone-ip>:50443`, Apps, install, choose the `.appx` for the device architecture. Real Lumias and most phones are ARM; the Windows 10 Mobile emulator is x86.
+
+Requirements: device portal enabled in Settings, Developer mode, same network as the computer.
 
 ## API
 
@@ -34,15 +54,21 @@ Base URL: `https://api.lunastore.app`.
 - Errors: `application/problem+json`; surface `code`, `detail`, `errors`.
 - Limits: respect `X-RateLimit-Limit` and `Retry-After` on HTTP 429.
 - Downloads: `download_url` redirects to the CDN; never forward the bearer token to the file host.
-- TLS: the API requires TLS 1.2 or newer.
+- TLS: the API requires TLS 1.2 or newer and the certificate chain ends at ISRG Root X1.
 
 ## Product decisions
 
 - Platform filter is always visible at the top; the default is the current device platform.
 - Incompatible applications stay visible but have no install action.
-- Tabs: catalog, search, favorites, profile, settings on the right.
-- UI languages: Russian and English.
+- Tabs: catalog, search, collections, profile, settings on the right.
+- UI languages: Russian and English; a language change applies after a restart.
 - Windows 10 Mobile is the deployment target; Windows 10/11 desktop is the test target.
+
+## Known limits
+
+- The phone catalog of the API is a set of WP 8.1 `.xap` files. Windows 10 Mobile cannot install a `.xap` directly; it needs an external XAP deployer. The app downloads the file to the Downloads folder and hands it to the shell.
+- Windows 10 Mobile stopped receiving root certificate updates in 2017, so trust in ISRG Root X1 must be checked on the device before the API is reachable. Open `https://api.lunastore.app/v3/health/` in Edge on the phone: `{"status":"ok"}` means the chain is trusted.
+- The signing certificate is generated on every build. Reinstalling over an installed build with a different certificate fails; uninstall the old package first.
 
 ## Repository note
 
