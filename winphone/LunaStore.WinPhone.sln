@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{EF7D294D-0734-4C2D-889E-F58C3C328A27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunaStore.Core", "src\LunaStore.Core\LunaStore.Core.csproj", "{0F47CC43-C0EB-4B56-B603-C3670D27E9B9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{6D2B3B69-15FB-4D86-8F54-BBBFA3379CC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LunaStore.Core.Tests", "tests\LunaStore.Core.Tests\LunaStore.Core.Tests.csproj", "{B0C6BB23-A78D-4A1E-8157-70A36C72BDE9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0F47CC43-C0EB-4B56-B603-C3670D27E9B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F47CC43-C0EB-4B56-B603-C3670D27E9B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F47CC43-C0EB-4B56-B603-C3670D27E9B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F47CC43-C0EB-4B56-B603-C3670D27E9B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0C6BB23-A78D-4A1E-8157-70A36C72BDE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0C6BB23-A78D-4A1E-8157-70A36C72BDE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0C6BB23-A78D-4A1E-8157-70A36C72BDE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0C6BB23-A78D-4A1E-8157-70A36C72BDE9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0F47CC43-C0EB-4B56-B603-C3670D27E9B9} = {EF7D294D-0734-4C2D-889E-F58C3C328A27}
+		{B0C6BB23-A78D-4A1E-8157-70A36C72BDE9} = {6D2B3B69-15FB-4D86-8F54-BBBFA3379CC3}
+	EndGlobalSection
+EndGlobal
