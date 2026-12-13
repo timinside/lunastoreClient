@@ -9,8 +9,8 @@
                     <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Top" Click="Back_Click" />
                     <Image x:Name="Icon" Width="72" Height="72" Stretch="Uniform" />
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="Title" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock x:Name="Author" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <TextBlock x:Name="AppTitle" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="AppAuthor" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
                     </StackPanel>
                 </StackPanel>
                 <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
@@ -18,9 +18,9 @@
                 <Button x:Uid="InstallButton" x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Click="Install_Click" />
                 <ProgressBar x:Name="Progress" Visibility="Collapsed" />
                 <TextBlock x:Name="Status" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
-                <TextBlock x:Name="Description" TextWrapping="Wrap" />
+                <TextBlock x:Name="AppDescription" TextWrapping="Wrap" />
                 <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0" />
-                <TextBlock x:Uid="NoReviewsText" Foreground="{ThemeResource MutedBrush}" />
+                <TextBlock x:Uid="NoReviewsText" x:Name="NoReviewsText" Foreground="{ThemeResource MutedBrush}" />
                 <ItemsControl x:Name="ReviewList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>

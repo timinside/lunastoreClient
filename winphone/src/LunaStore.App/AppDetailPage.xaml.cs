@@ -38,9 +38,9 @@ namespace LunaStore.App
             try
             {
                 _app = await App.Client.GetAppAsync(id);
-                Title.Text = _app.Title;
-                Author.Text = _app.User == null ? string.Empty : _app.User.Username;
-                Description.Text = _app.Description;
+                AppTitle.Text = _app.Title;
+                AppAuthor.Text = _app.User == null ? string.Empty : _app.User.Username;
+                AppDescription.Text = _app.Description;
                 if (!string.IsNullOrEmpty(_app.IconUrl))
                 {
                     Icon.Source = new BitmapImage(new Uri(_app.IconUrl));
