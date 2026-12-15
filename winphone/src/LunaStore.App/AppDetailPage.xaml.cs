@@ -22,10 +22,12 @@ namespace LunaStore.App
         DownloadRecordInfo _record;
         bool _canLaunch;
         bool _hasFile;
+        int _rating = 5;
 
         public AppDetailPage()
         {
             InitializeComponent();
+            UpdateStars();
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -43,11 +45,20 @@ namespace LunaStore.App
             {
                 _app = await App.Client.GetAppAsync(id);
                 AppTitle.Text = _app.Title;
-                AppAuthor.Text = _app.User == null ? string.Empty : _app.User.Username;
-                if (!string.IsNullOrWhiteSpace(_app.OriginalAuthor))
+                var official = _app.IsOfficialPublisher || _app.IsOfficial;
+                OfficialBadge.Visibility = official ? Visibility.Visible : Visibility.Collapsed;
+                OfficialBadgeText.Text = Strings.Get("OfficialPublisherBadge");
+                var publisher = _app.User == null ? string.Empty : (_app.User.Username ?? string.Empty);
+                AppAuthor.Text = string.IsNullOrEmpty(publisher) ? string.Empty : (Strings.Get("PublishedByText") + " " + publisher);
+                var original = _app.OriginalAuthor ?? string.Empty;
+                if (!string.IsNullOrWhiteSpace(original) && !string.Equals(original.Trim(), publisher.Trim(), StringComparison.OrdinalIgnoreCase))
                 {
-                    OriginalAuthorText.Text = Strings.Get("OriginalAuthorText") + ": " + _app.OriginalAuthor;
+                    OriginalAuthorText.Text = Strings.Get("OriginalAuthorText") + ": " + original;
                     OriginalAuthorText.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    OriginalAuthorText.Visibility = Visibility.Collapsed;
                 }
 
                 if (!string.IsNullOrEmpty(_app.IconUrl))
@@ -210,6 +221,14 @@ namespace LunaStore.App
             await LoadAsync(_app.Id);
         }
 
+        void Author_Click(object sender, RoutedEventArgs e)
+        {
+            if (_app?.User != null)
+            {
+                Frame.Navigate(typeof(DeveloperPage), _app.User.Id);
+            }
+        }
+
         void OtherDeveloper_Click(object sender, RoutedEventArgs e)
         {
             if (_app?.User != null)
@@ -348,6 +367,51 @@ namespace LunaStore.App
             }
         }
 
+        void Star_Click(object sender, RoutedEventArgs e)
+        {
+            var tag = (sender as FrameworkElement)?.Tag?.ToString();
+            int value;
+            if (int.TryParse(tag, out value))
+            {
+                _rating = value;
+                UpdateStars();
+            }
+        }
+
+        void UpdateStars()
+        {
+            Star1.Content = _rating >= 1 ? ""★"" : ""☆"";
+            Star2.Content = _rating >= 2 ? ""★"" : ""☆"";
+            Star3.Content = _rating >= 3 ? ""★"" : ""☆"";
+            Star4.Content = _rating >= 4 ? ""★"" : ""☆"";
+            Star5.Content = _rating >= 5 ? ""★"" : ""☆"";
+        }
+
+        async void SendReview_Click(object sender, RoutedEventArgs e)
+        {
+            if (_app == null)
+            {
+                return;
+            }
+
+            if (!App.Client.IsAuthenticated)
+            {
+                Status.Text = Strings.Get(""SignInToCollectText"");
+                return;
+            }
+
+            try
+            {
+                await App.Client.UpsertReviewAsync(_app.Id, _rating, ReviewInput.Text ?? string.Empty);
+                ReviewInput.Text = string.Empty;
+                await LoadAsync(_app.Id);
+            }
+            catch (Exception ex)
+            {
+                Status.Text = ex.Message;
+            }
+        }
+
         void Back_Click(object sender, RoutedEventArgs e)
         {
             if (Frame.CanGoBack)
@@ -362,6 +426,8 @@ namespace LunaStore.App
             {
                 User = review.User;
                 Rating = review.Rating;
+                var stars = Math.Max(0, Math.Min(5, review.Rating));
+                RatingStars = new string((char)0x2605, stars) + new string((char)0x2606, 5 - stars);
                 var text = (review.Text ?? string.Empty).Trim();
                 if (string.IsNullOrWhiteSpace(text))
                 {
@@ -370,7 +436,7 @@ namespace LunaStore.App
                         Strings.Get("EmptyReview1"),
                         Strings.Get("EmptyReview2"),
                         Strings.Get("EmptyReview3"),
-                        "★ " + review.Rating + "/5"
+                        RatingStars
                     };
                     DisplayText = options[Math.Abs(index) % options.Length];
                 }
@@ -382,6 +448,7 @@ namespace LunaStore.App
 
             public V3User User { get; }
             public int Rating { get; }
+            public string RatingStars { get; }
             public string DisplayText { get; }
         }
     }

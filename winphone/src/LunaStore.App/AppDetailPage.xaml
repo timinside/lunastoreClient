@@ -10,7 +10,10 @@
                     <Image x:Name="Icon" Width="72" Height="72" Stretch="Uniform" Margin="0,0,12,0" />
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="AppTitle" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock x:Name="AppAuthor" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <Border x:Name="OfficialBadge" Background="#FF2E7D32" CornerRadius="4" Padding="6,2" Margin="0,4,0,0" Visibility="Collapsed">
+                            <TextBlock x:Name="OfficialBadgeText" Foreground="White" FontSize="12" />
+                        </Border>
+                        <HyperlinkButton x:Name="AppAuthorLink" Padding="0" Margin="0" Click="Author_Click"><TextBlock x:Name="AppAuthor" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" /></HyperlinkButton>
                         <TextBlock x:Name="OriginalAuthorText" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Visibility="Collapsed" />
                     </StackPanel>
                 </StackPanel>
@@ -58,6 +61,17 @@
                 <RichTextBlock x:Name="RequirementsBlock" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,0,0,4" />
                 <TextBlock x:Name="SupportedPlatformsText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,0,0,12" />
 
+                <TextBlock x:Uid="WriteReviewHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button x:Name="Star1" Content="&#x2606;" Click="Star_Click" Tag="1" />
+                    <Button x:Name="Star2" Content="&#x2606;" Click="Star_Click" Tag="2" />
+                    <Button x:Name="Star3" Content="&#x2606;" Click="Star_Click" Tag="3" />
+                    <Button x:Name="Star4" Content="&#x2606;" Click="Star_Click" Tag="4" />
+                    <Button x:Name="Star5" Content="&#x2606;" Click="Star_Click" Tag="5" />
+                </StackPanel>
+                <TextBox x:Name="ReviewInput" x:Uid="ReviewInput" TextWrapping="Wrap" AcceptsReturn="True" Height="80" />
+                <Button x:Uid="SendReviewButton" Margin="0,8,0,12" Click="SendReview_Click" />
+
                 <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0" />
                 <TextBlock x:Uid="NoReviewsText" x:Name="NoReviewsText" Foreground="{ThemeResource MutedBrush}" />
                 <ItemsControl x:Name="ReviewList">
@@ -66,7 +80,7 @@
                             <StackPanel Margin="0,0,0,12">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{Binding User.Username}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" Margin="0,0,8,0" />
-                                    <TextBlock Text="{Binding Rating}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" />
+                                    <TextBlock Text="{Binding RatingStars}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="#FFFFCC00" />
                                 </StackPanel>
                                 <TextBlock Text="{Binding DisplayText}" TextWrapping="Wrap" />
                             </StackPanel>

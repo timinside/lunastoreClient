@@ -82,16 +82,51 @@
 
         <Grid Padding="12,8,12,0">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="LunaStore" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <Button Grid.Column="1" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
+            <Image Width="28" Height="28" Source="ms-appx:///Assets/logo.svg" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="1" Text="LunaStore" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Button Grid.Column="2" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
                 <SymbolIcon Symbol="Download" />
             </Button>
         </Grid>
 
         <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
+            <PivotItem x:Uid="HomeTab">
+                <ScrollViewer>
+                    <StackPanel Margin="12,8">
+                        <TextBlock x:Uid="WelcomeTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="WelcomeText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,4,0,12" />
+                        <TextBlock x:Uid="QuickCategoriesHeader" Margin="0,0,0,4" Foreground="{ThemeResource MutedBrush}" />
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,12">
+                            <StackPanel x:Name="HomeCategoriesPanel" Orientation="Horizontal" />
+                        </ScrollViewer>
+                        <TextBlock x:Uid="AppOfDayHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
+                        <Grid x:Name="AppOfDayCard" Style="{StaticResource CardStyle}" Tapped="AppOfDay_Tapped">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image x:Name="AppOfDayIcon" Width="64" Height="64" Stretch="Uniform" />
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="AppOfDayTitle" Style="{StaticResource BodyTextBlockStyle}" />
+                                <TextBlock x:Name="AppOfDaySlogan" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Uid="EditorsChoiceHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,8" />
+                        <ListView x:Name="HomeList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" SelectionMode="None">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                        </ListView>
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
             <PivotItem x:Uid="CatalogTab">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -123,12 +158,19 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
-                        <TextBox x:Uid="SearchBox" x:Name="SearchInput" MinWidth="220" KeyDown="SearchInput_KeyDown" />
+                        <TextBox x:Uid="SearchBox" x:Name="SearchInput" MinWidth="220" KeyDown="SearchInput_KeyDown" TextChanged="SearchInput_TextChanged" />
                         <Button x:Uid="SearchButton" Margin="8,0,0,0" Click="Search_Click" />
                     </StackPanel>
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="12,8">
-                        <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
-                        <ComboBox x:Name="SearchPlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="SearchPlatformBox_SelectionChanged" />
+                    <StackPanel Grid.Row="1" Margin="12,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <ComboBox x:Name="SearchPlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="SearchPlatformBox_SelectionChanged" />
+                        </StackPanel>
+                        <ListView x:Name="SuggestionsList" MaxHeight="120" IsItemClickEnabled="True" ItemClick="SuggestionsList_ItemClick" Visibility="Collapsed" />
+                        <TextBlock x:Uid="QuickCategoriesHeader" Margin="0,8,0,4" Foreground="{ThemeResource MutedBrush}" />
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="QuickCategoriesPanel" Orientation="Horizontal" />
+                        </ScrollViewer>
                     </StackPanel>
                                         <ListView Grid.Row="2" x:Name="SearchList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
                         <ListView.ItemContainerStyle>
@@ -190,10 +232,46 @@
                             </StackPanel>
                             <TextBlock x:Name="ProfileDescription" TextWrapping="Wrap" Margin="0,0,0,8" />
                             <TextBlock x:Uid="NotificationsLabel" x:Name="NotificationCount" Margin="0,0,0,8" />
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                                 <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" Margin="0,0,8,0" />
                                 <Button x:Uid="LogoutButton" Click="Logout_Click" />
                             </StackPanel>
+                            <TextBlock x:Uid="ContactInfoHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,4" />
+                            <TextBlock x:Name="ProfileContact" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                            <TextBlock x:Uid="PublishedAppsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                            <ListView x:Name="ProfileAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" SelectionMode="None">
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Style="{StaticResource CardStyle}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Image Width="40" Height="40" Source="{Binding IconUrl}" Stretch="Uniform" />
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                            <ItemsControl x:Name="ProfileReviewsList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding AppTitle}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </StackPanel>
                         <TextBlock x:Name="ProfileStatus" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>

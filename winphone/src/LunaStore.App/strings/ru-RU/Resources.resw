@@ -103,4 +103,18 @@
   <data name="CreateCollectionButton" xml:space="preserve"><value>Создать коллекцию</value></data>
   <data name="CreateCollectionTitle" xml:space="preserve"><value>Новая коллекция</value></data>
   <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Название коллекции</value></data>
+  <data name="HomeTab.Header" xml:space="preserve"><value>Главная</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Добро пожаловать в LunaStore!</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>Коллекция приложений и расширений для комфортной работы с этой ОС.</value></data>
+  <data name="AppOfDayHeader.Text" xml:space="preserve"><value>Приложение дня</value></data>
+  <data name="EditorsChoiceHeader.Text" xml:space="preserve"><value>Выбор редакции</value></data>
+  <data name="QuickCategoriesHeader.Text" xml:space="preserve"><value>Быстрый выбор категории</value></data>
+  <data name="ContactInfoHeader.Text" xml:space="preserve"><value>Контактная информация</value></data>
+  <data name="PublishedAppsHeader.Text" xml:space="preserve"><value>Опубликованные приложения</value></data>
+  <data name="WebsiteLabel" xml:space="preserve"><value>Сайт</value></data>
+  <data name="WriteReviewHeader.Text" xml:space="preserve"><value>Написать отзыв</value></data>
+  <data name="ReviewInput.PlaceholderText" xml:space="preserve"><value>Ваш отзыв (необязательно)</value></data>
+  <data name="SendReviewButton.Content" xml:space="preserve"><value>Отправить</value></data>
+  <data name="PublishedByText" xml:space="preserve"><value>Опубликовал:</value></data>
+  <data name="OfficialPublisherBadge" xml:space="preserve"><value>Официальный издатель</value></data>
 </root>

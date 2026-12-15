@@ -114,6 +114,12 @@ namespace LunaStore.Core.Models
         [JsonProperty("allow_reviews")]
         public bool AllowReviews { get; set; }
 
+        [JsonProperty("is_official_publisher")]
+        public bool IsOfficialPublisher { get; set; }
+
+        [JsonProperty("is_official")]
+        public bool IsOfficial { get; set; }
+
         [JsonProperty("in_collection")]
         public bool InCollection { get; set; }
 

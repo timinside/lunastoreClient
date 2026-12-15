@@ -103,4 +103,18 @@
   <data name="CreateCollectionButton" xml:space="preserve"><value>Create collection</value></data>
   <data name="CreateCollectionTitle" xml:space="preserve"><value>New collection</value></data>
   <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Collection name</value></data>
+  <data name="HomeTab.Header" xml:space="preserve"><value>Home</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Welcome to LunaStore!</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>A collection of apps and extensions for a comfortable experience.</value></data>
+  <data name="AppOfDayHeader.Text" xml:space="preserve"><value>App of the day</value></data>
+  <data name="EditorsChoiceHeader.Text" xml:space="preserve"><value>Editor's choice</value></data>
+  <data name="QuickCategoriesHeader.Text" xml:space="preserve"><value>Quick category selection</value></data>
+  <data name="ContactInfoHeader.Text" xml:space="preserve"><value>Contact information</value></data>
+  <data name="PublishedAppsHeader.Text" xml:space="preserve"><value>Published applications</value></data>
+  <data name="WebsiteLabel" xml:space="preserve"><value>Website</value></data>
+  <data name="WriteReviewHeader.Text" xml:space="preserve"><value>Write a review</value></data>
+  <data name="ReviewInput.PlaceholderText" xml:space="preserve"><value>Your review (optional)</value></data>
+  <data name="SendReviewButton.Content" xml:space="preserve"><value>Send</value></data>
+  <data name="PublishedByText" xml:space="preserve"><value>Published by:</value></data>
+  <data name="OfficialPublisherBadge" xml:space="preserve"><value>Official publisher</value></data>
 </root>

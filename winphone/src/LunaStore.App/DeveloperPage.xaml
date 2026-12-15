@@ -3,39 +3,61 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <StackPanel Margin="16,12">
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Click="Back_Click" />
-                <TextBlock x:Name="NameText" Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+        <ScrollViewer>
+            <StackPanel Margin="16,12">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Click="Back_Click" />
+                    <Ellipse Width="56" Height="56" Margin="12,0,0,0">
+                        <Ellipse.Fill>
+                            <ImageBrush x:Name="AvatarBrush" Stretch="UniformToFill" />
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="NameText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="DescText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock x:Uid="ContactInfoHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,4" />
+                <TextBlock x:Name="ContactText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+
+                <TextBlock x:Uid="PublishedAppsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                <ListView x:Name="AppsList" IsItemClickEnabled="True" ItemClick="AppsList_ItemClick" SelectionMode="None">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Style="{StaticResource CardStyle}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Image Width="48" Height="48" Source="{Binding IconUrl}" Stretch="Uniform" />
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock x:Name="EmptyText" x:Uid="CatalogEmpty" HorizontalAlignment="Center" Visibility="Collapsed" />
+
+                <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                <ItemsControl x:Name="ReviewsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="{Binding AppTitle}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </StackPanel>
-            <TextBlock x:Name="DescText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-        </StackPanel>
-        <ListView Grid.Row="1" x:Name="AppsList" IsItemClickEnabled="True" ItemClick="AppsList_ItemClick">
-            <ListView.ItemContainerStyle>
-                <Style TargetType="ListViewItem">
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                </Style>
-            </ListView.ItemContainerStyle>
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <Grid Style="{StaticResource CardStyle}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Image Width="48" Height="48" Source="{Binding IconUrl}" Stretch="Uniform" />
-                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                        </StackPanel>
-                    </Grid>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-        <TextBlock Grid.Row="1" x:Name="EmptyText" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+        </ScrollViewer>
     </Grid>
 </Page>

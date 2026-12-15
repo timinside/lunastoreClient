@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using LunaStore.App.Services;
 using LunaStore.Core.Models;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Media.Imaging;
 using Windows.UI.Xaml.Navigation;
 
 namespace LunaStore.App
@@ -25,16 +25,38 @@ namespace LunaStore.App
             }
         }
 
-        async Task LoadAsync(long id)
+        async System.Threading.Tasks.Task LoadAsync(long id)
         {
             try
             {
                 var user = await App.Client.GetUserAsync(id);
                 NameText.Text = user.Username;
                 DescText.Text = user.Description ?? string.Empty;
+                if (!string.IsNullOrEmpty(user.AvatarUrl))
+                {
+                    AvatarBrush.ImageSource = new BitmapImage(new Uri(user.AvatarUrl));
+                }
+
+                var contacts = new List<string>();
+                if (!string.IsNullOrWhiteSpace(user.Website)) contacts.Add(Strings.Get("WebsiteLabel") + ": " + user.Website);
+                if (!string.IsNullOrWhiteSpace(user.Telegram)) contacts.Add("Telegram: " + user.Telegram);
+                if (!string.IsNullOrWhiteSpace(user.Discord)) contacts.Add("Discord: " + user.Discord);
+                if (!string.IsNullOrWhiteSpace(user.OpenVk)) contacts.Add("OpenVK: " + user.OpenVk);
+                ContactText.Text = contacts.Count > 0 ? string.Join("\n", contacts) : "-";
+
                 var page = await App.Client.GetAppsAsync(new LunaStore.Core.AppQuery { Author = id, Limit = 100 });
                 AppsList.ItemsSource = page.Results;
                 EmptyText.Visibility = page.Results.Count == 0 ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+
+                try
+                {
+                    var reviews = await App.Client.GetUserReviewsAsync(id, 20);
+                    ReviewsList.ItemsSource = reviews.Results.Select(r => new { AppTitle = "#" + r.AppId, Text = (new string((char)0x2605, Math.Max(0, Math.Min(5, r.Rating)))) + " " + (string.IsNullOrWhiteSpace(r.Text) ? Strings.Get("EmptyReview1") : r.Text) }).ToList();
+                }
+                catch
+                {
+                    ReviewsList.ItemsSource = null;
+                }
             }
             catch (Exception ex)
             {

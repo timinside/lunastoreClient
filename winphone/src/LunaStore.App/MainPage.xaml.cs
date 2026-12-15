@@ -23,6 +23,9 @@ namespace LunaStore.App
         bool _languageReady;
         bool _collectionsMode = true;
         bool _initialized;
+        Windows.UI.Xaml.DispatcherTimer _searchTimer;
+        string _searchPending = string.Empty;
+        long _appOfDayId;
 
         public MainPage()
         {
@@ -37,6 +40,8 @@ namespace LunaStore.App
                 _initialized = true;
                 SetupLanguages();
                 await LoadPlatformsAsync();
+                await LoadCategoriesAsync();
+                await LoadHomeAsync();
             }
 
             ApplySettingsState();
@@ -219,6 +224,139 @@ namespace LunaStore.App
             }
         }
 
+        async Task LoadCategoriesAsync()
+        {
+            try
+            {
+                var page = await App.Client.GetCategoriesAsync(100);
+                QuickCategoriesPanel.Children.Clear();
+                HomeCategoriesPanel.Children.Clear();
+                foreach (var cat in page.Results)
+                {
+                    var b = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,0) };
+                    b.Click += CategoryQuick_Click;
+                    QuickCategoriesPanel.Children.Add(b);
+
+                    var b2 = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,0) };
+                    b2.Click += CategoryQuick_Click;
+                    HomeCategoriesPanel.Children.Add(b2);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        async Task LoadHomeAsync()
+        {
+            try
+            {
+                var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 20 });
+                HomeList.ItemsSource = page.Results;
+                var first = page.Results.FirstOrDefault();
+                if (first != null)
+                {
+                    _appOfDayId = first.Id;
+                    AppOfDayTitle.Text = first.Title;
+                    AppOfDaySlogan.Text = first.Slogan ?? string.Empty;
+                    if (!string.IsNullOrEmpty(first.IconUrl))
+                    {
+                        AppOfDayIcon.Source = new BitmapImage(new Uri(first.IconUrl));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                RecordDebug(""home"", ex);
+            }
+        }
+
+        void AppOfDay_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            if (_appOfDayId > 0)
+            {
+                Frame.Navigate(typeof(AppDetailPage), _appOfDayId);
+            }
+        }
+
+        async void CategoryQuick_Click(object sender, RoutedEventArgs e)
+        {
+            var cat = (sender as FrameworkElement)?.Tag as V3Category;
+            if (cat == null)
+            {
+                return;
+            }
+
+            try
+            {
+                SearchInput.Text = cat.Name;
+                SearchList.ItemsSource = null;
+                var page = await App.Client.GetAppsAsync(new AppQuery { Category = cat.Id, Platform = Settings.Platform, Limit = 100 });
+                SearchList.ItemsSource = page.Results;
+                ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get(""SearchEmpty.Text""));
+            }
+            catch (Exception ex)
+            {
+                RecordDebug(""category-search"", ex);
+                ShowEmpty(SearchEmpty, ex);
+            }
+        }
+
+        void SearchInput_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            _searchPending = SearchInput.Text ?? string.Empty;
+            if (_searchTimer == null)
+            {
+                _searchTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+                _searchTimer.Tick += SearchTimer_Tick;
+            }
+
+            _searchTimer.Stop();
+            if (string.IsNullOrWhiteSpace(_searchPending))
+            {
+                SuggestionsList.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            _searchTimer.Start();
+        }
+
+        async void SearchTimer_Tick(object sender, object e)
+        {
+            _searchTimer.Stop();
+            var text = (_searchPending ?? string.Empty).Trim();
+            if (text.Length < 2)
+            {
+                SuggestionsList.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            try
+            {
+                var suggestions = await App.Client.GetSuggestionsAsync(text, ""apps"", 8);
+                var items = suggestions.Apps.Select(a => a.Title).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().Take(8).ToList();
+                SuggestionsList.ItemsSource = items;
+                SuggestionsList.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            catch
+            {
+                SuggestionsList.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        async void SuggestionsList_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var text = e.ClickedItem as string;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return;
+            }
+
+            SearchInput.Text = text;
+            SuggestionsList.Visibility = Visibility.Collapsed;
+            await SearchAsync();
+        }
+
         async Task SearchAsync()
         {
             var text = (SearchInput.Text ?? string.Empty).Trim();
@@ -301,17 +439,21 @@ namespace LunaStore.App
 
         async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (Tabs.SelectedIndex == 2)
+            if (Tabs.SelectedIndex == 3)
             {
                 await LoadCollectionsAsync();
             }
-            else if (Tabs.SelectedIndex == 3)
+            else if (Tabs.SelectedIndex == 4)
             {
                 await LoadProfileAsync();
             }
-            else if (Tabs.SelectedIndex == 5)
+            else if (Tabs.SelectedIndex == 6)
             {
                 await RefreshStorageAsync();
+            }
+            else if (Tabs.SelectedIndex == 0)
+            {
+                await LoadHomeAsync();
             }
         }
 
@@ -417,6 +559,42 @@ namespace LunaStore.App
                     ProfileAvatarBrush.ImageSource = null;
                 }
                 NotificationCount.Text = Strings.Get("NotificationsLabel") + ": " + notifications.UnreadCount;
+
+                try
+                {
+                    var user = await App.Client.GetUserAsync(me.Id);
+                    var contacts = new List<string>();
+                    if (!string.IsNullOrWhiteSpace(user.Website)) contacts.Add(Strings.Get("WebsiteLabel") + ": " + user.Website);
+                    if (!string.IsNullOrWhiteSpace(user.Telegram)) contacts.Add("Telegram: " + user.Telegram);
+                    if (!string.IsNullOrWhiteSpace(user.Discord)) contacts.Add("Discord: " + user.Discord);
+                    if (!string.IsNullOrWhiteSpace(user.OpenVk)) contacts.Add("OpenVK: " + user.OpenVk);
+                    ProfileContact.Text = contacts.Count > 0 ? string.Join("\n", contacts) : "-";
+                }
+                catch
+                {
+                    ProfileContact.Text = "-";
+                }
+
+                try
+                {
+                    var apps = await App.Client.GetAppsAsync(new AppQuery { Author = me.Id, Limit = 100 });
+                    ProfileAppsList.ItemsSource = apps.Results;
+                }
+                catch
+                {
+                    ProfileAppsList.ItemsSource = null;
+                }
+
+                try
+                {
+                    var reviews = await App.Client.GetUserReviewsAsync(me.Id, 20);
+                    ProfileReviewsList.ItemsSource = reviews.Results.Select(r => new { AppTitle = "#" + r.AppId, Text = (new string((char)0x2605, Math.Max(0, Math.Min(5, r.Rating)))) + " " + (string.IsNullOrWhiteSpace(r.Text) ? Strings.Get("EmptyReview1") : r.Text) }).ToList();
+                }
+                catch
+                {
+                    ProfileReviewsList.ItemsSource = null;
+                }
+
                 SignedOut.Visibility = Visibility.Collapsed;
                 SignedIn.Visibility = Visibility.Visible;
             }
