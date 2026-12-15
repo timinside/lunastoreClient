@@ -234,6 +234,16 @@ namespace LunaStore.App
             }
         }
 
+        static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
+        {
+            if (Settings.Language != "en-US" || apps == null) return;
+            foreach (var app in apps)
+            {
+                if (!string.IsNullOrWhiteSpace(app.SloganEn)) app.Slogan = app.SloganEn;
+                if (!string.IsNullOrWhiteSpace(app.DescriptionEn)) app.Description = app.DescriptionEn;
+            }
+        }
+
         static string CategoryName(V3Category cat)
         {
             var name = cat == null ? string.Empty : (cat.Name ?? string.Empty);
