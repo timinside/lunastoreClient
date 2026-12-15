@@ -240,6 +240,17 @@ namespace LunaStore.Core
             return SendAsync<V3Collection>(HttpMethod.Get, IdPath("/v3/collections/", id), null, true, cancellationToken);
         }
 
+        public Task<V3Collection> CreateCollectionAsync(string title, string description, bool isPublic, CancellationToken cancellationToken = default)
+        {
+            var request = new CollectionWrite
+            {
+                Title = title,
+                Description = description,
+                IsPublic = isPublic
+            };
+            return SendAsync<V3Collection>(HttpMethod.Post, "/v3/collections/", request, true, cancellationToken);
+        }
+
         public Task<Page<V3Application>> GetCollectionAppsAsync(
             long collectionId,
             int limit = 20,

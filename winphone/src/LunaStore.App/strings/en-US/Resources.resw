@@ -95,4 +95,12 @@
   <data name="SignInToCollectText" xml:space="preserve"><value>Sign in to use collections</value></data>
   <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (self-update)</value></data>
   <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Not configured</value></data>
+  <data name="NoScreenshotsText.Text" xml:space="preserve"><value>No screenshots here yet</value></data>
+  <data name="OpenLinkTitle" xml:space="preserve"><value>Open link?</value></data>
+  <data name="OpenLinkButton" xml:space="preserve"><value>Open</value></data>
+  <data name="CancelText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ChooseCollectionTitle" xml:space="preserve"><value>Choose collection</value></data>
+  <data name="CreateCollectionButton" xml:space="preserve"><value>Create collection</value></data>
+  <data name="CreateCollectionTitle" xml:space="preserve"><value>New collection</value></data>
+  <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Collection name</value></data>
 </root>

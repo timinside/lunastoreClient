@@ -53,6 +53,9 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ScreenshotPage.xaml.cs">
+      <DependentUpon>ScreenshotPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="DeveloperPage.xaml.cs">
       <DependentUpon>DeveloperPage.xaml</DependentUpon>
     </Compile>
@@ -67,6 +70,7 @@
     <Compile Include="Services\Downloads.cs" />
     <Compile Include="Services\Strings.cs" />
     <Compile Include="Services\Markdown.cs" />
+    <Compile Include="Services\Ui.cs" />
     <Compile Include="Services\Notify.cs" />
     <Compile Include="Services\Tiles.cs" />
     <Compile Include="Services\ThemeService.cs" />
@@ -77,6 +81,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="ScreenshotPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="DeveloperPage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

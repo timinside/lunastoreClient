@@ -26,9 +26,9 @@
                 <StackPanel Grid.Row="1" x:Name="ExpandedPanel" Visibility="Collapsed" Margin="0,12,0,0">
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                         <StackPanel Orientation="Horizontal">
-                            <Image Width="120" Height="213" Margin="0,0,8,0" Stretch="UniformToFill" Source="{Binding ScreenshotUrls[0]}" />
-                            <Image Width="120" Height="213" Margin="0,0,8,0" Stretch="UniformToFill" Source="{Binding ScreenshotUrls[1]}" />
-                            <Image Width="120" Height="213" Stretch="UniformToFill" Source="{Binding ScreenshotUrls[2]}" />
+                            <Image Height="160" Margin="0,0,8,0" Stretch="Uniform" Source="{Binding ScreenshotUrls[0]}" Tag="{Binding ScreenshotUrls[0]}" Tapped="ScreenshotCard_Tapped" />
+                            <Image Height="160" Margin="0,0,8,0" Stretch="Uniform" Source="{Binding ScreenshotUrls[1]}" Tag="{Binding ScreenshotUrls[1]}" Tapped="ScreenshotCard_Tapped" />
+                            <Image Height="160" Stretch="Uniform" Source="{Binding ScreenshotUrls[2]}" Tag="{Binding ScreenshotUrls[2]}" Tapped="ScreenshotCard_Tapped" />
                         </StackPanel>
                     </ScrollViewer>
                     <TextBlock x:Uid="MoreInfoHeader" Margin="0,8,0,4" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" />
@@ -150,10 +150,6 @@
                     </Grid.RowDefinitions>
                     <StackPanel Margin="12,8">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
-                            <ComboBox x:Name="CollectionsPlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="CollectionsPlatformBox_SelectionChanged" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                             <Button x:Name="CollectionsBack" Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Visibility="Collapsed" Click="CollectionsBack_Click" />
                             <TextBlock x:Name="CollectionsTitle" Margin="8,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>

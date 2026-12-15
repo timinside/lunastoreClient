@@ -139,7 +139,8 @@ namespace LunaStore.App.Services
                         Uri uri;
                         if (Uri.TryCreate(url, UriKind.Absolute, out uri))
                         {
-                            hl.Click += async (s, e) => { try { await Launcher.LaunchUriAsync(uri); } catch { } };
+                            var link = url;
+                            hl.Click += async (s, e) => { try { await Ui.OpenUrlAsync(link); } catch { } };
                         }
                         inlines.Add(hl);
                         i = end + 1;

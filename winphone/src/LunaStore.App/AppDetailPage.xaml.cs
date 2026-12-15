@@ -66,7 +66,7 @@ namespace LunaStore.App
                 NoScreenshotsText.Visibility = _app.ScreenshotUrls != null && _app.ScreenshotUrls.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
 
                 Markdown.Render(DescriptionBlock, _app.Description ?? string.Empty);
-                RequirementsText.Text = string.IsNullOrWhiteSpace(_app.Requirements) ? "-" : _app.Requirements;
+                Markdown.Render(RequirementsBlock, string.IsNullOrWhiteSpace(_app.Requirements) ? "-" : _app.Requirements);
                 SupportedPlatformsText.Text = Strings.Get("SupportedPlatformsText") + ": " + string.Join(", ", _app.Platforms.Select(p => p.Name));
 
                 var compatible = _app.Platforms.Any(p => p.Code == PhonePlatform);
@@ -226,15 +226,7 @@ namespace LunaStore.App
                 return;
             }
 
-            Uri uri;
-            if (Uri.TryCreate(_app.DeveloperSite, UriKind.Absolute, out uri))
-            {
-                await Launcher.LaunchUriAsync(uri);
-            }
-            else
-            {
-                Status.Text = Strings.Get("NoDeveloperSiteText");
-            }
+            await Ui.OpenUrlAsync(_app.DeveloperSite);
         }
 
         async void Report_Click(object sender, RoutedEventArgs e)
@@ -244,15 +236,7 @@ namespace LunaStore.App
                 return;
             }
 
-            var uri = new Uri("https://lunastore.app/report_app.php?id=" + _app.Id);
-            try
-            {
-                await Launcher.LaunchUriAsync(uri);
-            }
-            catch
-            {
-                Status.Text = Strings.Get("ReportSentText");
-            }
+            await Ui.OpenUrlAsync("https://lunastore.app/report_app.php?id=" + _app.Id);
         }
 
         async void AddToCollection_Click(object sender, RoutedEventArgs e)
@@ -272,16 +256,46 @@ namespace LunaStore.App
             {
                 var me = await App.Client.GetMeAsync();
                 var collections = await App.Client.GetCollectionsAsync(me.Id, 100);
-                var target = collections.Results.FirstOrDefault(c => !c.IsSystem) ?? collections.Results.FirstOrDefault();
-                if (target == null)
+                var list = new ListView
                 {
-                    await App.Client.LikeAsync(_app.Id);
-                    Status.Text = Strings.Get("AddedToCollectionText");
-                    return;
+                    ItemsSource = collections.Results,
+                    DisplayMemberPath = "Title",
+                    SelectionMode = ListViewSelectionMode.Single,
+                    MaxHeight = 300
+                };
+                if (collections.Results.Count > 0)
+                {
+                    list.SelectedIndex = 0;
                 }
 
-                await App.Client.AddCollectionAppAsync(target.Id, _app.Id);
-                Status.Text = Strings.Get("AddedToCollectionText");
+                var panel = new StackPanel();
+                panel.Children.Add(list);
+
+                var dialog = new ContentDialog
+                {
+                    Title = Strings.Get("ChooseCollectionTitle"),
+                    Content = panel,
+                    PrimaryButtonText = Strings.Get("AddToCollectionButton.Content"),
+                    SecondaryButtonText = Strings.Get("CreateCollectionButton"),
+                    CloseButtonText = Strings.Get("CancelText")
+                };
+
+                var result = await dialog.ShowAsync();
+                if (result == ContentDialogResult.Primary)
+                {
+                    var target = list.SelectedItem as V3Collection;
+                    if (target == null)
+                    {
+                        return;
+                    }
+
+                    await App.Client.AddCollectionAppAsync(target.Id, _app.Id);
+                    Status.Text = Strings.Get("AddedToCollectionText");
+                }
+                else if (result == ContentDialogResult.Secondary)
+                {
+                    await CreateCollectionAndAddAsync();
+                }
             }
             catch (Exception ex)
             {
@@ -289,17 +303,48 @@ namespace LunaStore.App
             }
         }
 
-        async void Screenshot_Tapped(object sender, TappedRoutedEventArgs e)
+        async Task CreateCollectionAndAddAsync()
         {
-            var url = (sender as Image)?.Source?.ToString();
+            var nameBox = new TextBox { PlaceholderText = Strings.Get("CollectionNamePlaceholder") };
+            var dialog = new ContentDialog
+            {
+                Title = Strings.Get("CreateCollectionTitle"),
+                Content = nameBox,
+                PrimaryButtonText = Strings.Get("CreateCollectionButton"),
+                CloseButtonText = Strings.Get("CancelText")
+            };
+
+            var result = await dialog.ShowAsync();
+            if (result != ContentDialogResult.Primary)
+            {
+                return;
+            }
+
+            var title = (nameBox.Text ?? string.Empty).Trim();
+            if (title.Length == 0)
+            {
+                return;
+            }
+
+            var collection = await App.Client.CreateCollectionAsync(title, string.Empty, false);
+            if (collection != null && _app != null)
+            {
+                await App.Client.AddCollectionAppAsync(collection.Id, _app.Id);
+                Status.Text = Strings.Get("AddedToCollectionText");
+            }
+        }
+
+        void Screenshot_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            var url = (sender as FrameworkElement)?.DataContext as string;
             if (string.IsNullOrEmpty(url))
             {
-                url = (sender as FrameworkElement)?.DataContext as string;
+                url = (sender as Image)?.Source?.ToString();
             }
-            Uri uri;
-            if (!string.IsNullOrEmpty(url) && Uri.TryCreate(url, UriKind.Absolute, out uri))
+
+            if (!string.IsNullOrEmpty(url))
             {
-                await Launcher.LaunchUriAsync(uri);
+                Frame.Navigate(typeof(ScreenshotPage), url);
             }
         }
 

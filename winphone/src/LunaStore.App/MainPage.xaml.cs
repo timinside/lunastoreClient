@@ -57,6 +57,11 @@ namespace LunaStore.App
             LanguageBox.Items.Add(Item("en-US", Strings.Get("LangEn")));
             var current = Settings.Language;
             LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
+            ThemeBox.Items.Add(Item("system", Strings.Get("ThemeSystem")));
+            ThemeBox.Items.Add(Item("dark", Strings.Get("ThemeDark")));
+            ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
+            var theme = Settings.Theme;
+            ThemeBox.SelectedItem = ThemeBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == theme) ?? ThemeBox.Items[0];
             _languageReady = true;
         }
 
@@ -64,6 +69,7 @@ namespace LunaStore.App
         {
             AllowIncompatibleToggle.IsOn = Settings.AllowIncompatibleDownloads;
             DebugToggle.IsOn = Settings.DebugEnabled;
+            SelfUpdateToggle.IsOn = Settings.SelfUpdateEnabled;
             UpdateDebug();
         }
 
@@ -132,11 +138,9 @@ namespace LunaStore.App
                 _platforms = page.Results;
                 PlatformBox.ItemsSource = _platforms;
                 SearchPlatformBox.ItemsSource = _platforms;
-                CollectionsPlatformBox.ItemsSource = _platforms;
                 var current = _platforms.FirstOrDefault(p => p.Code == Settings.Platform) ?? _platforms.FirstOrDefault();
                 PlatformBox.SelectedItem = current;
                 SearchPlatformBox.SelectedItem = current;
-                CollectionsPlatformBox.SelectedItem = current;
                 if (current != null)
                 {
                     Settings.Platform = current.Code;
@@ -165,7 +169,6 @@ namespace LunaStore.App
             _loadingPlatforms = true;
             PlatformBox.SelectedItem = platform;
             SearchPlatformBox.SelectedItem = platform;
-            CollectionsPlatformBox.SelectedItem = platform;
             _loadingPlatforms = false;
         }
 
@@ -194,16 +197,7 @@ namespace LunaStore.App
             }
         }
 
-        async void CollectionsPlatformBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (_loadingPlatforms || !(CollectionsPlatformBox.SelectedItem is V3Platform platform))
-            {
-                return;
-            }
 
-            SyncPlatform(platform);
-            await LoadCatalogAsync();
-        }
 
         async Task LoadCatalogAsync()
         {
@@ -292,6 +286,16 @@ namespace LunaStore.App
             if (expanded != null)
             {
                 expanded.Visibility = expanded.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+            }
+        }
+
+        void ScreenshotCard_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            _suppressNavUntil = DateTimeOffset.UtcNow.AddMilliseconds(500);
+            var url = (sender as FrameworkElement)?.Tag as string;
+            if (!string.IsNullOrEmpty(url))
+            {
+                Frame.Navigate(typeof(ScreenshotPage), url);
             }
         }
 

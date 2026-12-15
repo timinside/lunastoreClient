@@ -95,4 +95,12 @@
   <data name="SignInToCollectText" xml:space="preserve"><value>Войдите, чтобы использовать коллекции</value></data>
   <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (само-обновление)</value></data>
   <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Не настроено</value></data>
+  <data name="NoScreenshotsText.Text" xml:space="preserve"><value>Пока что здесь нет скриншотов</value></data>
+  <data name="OpenLinkTitle" xml:space="preserve"><value>Открыть ссылку?</value></data>
+  <data name="OpenLinkButton" xml:space="preserve"><value>Открыть</value></data>
+  <data name="CancelText" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ChooseCollectionTitle" xml:space="preserve"><value>Выберите коллекцию</value></data>
+  <data name="CreateCollectionButton" xml:space="preserve"><value>Создать коллекцию</value></data>
+  <data name="CreateCollectionTitle" xml:space="preserve"><value>Новая коллекция</value></data>
+  <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Название коллекции</value></data>
 </root>
