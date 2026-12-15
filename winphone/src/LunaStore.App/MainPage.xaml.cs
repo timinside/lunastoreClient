@@ -32,6 +32,8 @@ namespace LunaStore.App
             InitializeComponent();
             var v = Windows.ApplicationModel.Package.Current.Id.Version;
             VersionText.Text = "v" + v.Major + "." + v.Minor + "." + v.Build;
+            UpdateHeaderUser(null, null);
+            SizeChanged += MainPage_SizeChanged;
         }
 
         async void RefreshTab_Click(object sender, RoutedEventArgs e)
@@ -40,8 +42,34 @@ namespace LunaStore.App
             else if (Tabs.SelectedIndex == 1) await LoadCatalogAsync();
             else if (Tabs.SelectedIndex == 2) await SearchAsync();
             else if (Tabs.SelectedIndex == 3) await LoadCollectionsAsync();
-            else if (Tabs.SelectedIndex == 4) await LoadProfileAsync();
-            else if (Tabs.SelectedIndex == 6) await RefreshStorageAsync();
+        }
+
+        async void ProfileHeader_Click(object sender, RoutedEventArgs e)
+        {
+            if (!App.Client.IsAuthenticated)
+            {
+                Login_Click(sender, e);
+                return;
+            }
+
+            ProfileOverlay.Visibility = Visibility.Visible;
+            await LoadProfileAsync();
+        }
+
+        async void SettingsHeader_Click(object sender, RoutedEventArgs e)
+        {
+            SettingsOverlay.Visibility = Visibility.Visible;
+            await RefreshStorageAsync();
+        }
+
+        void CloseProfileOverlay_Click(object sender, RoutedEventArgs e)
+        {
+            ProfileOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        void CloseSettingsOverlay_Click(object sender, RoutedEventArgs e)
+        {
+            SettingsOverlay.Visibility = Visibility.Collapsed;
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -576,6 +604,26 @@ namespace LunaStore.App
             ShowCollections();
         }
 
+        void MainPage_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            HeaderUserName.Visibility = e.NewSize.Width < 500 ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        void UpdateHeaderUser(string name, string avatarUrl)
+        {
+            HeaderUserName.Text = string.IsNullOrWhiteSpace(name) ? "Guest" : name;
+            if (!string.IsNullOrWhiteSpace(avatarUrl))
+            {
+                HeaderAvatarBrush.ImageSource = new BitmapImage(new Uri(avatarUrl));
+                HeaderAvatarPlaceholder.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                HeaderAvatarBrush.ImageSource = null;
+                HeaderAvatarPlaceholder.Visibility = Visibility.Visible;
+            }
+        }
+
         async Task LoadProfileAsync()
         {
             if (!App.Client.IsAuthenticated)
@@ -593,6 +641,7 @@ namespace LunaStore.App
             {
                 var me = await App.Client.GetMeAsync();
                 var notifications = await App.Client.GetNotificationsAsync();
+                UpdateHeaderUser(me.Username, me.AvatarUrl);
                 ProfileName.Text = me.Username;
                 ProfileDescription.Text = me.Description ?? string.Empty;
                 ProfileBadge.Text = me.IsDeveloper ? Strings.Get("DeveloperBadge") : string.Empty;

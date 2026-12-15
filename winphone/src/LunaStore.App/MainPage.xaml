@@ -87,20 +87,38 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" Margin="0,0,8,0" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="LunaStore" Style="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBlock x:Name="VersionText" Margin="6,0,0,0" VerticalAlignment="Bottom" FontSize="12" Foreground="{ThemeResource MutedBrush}" />
             </StackPanel>
-            <Button Grid.Column="2" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0">
+            <Button Grid.Column="2" x:Name="ProfileHeaderButton" Click="ProfileHeader_Click" Background="Transparent" BorderThickness="0" Padding="4,2">
+                <StackPanel Orientation="Horizontal">
+                    <Grid Width="28" Height="28" Margin="0,0,6,0">
+                        <Ellipse Fill="{ThemeResource CardBrush}" />
+                        <Ellipse>
+                            <Ellipse.Fill>
+                                <ImageBrush x:Name="HeaderAvatarBrush" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <SymbolIcon x:Name="HeaderAvatarPlaceholder" Symbol="Contact" />
+                    </Grid>
+                    <TextBlock x:Name="HeaderUserName" Text="Guest" VerticalAlignment="Center" MaxWidth="120" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="3" x:Name="SettingsHeaderButton" Click="SettingsHeader_Click" Background="Transparent" BorderThickness="0">
+                <SymbolIcon Symbol="Setting" />
+            </Button>
+            <Button Grid.Column="4" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0">
                 <SymbolIcon Symbol="Refresh" />
             </Button>
-            <Button Grid.Column="3" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
+            <Button Grid.Column="5" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
                 <SymbolIcon Symbol="Download" />
             </Button>
         </Grid>
-
         <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
             <PivotItem x:Uid="HomeTab">
                 <ScrollViewer>
@@ -215,7 +233,22 @@
                 </Grid>
             </PivotItem>
 
-            <PivotItem x:Uid="ProfileTab">
+            <PivotItem x:Uid="DevTab">
+                <Grid>
+                    <TextBlock x:Uid="DevUnavailable" Margin="12,12,12,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                </Grid>
+            </PivotItem>
+
+        </Pivot>
+
+        <Grid x:Name="ProfileOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Margin="12,8" Click="CloseProfileOverlay_Click" />
+            <Grid Grid.Row="1">
+
                 <ScrollViewer>
                     <StackPanel Margin="12,8">
                         <StackPanel x:Name="SignedOut">
@@ -283,15 +316,18 @@
                         <TextBlock x:Name="ProfileStatus" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>
                 </ScrollViewer>
-            </PivotItem>
+            
+            </Grid>
+        </Grid>
 
-            <PivotItem x:Uid="DevTab">
-                <Grid>
-                    <TextBlock x:Uid="DevUnavailable" Margin="12,12,12,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                </Grid>
-            </PivotItem>
+        <Grid x:Name="SettingsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Margin="12,8" Click="CloseSettingsOverlay_Click" />
+            <Grid Grid.Row="1">
 
-            <PivotItem x:Uid="SettingsTab">
                 <ScrollViewer>
                     <StackPanel Margin="12,8">
                         <TextBlock x:Uid="LanguageLabel" />
@@ -323,9 +359,9 @@
                         <TextBlock Text="LunaStore API: v3 (https://api.lunastore.app)" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
                     </StackPanel>
                 </ScrollViewer>
-            </PivotItem>
-        </Pivot>
-
+            
+            </Grid>
+        </Grid>
         <Grid x:Name="DownloadsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#CC000000">
             <Grid Margin="16,56,16,16" Background="{ThemeResource CardBrush}" Padding="12">
                 <Grid.RowDefinitions>
