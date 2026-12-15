@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using Windows.System;
 using Windows.UI.Text;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -21,6 +20,7 @@ namespace LunaStore.App.Services
 
             var lines = text.Replace("\r\n", "\n").Split('\n');
             var list = new List<string>();
+            var quote = new List<string>();
             Paragraph para = null;
             foreach (var raw in lines)
             {
@@ -28,27 +28,29 @@ namespace LunaStore.App.Services
                 if (string.IsNullOrWhiteSpace(line))
                 {
                     FlushList(block, list);
+                    FlushQuote(block, quote);
                     para = null;
                     continue;
                 }
 
                 if (line.StartsWith("- ") || line.StartsWith("* "))
                 {
+                    FlushQuote(block, quote);
                     list.Add(line.Substring(2).Trim());
                     para = null;
                     continue;
                 }
 
-                FlushList(block, list);
-
                 if (line.StartsWith("> "))
                 {
-                    var p = new Paragraph { Margin = new Thickness(8, 4, 0, 4) };
-                    AddInlines(p.Inlines, line.Substring(2).Trim(), true);
-                    block.Blocks.Add(p);
+                    FlushList(block, list);
+                    quote.Add(line.Substring(2).Trim());
                     para = null;
                     continue;
                 }
+
+                FlushList(block, list);
+                FlushQuote(block, quote);
 
                 var m = Regex.Match(line, "^(#{1,3})\\s+(.*)$");
                 if (m.Success)
@@ -75,6 +77,56 @@ namespace LunaStore.App.Services
             }
 
             FlushList(block, list);
+            FlushQuote(block, quote);
+        }
+
+        static void FlushQuote(RichTextBlock block, List<string> lines)
+        {
+            if (lines.Count == 0)
+            {
+                return;
+            }
+
+            var first = lines[0];
+            var m = Regex.Match(first, @"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$", RegexOptions.IgnoreCase);
+            string label = null;
+            var start = 0;
+            if (m.Success)
+            {
+                label = m.Groups[1].Value.ToUpperInvariant();
+                start = 1;
+            }
+
+            var p = new Paragraph { Margin = new Thickness(8, 4, 0, 4) };
+            if (label != null)
+            {
+                var b = new Bold();
+                b.Inlines.Add(new Run { Text = label });
+                p.Inlines.Add(b);
+            }
+
+            var hasContent = false;
+            for (var i = start; i < lines.Count; i++)
+            {
+                var line = lines[i];
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
+                if (label != null || hasContent)
+                {
+                    p.Inlines.Add(new LineBreak());
+                }
+                AddInlines(p.Inlines, line, label == null);
+                hasContent = true;
+            }
+
+            if (hasContent || label != null)
+            {
+                block.Blocks.Add(p);
+            }
+
+            lines.Clear();
         }
 
         static void FlushList(RichTextBlock block, List<string> items)
@@ -132,10 +184,10 @@ namespace LunaStore.App.Services
                     var end = text.IndexOf(')', close + 2);
                     if (end > close + 2)
                     {
-                        var label = text.Substring(link + 1, close - link - 1);
+                        var labelText = text.Substring(link + 1, close - link - 1);
                         var url = text.Substring(close + 2, end - close - 2);
                         var hl = new Hyperlink();
-                        hl.Inlines.Add(MakeRun(label, italic, false));
+                        hl.Inlines.Add(MakeRun(labelText, italic, false));
                         Uri uri;
                         if (Uri.TryCreate(url, UriKind.Absolute, out uri))
                         {

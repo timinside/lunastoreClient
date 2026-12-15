@@ -233,12 +233,6 @@
                 </Grid>
             </PivotItem>
 
-            <PivotItem x:Uid="DevTab">
-                <Grid>
-                    <TextBlock x:Uid="DevUnavailable" Margin="12,12,12,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                </Grid>
-            </PivotItem>
-
         </Pivot>
 
         <Grid x:Name="ProfileOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">

@@ -39,7 +39,7 @@ namespace LunaStore.App.Services
 
         static string PickMessage()
         {
-            var en = Settings.Language == "en-US";
+            var lang = Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name ?? string.Empty; var en = lang.StartsWith("en", StringComparison.OrdinalIgnoreCase);
             var messages = en
                 ? new[]
                 {

@@ -46,12 +46,6 @@ namespace LunaStore.App
 
         async void ProfileHeader_Click(object sender, RoutedEventArgs e)
         {
-            if (!App.Client.IsAuthenticated)
-            {
-                Login_Click(sender, e);
-                return;
-            }
-
             ProfileOverlay.Visibility = Visibility.Visible;
             await LoadProfileAsync();
         }
@@ -264,7 +258,7 @@ namespace LunaStore.App
 
         static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
         {
-            if (Settings.Language != "en-US" || apps == null) return;
+            if (!((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase) || apps == null) return;
             foreach (var app in apps)
             {
                 if (!string.IsNullOrWhiteSpace(app.SloganEn)) app.Slogan = app.SloganEn;
@@ -275,23 +269,34 @@ namespace LunaStore.App
         static string CategoryName(V3Category cat)
         {
             var name = cat == null ? string.Empty : (cat.Name ?? string.Empty);
-            if (Settings.Language != "en-US") return name;
+            if (!((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase)) return name;
             var key = name.Trim().ToLowerInvariant();
-            if (key == "\u043e\u0444\u0438\u0441\u043d\u044b\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f") return "Office apps";
-            if (key == "\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435") return "Development";
-            if (key == "\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0438 \u0434\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f") return "System & add-ons";
-            if (key == "\u0442\u0435\u043c\u044b \u043e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u044f") return "Themes";
-            if (key == "\u0438\u0433\u0440\u044b") return "Games";
-            if (key == "\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442") return "Internet";
-            if (key == "\u043c\u0443\u043b\u044c\u0442\u0438\u043c\u0435\u0434\u0438\u0430") return "Multimedia";
-            if (key == "\u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044f") return "Navigation";
-            if (key == "\u043f\u0440\u043e\u0447\u0435\u0435") return "Other";
+            if (key == "\u043e\u0444\u0438\u0441\u043d\u044b\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f" || key == "\u043e\u0444\u0438\u0441") return "Office apps";
+            if (key == "\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435" || key == "\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430" || key == "\u0434\u043b\u044f \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u043e\u0432") return "Development";
+            if (key == "\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0438 \u0434\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f" || key == "\u0441\u0438\u0441\u0442\u0435\u043c\u0430" || key == "\u0441\u0438\u0441\u0442\u0435\u043c\u043d\u044b\u0435") return "System & add-ons";
+            if (key == "\u0442\u0435\u043c\u044b \u043e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u044f" || key == "\u0442\u0435\u043c\u044b" || key == "\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f") return "Themes";
+            if (key == "\u0438\u0433\u0440\u044b" || key == "\u0438\u0433\u0440\u0430") return "Games";
+            if (key == "\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442" || key == "\u0441\u0435\u0442\u044c") return "Internet";
+            if (key == "\u043c\u0443\u043b\u044c\u0442\u0438\u043c\u0435\u0434\u0438\u0430" || key == "\u0430\u0443\u0434\u0438\u043e \u0438 \u0432\u0438\u0434\u0435\u043e" || key == "\u043c\u0443\u0437\u044b\u043a\u0430 \u0438 \u0432\u0438\u0434\u0435\u043e") return "Multimedia";
+            if (key == "\u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044f" || key == "\u043a\u0430\u0440\u0442\u044b") return "Navigation";
+            if (key == "\u043f\u0440\u043e\u0447\u0435\u0435" || key == "\u0434\u0440\u0443\u0433\u043e\u0435") return "Other";
             if (key == "\u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c") return "Security";
-            if (key == "\u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435") return "Social";
-            if (key == "\u0443\u0442\u0438\u043b\u0438\u0442\u044b") return "Utilities";
-            if (key == "\u0444\u043e\u0442\u043e \u0438 \u0432\u0438\u0434\u0435\u043e") return "Photo & video";
-            if (key == "\u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 \u0438 \u0444\u0438\u0442\u043d\u0435\u0441") return "Health & fitness";
+            if (key == "\u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435" || key == "\u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0441\u0435\u0442\u0438" || key == "\u0441\u043e\u0446\u0441\u0435\u0442\u0438") return "Social";
+            if (key == "\u0443\u0442\u0438\u043b\u0438\u0442\u044b" || key == "\u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b") return "Utilities";
+            if (key == "\u0444\u043e\u0442\u043e \u0438 \u0432\u0438\u0434\u0435\u043e" || key == "\u0444\u043e\u0442\u043e" || key == "\u0432\u0438\u0434\u0435\u043e") return "Photo & video";
+            if (key == "\u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 \u0438 \u0444\u0438\u0442\u043d\u0435\u0441" || key == "\u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435") return "Health & fitness";
             if (key == "\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435") return "Education";
+            if (key == "\u0431\u0438\u0437\u043d\u0435\u0441") return "Business";
+            if (key == "\u0440\u0430\u0437\u0432\u043b\u0435\u0447\u0435\u043d\u0438\u044f") return "Entertainment";
+            if (key == "\u0441\u0432\u044f\u0437\u044c") return "Communication";
+            if (key == "\u043d\u043e\u0432\u043e\u0441\u0442\u0438") return "News";
+            if (key == "\u043f\u043e\u0433\u043e\u0434\u0430") return "Weather";
+            if (key == "\u043f\u0443\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u0438\u044f") return "Travel";
+            if (key == "\u0441\u043f\u043e\u0440\u0442") return "Sports";
+            if (key == "\u0444\u0438\u043d\u0430\u043d\u0441\u044b") return "Finance";
+            if (key == "\u043f\u043e\u043a\u0443\u043f\u043a\u0438") return "Shopping";
+            if (key == "\u043a\u043d\u0438\u0433\u0438") return "Books";
+            if (key == "\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f") return "Apps";
             return name;
         }
         async Task LoadCategoriesAsync()
