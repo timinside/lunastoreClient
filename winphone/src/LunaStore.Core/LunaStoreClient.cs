@@ -629,8 +629,8 @@ namespace LunaStore.Core
             if (includeAuth
                 && !string.IsNullOrEmpty(_tokens.AccessToken)
                 && string.Equals(
-                    uri.GetLeftPart(UriPartial.Authority),
-                    _baseUri.GetLeftPart(UriPartial.Authority),
+                    uri.GetComponents(UriComponents.SchemeAndServer, UriFormat.Unescaped),
+                    _baseUri.GetComponents(UriComponents.SchemeAndServer, UriFormat.Unescaped),
                     StringComparison.OrdinalIgnoreCase))
             {
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _tokens.AccessToken);
