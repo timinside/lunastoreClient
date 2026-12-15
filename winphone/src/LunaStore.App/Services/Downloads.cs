@@ -616,11 +616,19 @@ namespace LunaStore.App.Services
 
             try
             {
-                return await DownloadsFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+                var folder = await DownloadsFolder.CreateFolderAsync("LunaStore", CreationCollisionOption.OpenIfExists);
+                return await folder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
             }
             catch
             {
-                return await ApplicationData.Current.LocalFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+                try
+                {
+                    return await DownloadsFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+                }
+                catch
+                {
+                    return await ApplicationData.Current.LocalFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+                }
             }
         }
 
