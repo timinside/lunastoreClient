@@ -40,7 +40,7 @@
   <data name="NoFilesText" xml:space="preserve"><value>Совместимо с этим телефоном, но файлов нет</value></data>
   <data name="DownloadingText" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="SavedText" xml:space="preserve"><value>Файл сохранён:</value></data>
-  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Загрузки</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Ожидающие загрузки</value></data>
   <data name="DownloadsActive.Text" xml:space="preserve"><value>Текущие загрузки</value></data>
   <data name="DownloadsRecent.Text" xml:space="preserve"><value>Недавно загруженные</value></data>
   <data name="DownloadsEmpty.Text" xml:space="preserve"><value>Загрузок пока нет</value></data>
@@ -143,4 +143,11 @@
   <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Код подключения Device Portal</value></data>
   <data name="NoContentForDownloadText" xml:space="preserve"><value>Нет файлов для скачивания</value></data>
   <data name="TileUpdatesAvailable" xml:space="preserve"><value>Доступны обновления для ваших приложений =1</value></data>
+  <data name="PendingText" xml:space="preserve"><value>В очереди...</value></data>
+  <data name="InstallingText" xml:space="preserve"><value>Установка...</value></data>
+  <data name="AllSetTitle.Text" xml:space="preserve"><value>Всё готово.</value></data>
+  <data name="AllSetSubtitle.Text" xml:space="preserve"><value>Все приложения обновлены.</value></data>
+  <data name="UpdateAllButton.Content" xml:space="preserve"><value>Обновить все</value></data>
+  <data name="CancelAllButton.Content" xml:space="preserve"><value>Отменить все</value></data>
+  <data name="AppsCountText" xml:space="preserve"><value>Приложения</value></data>
 </root>

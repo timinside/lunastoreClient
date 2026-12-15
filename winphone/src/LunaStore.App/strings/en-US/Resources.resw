@@ -40,7 +40,7 @@
   <data name="NoFilesText" xml:space="preserve"><value>Compatible with this phone, but there are no files</value></data>
   <data name="DownloadingText" xml:space="preserve"><value>Downloading…</value></data>
   <data name="SavedText" xml:space="preserve"><value>Saved file:</value></data>
-  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Pending downloads</value></data>
   <data name="DownloadsActive.Text" xml:space="preserve"><value>Current downloads</value></data>
   <data name="DownloadsRecent.Text" xml:space="preserve"><value>Recently downloaded</value></data>
   <data name="DownloadsEmpty.Text" xml:space="preserve"><value>No downloads yet</value></data>
@@ -143,4 +143,11 @@
   <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Device Portal pairing code</value></data>
   <data name="NoContentForDownloadText" xml:space="preserve"><value>No content for download available</value></data>
   <data name="TileUpdatesAvailable" xml:space="preserve"><value>Updates available for your apps =1</value></data>
+  <data name="PendingText" xml:space="preserve"><value>Pending...</value></data>
+  <data name="InstallingText" xml:space="preserve"><value>Installing...</value></data>
+  <data name="AllSetTitle.Text" xml:space="preserve"><value>You're all set.</value></data>
+  <data name="AllSetSubtitle.Text" xml:space="preserve"><value>All your apps are up to date.</value></data>
+  <data name="UpdateAllButton.Content" xml:space="preserve"><value>Update all</value></data>
+  <data name="CancelAllButton.Content" xml:space="preserve"><value>Cancel all</value></data>
+  <data name="AppsCountText" xml:space="preserve"><value>Apps</value></data>
 </root>

@@ -356,37 +356,69 @@
             
             </Grid>
         </Grid>
-        <Grid x:Name="DownloadsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#CC000000">
-            <Grid Margin="16,56,16,16" Background="{ThemeResource CardBrush}" Padding="12">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock x:Uid="DownloadsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
-                    <Button Grid.Column="1" Click="DownloadsClose_Click" Background="Transparent" BorderThickness="0">
-                        <SymbolIcon Symbol="Cancel" />
-                    </Button>
-                </Grid>
-                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,4"><TextBlock x:Uid="DownloadsActive" Foreground="{ThemeResource MutedBrush}" VerticalAlignment="Center" /><Button x:Uid="CancelDownloadsButton" Margin="12,0,0,0" Click="CancelDownloads_Click" /></StackPanel>
-                <StackPanel Grid.Row="2">
-                    <ListView x:Name="DownloadsActiveList" ItemTemplate="{StaticResource DownloadTemplate}" SelectionMode="None" />
-                    <TextBlock x:Name="DownloadsEmpty" x:Uid="DownloadsEmpty" Foreground="{ThemeResource MutedBrush}" Margin="0,8,0,0" Visibility="Collapsed" />
-                    <TextBlock x:Uid="DownloadsRecent" Margin="0,12,0,4" Foreground="{ThemeResource MutedBrush}" />
-                    <ListView x:Name="DownloadsRecentList" ItemTemplate="{StaticResource DownloadTemplate}" SelectionMode="None" />
-                </StackPanel>
-                <TextBlock Grid.Row="3" x:Uid="UpdatesTitle" Margin="0,12,0,4" Foreground="{ThemeResource MutedBrush}" />
-                <StackPanel Grid.Row="4">
-                    <ListView x:Name="UpdatesList" ItemTemplate="{StaticResource UpdateTemplate}" SelectionMode="None" />
-                    <TextBlock x:Name="UpdatesEmpty" x:Uid="UpdatesEmpty" Foreground="{ThemeResource MutedBrush}" Margin="0,8,0,0" Visibility="Collapsed" />
-                    <Button x:Uid="CheckUpdatesButton" Margin="0,8,0,0" HorizontalAlignment="Left" Click="CheckUpdates_Click" />
+        <Grid x:Name="DownloadsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Click="DownloadsClose_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Uid="DownloadsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </Grid>
+            <Grid x:Name="DownloadsSummaryRow" Grid.Row="1" Padding="12,0,12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="DownloadsCountText" VerticalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
+                <Button Grid.Column="1" x:Name="DownloadsActionButton" Click="DownloadsAction_Click" />
+            </Grid>
+            <Grid Grid.Row="2">
+                <ListView x:Name="DownloadsList" SelectionMode="None" IsItemClickEnabled="False">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="12,8" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="48" Height="48">
+                                    <Image Width="40" Height="40" Source="{Binding IconUrl}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <ProgressRing IsActive="{Binding IsPending}" Width="48" Height="48" Visibility="{Binding RingVisibility}" />
+                                </Grid>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="{Binding StatusLine}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Visibility="{Binding CancelVisibility}" Tag="{Binding}" Click="CancelDownloadItem_Click" Background="Transparent" BorderThickness="0">
+                                        <SymbolIcon Symbol="Cancel" />
+                                    </Button>
+                                    <Button Visibility="{Binding UpdateVisibility}" Tag="{Binding}" Click="Update_Click" Content="{Binding ActionLabel}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <StackPanel x:Name="DownloadsEmptyState" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+                    <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,16" />
+                    <TextBlock x:Uid="AllSetTitle" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" />
+                    <TextBlock x:Uid="AllSetSubtitle" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,8,0,16" />
+                    <Button x:Uid="CheckUpdatesButton" Click="CheckUpdates_Click" HorizontalAlignment="Center" />
                 </StackPanel>
             </Grid>
         </Grid>

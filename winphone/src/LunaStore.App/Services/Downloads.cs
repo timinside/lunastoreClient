@@ -18,12 +18,17 @@ namespace LunaStore.App.Services
         double _progress;
         string _status;
         bool _isActive;
+        bool _isInstalling;
+        long _bytesReceived;
+        long _totalBytes;
 
         public long AppId { get; set; }
         public string Title { get; set; }
         public string IconUrl { get; set; }
         public string Version { get; set; }
         public long DistributionId { get; set; }
+        public long BytesReceived { get => _bytesReceived; set { _bytesReceived = value; Changed(nameof(BytesReceived)); Changed(nameof(StatusLine)); } }
+        public long TotalBytes { get => _totalBytes; set { _totalBytes = value; Changed(nameof(TotalBytes)); Changed(nameof(StatusLine)); } }
         public double Progress
         {
             get => _progress;
@@ -32,6 +37,11 @@ namespace LunaStore.App.Services
                 _progress = value;
                 Changed(nameof(Progress));
                 Changed(nameof(ProgressText));
+                Changed(nameof(StatusLine));
+                Changed(nameof(IsPending));
+                Changed(nameof(IsDownloading));
+                Changed(nameof(RingVisibility));
+                Changed(nameof(ProgressRingVisibility));
             }
         }
         public string Status
@@ -42,6 +52,7 @@ namespace LunaStore.App.Services
                 _status = value;
                 Changed(nameof(Status));
                 Changed(nameof(ProgressText));
+                Changed(nameof(StatusLine));
             }
         }
         public bool IsActive
@@ -52,9 +63,57 @@ namespace LunaStore.App.Services
                 _isActive = value;
                 Changed(nameof(IsActive));
                 Changed(nameof(ProgressText));
+                Changed(nameof(StatusLine));
+                Changed(nameof(IsPending));
+                Changed(nameof(IsDownloading));
+                Changed(nameof(CanCancel));
+                Changed(nameof(RingVisibility));
+                Changed(nameof(ProgressRingVisibility));
             }
         }
+        public bool IsInstalling
+        {
+            get => _isInstalling;
+            set
+            {
+                _isInstalling = value;
+                Changed(nameof(IsInstalling));
+                Changed(nameof(StatusLine));
+                Changed(nameof(CanCancel));
+                Changed(nameof(RingVisibility));
+                Changed(nameof(ProgressRingVisibility));
+                Changed(nameof(IsPending));
+                Changed(nameof(IsDownloading));
+            }
+        }
+        public bool IsPending => IsActive && !IsInstalling && Progress <= 0;
+        public bool IsDownloading => IsActive && !IsInstalling && Progress > 0;
+        public bool CanCancel => IsActive && !IsInstalling;
+        public Windows.UI.Xaml.Visibility RingVisibility => (IsPending || IsDownloading) ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+        public Windows.UI.Xaml.Visibility ProgressRingVisibility => IsDownloading ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
         public string ProgressText => IsActive ? ((int)(Progress * 100)) + "%" : Status;
+        public string StatusLine
+        {
+            get
+            {
+                if (IsInstalling) return FormatSize(TotalBytes > 0 ? TotalBytes : BytesReceived) + " вЂў " + Strings.Get("InstallingText");
+                if (IsDownloading)
+                {
+                    var percent = (int)(Progress * 100);
+                    if (TotalBytes > 0) return percent + "% of " + FormatSize(TotalBytes);
+                    return percent + "%";
+                }
+                if (IsPending) return (TotalBytes > 0 ? FormatSize(TotalBytes) + " вЂў " : string.Empty) + Strings.Get("PendingText");
+                return Status ?? string.Empty;
+            }
+        }
+        public static string FormatSize(long bytes)
+        {
+            if (bytes >= 1024 * 1024) return (bytes / 1024d / 1024d).ToString("0.#") + " MB";
+            if (bytes >= 1024) return (bytes / 1024d).ToString("0.#") + " KB";
+            if (bytes > 0) return bytes + " B";
+            return "0 B";
+        }
         public event PropertyChangedEventHandler PropertyChanged;
         void Changed(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
@@ -207,6 +266,18 @@ namespace LunaStore.App.Services
                 foreach (var pair in _cancel.ToList())
                 {
                     try { pair.Value.Cancel(); } catch { }
+                }
+            }
+        }
+
+        public void Cancel(long appId)
+        {
+            lock (_gate)
+            {
+                System.Threading.CancellationTokenSource cts;
+                if (_cancel.TryGetValue(appId, out cts))
+                {
+                    try { cts.Cancel(); } catch { }
                 }
             }
         }

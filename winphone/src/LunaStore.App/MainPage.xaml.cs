@@ -813,13 +813,73 @@ namespace LunaStore.App
 
         async void CheckUpdates_Click(object sender, RoutedEventArgs e)
         {
-            await App.Downloads.CheckUpdatesAsync();
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+            try
+            {
+                await App.Downloads.CheckUpdatesAsync();
+                RefreshDownloads();
+            }
+            finally
+            {
+                if (btn != null) btn.IsEnabled = true;
+            }
+        }
+
+        async void DownloadsAction_Click(object sender, RoutedEventArgs e)
+        {
+            var label = DownloadsActionButton.Content as string;
+            if (label == Strings.Get("CancelAllButton.Content"))
+            {
+                App.Downloads.CancelActive();
+                RefreshDownloads();
+                return;
+            }
+
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+            try
+            {
+                await App.Downloads.CheckUpdatesAsync();
+                var updates = App.Downloads.Updates.Where(u => !(u.AppId < 0 && string.IsNullOrWhiteSpace(u.ActionUrl))).ToList();
+                foreach (var update in updates)
+                {
+                    if (update.AppId < 0)
+                    {
+                        continue;
+                    }
+                    try
+                    {
+                        await App.Downloads.DownloadAsync(update.AppId, update.Title, update.IconUrl, update.NewVersion, update.DistributionId, true);
+                    }
+                    catch
+                    {
+                    }
+                    RefreshDownloads();
+                }
+                RefreshDownloads();
+            }
+            finally
+            {
+                if (btn != null) btn.IsEnabled = true;
+            }
+        }
+
+        void CancelDownloadItem_Click(object sender, RoutedEventArgs e)
+        {
+            var row = (sender as FrameworkElement)?.Tag as PendingRow;
+            if (row == null) return;
+            App.Downloads.Cancel(row.AppId);
             RefreshDownloads();
         }
 
         async void Update_Click(object sender, RoutedEventArgs e)
         {
-            if (!((sender as FrameworkElement)?.Tag is UpdateItem update))
+            var tag = (sender as FrameworkElement)?.Tag;
+            var update = tag as UpdateItem;
+            var row = tag as PendingRow;
+            if (update == null && row != null) update = row.Update;
+            if (update == null)
             {
                 return;
             }
@@ -893,11 +953,89 @@ namespace LunaStore.App
 
         void RefreshDownloads()
         {
-            DownloadsActiveList.ItemsSource = App.Downloads.Active;
-            DownloadsRecentList.ItemsSource = App.Downloads.RecentCompleted();
-            UpdatesList.ItemsSource = App.Downloads.Updates;
-            DownloadsEmpty.Visibility = App.Downloads.Active.Count == 0 && App.Downloads.RecentCompleted().Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            UpdatesEmpty.Visibility = App.Downloads.Updates.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            var rows = new List<PendingRow>();
+            foreach (var item in App.Downloads.Active)
+            {
+                rows.Add(new PendingRow
+                {
+                    AppId = item.AppId,
+                    Title = item.Title,
+                    IconUrl = item.IconUrl,
+                    StatusLine = item.StatusLine,
+                    IsPending = item.IsPending,
+                    IsDownloading = item.IsDownloading,
+                    IsInstalling = item.IsInstalling,
+                    CanCancel = item.CanCancel,
+                    CanUpdate = false,
+                    ActionLabel = string.Empty,
+                    Tag = item
+                });
+            }
+            foreach (var update in App.Downloads.Updates)
+            {
+                if (update.AppId < 0 && string.IsNullOrWhiteSpace(update.ActionUrl)) continue;
+                rows.Add(new PendingRow
+                {
+                    AppId = update.AppId,
+                    Title = update.Title,
+                    IconUrl = update.IconUrl,
+                    StatusLine = update.StatusText,
+                    IsPending = false,
+                    IsDownloading = false,
+                    IsInstalling = false,
+                    CanCancel = false,
+                    CanUpdate = true,
+                    ActionLabel = Strings.Get("UpdateButton.Content"),
+                    Tag = update,
+                    Update = update
+                });
+            }
+
+            DownloadsList.ItemsSource = rows;
+            DownloadsCountText.Text = Strings.Get("AppsCountText") + " (" + rows.Count + ")";
+
+            var hasActive = App.Downloads.Active.Any();
+            var hasCancelable = App.Downloads.Active.Any(x => x.CanCancel);
+            var hasUpdates = App.Downloads.Updates.Any(u => !(u.AppId < 0 && string.IsNullOrWhiteSpace(u.ActionUrl)));
+
+            if (hasCancelable)
+            {
+                DownloadsActionButton.Content = Strings.Get("CancelAllButton.Content");
+                DownloadsActionButton.Visibility = Visibility.Visible;
+            }
+            else if (hasUpdates)
+            {
+                DownloadsActionButton.Content = Strings.Get("UpdateAllButton.Content");
+                DownloadsActionButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                DownloadsActionButton.Visibility = Visibility.Collapsed;
+            }
+
+            var empty = rows.Count == 0;
+            DownloadsSummaryRow.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+            DownloadsList.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+            DownloadsEmptyState.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public sealed class PendingRow
+        {
+            public long AppId { get; set; }
+            public string Title { get; set; }
+            public string IconUrl { get; set; }
+            public string StatusLine { get; set; }
+            public bool IsPending { get; set; }
+            public bool IsDownloading { get; set; }
+            public bool IsInstalling { get; set; }
+            public bool CanCancel { get; set; }
+            public bool CanUpdate { get; set; }
+            public string ActionLabel { get; set; }
+            public object Tag { get; set; }
+            public UpdateItem Update { get; set; }
+            public Windows.UI.Xaml.Visibility RingVisibility => (IsPending || IsDownloading) ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+            public Windows.UI.Xaml.Visibility CancelVisibility => CanCancel ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+            public Windows.UI.Xaml.Visibility UpdateVisibility => CanUpdate ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
         }
 
         void AllowIncompatibleToggle_Toggled(object sender, RoutedEventArgs e)
