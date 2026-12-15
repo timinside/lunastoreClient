@@ -316,7 +316,7 @@ namespace LunaStore.App
                 var items = new List<Tuple<V3Collection, CheckBox, bool>>();
                 foreach (var collection in collections.Results)
                 {
-                    var apps = await App.Client.GetCollectionAppsAsync(collection.Id, 1, 100);
+                    var apps = await App.Client.GetCollectionAppsAsync(collection.Id, 100);
                     var has = apps.Results.Any(a => a.Id == _app.Id);
                     var cb = new CheckBox { Content = collection.Title, IsChecked = has, Tag = collection };
                     panel.Children.Add(cb);
