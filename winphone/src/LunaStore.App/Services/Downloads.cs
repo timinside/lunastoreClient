@@ -313,7 +313,7 @@ namespace LunaStore.App.Services
             });
             if (found.Any(x => x.AppId >= 0))
             {
-                Tiles.Update("Доступны обновления для ваших приложений =1");
+                Tiles.Update(Strings.Get("TileUpdatesAvailable"));
                 Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count(x => x.AppId >= 0).ToString());
             }
         }

@@ -239,34 +239,23 @@ namespace LunaStore.App
             var name = cat == null ? string.Empty : (cat.Name ?? string.Empty);
             if (Settings.Language != "en-US") return name;
             var key = name.Trim().ToLowerInvariant();
-            if (key == "офисные приложения") return "Office apps";
-            if (key == "программирование") return "Development";
-            if (key == "система и дополнения") return "System & add-ons";
-            if (key == "темы оформления") return "Themes";
-            if (key == "игры") return "Games";
-            if (key == "интернет") return "Internet";
-            if (key == "мультимедиа") return "Multimedia";
-            if (key == "навигация") return "Navigation";
-            if (key == "прочее") return "Other";
-            if (key == "безопасность") return "Security";
-            if (key == "социальные") return "Social";
-            if (key == "утилиты") return "Utilities";
-            if (key == "фото и видео") return "Photo & video";
-            if (key == "здоровье и фитнес") return "Health & fitness";
-            if (key == "образование") return "Education";
+            if (key == "\u043e\u0444\u0438\u0441\u043d\u044b\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f") return "Office apps";
+            if (key == "\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435") return "Development";
+            if (key == "\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0438 \u0434\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f") return "System & add-ons";
+            if (key == "\u0442\u0435\u043c\u044b \u043e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u044f") return "Themes";
+            if (key == "\u0438\u0433\u0440\u044b") return "Games";
+            if (key == "\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442") return "Internet";
+            if (key == "\u043c\u0443\u043b\u044c\u0442\u0438\u043c\u0435\u0434\u0438\u0430") return "Multimedia";
+            if (key == "\u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044f") return "Navigation";
+            if (key == "\u043f\u0440\u043e\u0447\u0435\u0435") return "Other";
+            if (key == "\u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c") return "Security";
+            if (key == "\u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435") return "Social";
+            if (key == "\u0443\u0442\u0438\u043b\u0438\u0442\u044b") return "Utilities";
+            if (key == "\u0444\u043e\u0442\u043e \u0438 \u0432\u0438\u0434\u0435\u043e") return "Photo & video";
+            if (key == "\u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 \u0438 \u0444\u0438\u0442\u043d\u0435\u0441") return "Health & fitness";
+            if (key == "\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435") return "Education";
             return name;
         }
-
-        static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
-        {
-            if (Settings.Language != "en-US" || apps == null) return;
-            foreach (var app in apps)
-            {
-                if (!string.IsNullOrWhiteSpace(app.SloganEn)) app.Slogan = app.SloganEn;
-                if (!string.IsNullOrWhiteSpace(app.DescriptionEn)) app.Description = app.DescriptionEn;
-            }
-        }
-
         async Task LoadCategoriesAsync()
         {
             try

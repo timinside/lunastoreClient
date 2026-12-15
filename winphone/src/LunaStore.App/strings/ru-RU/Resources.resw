@@ -142,4 +142,5 @@
   <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Сайт</value></data>
   <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Код подключения Device Portal</value></data>
   <data name="NoContentForDownloadText" xml:space="preserve"><value>Нет файлов для скачивания</value></data>
+  <data name="TileUpdatesAvailable" xml:space="preserve"><value>Доступны обновления для ваших приложений =1</value></data>
 </root>

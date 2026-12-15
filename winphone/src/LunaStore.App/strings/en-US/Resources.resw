@@ -142,4 +142,5 @@
   <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Website</value></data>
   <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Device Portal pairing code</value></data>
   <data name="NoContentForDownloadText" xml:space="preserve"><value>No content for download available</value></data>
+  <data name="TileUpdatesAvailable" xml:space="preserve"><value>Updates available for your apps =1</value></data>
 </root>

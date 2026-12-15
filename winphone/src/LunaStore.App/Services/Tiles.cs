@@ -39,14 +39,24 @@ namespace LunaStore.App.Services
 
         static string PickMessage()
         {
-            var messages = new[]
-            {
-                "Рай для твайго старога камп'ютара =3",
-                "Доступны обновления? Загляни =1",
-                "Новые приложения ждут тебя =3",
-                "Старый телефон - новые находки =1",
-                "LunaStore на связи =3"
-            };
+            var en = Settings.Language == "en-US";
+            var messages = en
+                ? new[]
+                {
+                    "your phone still has power =3",
+                    "boring collection? fix it =1",
+                    "the store is still with you =3",
+                    "your phone is not trash =1",
+                    "LunaStore is here =3"
+                }
+                : new[]
+                {
+                    "твой телефон всё ещё может =3",
+                    "скучная коллекция? исправим =1",
+                    "магазин приложений всё ещё с тобой =3",
+                    "твой телефон - не мусорка =1",
+                    "LunaStore на связи =3"
+                };
             return messages[new Random().Next(messages.Length)];
         }
     }
