@@ -283,7 +283,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
-                RecordDebug(""home"", ex);
+                RecordDebug("home", ex);
             }
         }
 
@@ -309,11 +309,11 @@ namespace LunaStore.App
                 SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Category = cat.Id, Platform = Settings.Platform, Limit = 100 });
                 SearchList.ItemsSource = page.Results;
-                ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get(""SearchEmpty.Text""));
+                ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get("SearchEmpty.Text"));
             }
             catch (Exception ex)
             {
-                RecordDebug(""category-search"", ex);
+                RecordDebug("category-search", ex);
                 ShowEmpty(SearchEmpty, ex);
             }
         }
@@ -349,7 +349,7 @@ namespace LunaStore.App
 
             try
             {
-                var suggestions = await App.Client.GetSuggestionsAsync(text, ""apps"", 8);
+                var suggestions = await App.Client.GetSuggestionsAsync(text, "apps", 8);
                 var items = suggestions.Apps.Select(a => a.Title).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().Take(8).ToList();
                 SuggestionsList.ItemsSource = items;
                 SuggestionsList.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;

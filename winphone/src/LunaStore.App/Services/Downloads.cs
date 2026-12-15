@@ -257,8 +257,9 @@ namespace LunaStore.App.Services
                     Updates.Add(item);
                 }
             });
-            if (found.Any(x => x.AppId >= 0))`n            {`n                Tiles.Update("Доступны обновления для ваших приложений =1");`n            }`n            if (found.Any(x => x.AppId >= 0))
+            if (found.Any(x => x.AppId >= 0))
             {
+                Tiles.Update("Доступны обновления для ваших приложений =1");
                 Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count(x => x.AppId >= 0).ToString());
             }
         }

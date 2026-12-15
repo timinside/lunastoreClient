@@ -396,7 +396,7 @@ namespace LunaStore.App
 
             if (!App.Client.IsAuthenticated)
             {
-                Status.Text = Strings.Get(""SignInToCollectText"");
+                Status.Text = Strings.Get("SignInToCollectText");
                 return;
             }
 
