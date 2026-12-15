@@ -634,7 +634,7 @@ namespace LunaStore.App
 
                 try
                 {
-                    var reviews = await App.Client.GetUserReviewsAsync(me.Id, 20);
+                    LunaStore.Core.Models.Page<V3Review> reviews = null; try { reviews = await App.Client.GetMyReviewsAsync(20); } catch { reviews = await App.Client.GetUserReviewsAsync(me.Id, 20); }
                     ProfileReviewsList.ItemsSource = reviews.Results.Select(r => new { AppTitle = "#" + r.AppId, Text = (new string((char)0x2605, Math.Max(0, Math.Min(5, r.Rating)))) + " " + (string.IsNullOrWhiteSpace(r.Text) ? Strings.Get("EmptyReview1") : r.Text) }).ToList();
                 }
                 catch

@@ -222,6 +222,13 @@ namespace LunaStore.Core
             return SendAsync<Page<V3Review>>(HttpMethod.Get, WithQuery(IdPath("/v3/users/", userId) + "reviews/", query), null, false, cancellationToken);
         }
 
+        public Task<Page<V3Review>> GetMyReviewsAsync(int limit = 20, int offset = 0, CancellationToken cancellationToken = default)
+        {
+            var query = new Dictionary<string, string>();
+            AddLimitOffset(query, limit, offset);
+            return SendAsync<Page<V3Review>>(HttpMethod.Get, WithQuery("/v3/me/reviews/", query), null, true, cancellationToken);
+        }
+
         public Task<V3Me> GetMeAsync(CancellationToken cancellationToken = default)
         {
             return SendAsync<V3Me>(HttpMethod.Get, "/v3/me/", null, true, cancellationToken);
