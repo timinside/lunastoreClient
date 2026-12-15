@@ -115,12 +115,12 @@ namespace LunaStore.App
                 }
                 else if (compatible)
                 {
-                    Compatibility.Text = Strings.Get("NoFilesText");
+                    Compatibility.Text = Strings.Get("NoContentForDownloadText");
                     Compatibility.Visibility = Visibility.Visible;
                 }
                 else
                 {
-                    Compatibility.Text = Strings.Get("IncompatibleText");
+                    Compatibility.Text = anyDistribution == null ? Strings.Get("NoContentForDownloadText") : Strings.Get("IncompatibleText");
                     Compatibility.Visibility = Visibility.Visible;
                     if (_hasFile)
                     {

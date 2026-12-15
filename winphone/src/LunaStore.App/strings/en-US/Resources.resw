@@ -141,4 +141,5 @@
   <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Description</value></data>
   <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Website</value></data>
   <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Device Portal pairing code</value></data>
+  <data name="NoContentForDownloadText" xml:space="preserve"><value>No content for download available</value></data>
 </root>

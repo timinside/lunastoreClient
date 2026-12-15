@@ -141,4 +141,5 @@
   <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Описание</value></data>
   <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Сайт</value></data>
   <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Код подключения Device Portal</value></data>
+  <data name="NoContentForDownloadText" xml:space="preserve"><value>Нет файлов для скачивания</value></data>
 </root>

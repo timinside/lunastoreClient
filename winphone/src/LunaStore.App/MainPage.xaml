@@ -320,6 +320,7 @@
                             <Button x:Uid="TestErrorButton" Click="TestError_Click" />
                         </StackPanel>
                         <TextBlock x:Uid="AboutText" Margin="0,24,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                        <TextBlock Text="LunaStore API: v3 (https://api.lunastore.app)" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
                     </StackPanel>
                 </ScrollViewer>
             </PivotItem>
