@@ -65,6 +65,11 @@
   <data name="ThemeSystem" xml:space="preserve"><value>Система</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Темная</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Светлая</value></data>
+  <data name="ProfileDisplayLabel.Text" xml:space="preserve"><value>Отображение профиля</value></data>
+  <data name="ProfileDisplayDynamic" xml:space="preserve"><value>Динамически</value></data>
+  <data name="ProfileDisplayAvatarName" xml:space="preserve"><value>Аватар и имя</value></data>
+  <data name="ProfileDisplayAvatarOnly" xml:space="preserve"><value>Только аватар</value></data>
+  <data name="ProfileDisplayNameOnly" xml:space="preserve"><value>Только имя</value></data>
   <data name="RestartButton.Content" xml:space="preserve"><value>Перезапустить приложение</value></data>
   <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Само-обновление (не настроено)</value></data>
   <data name="SelfUpdateHint.Text" xml:space="preserve"><value>Когда будет настроено, LunaStore появится в списке обновлений.</value></data>
@@ -150,4 +155,7 @@
   <data name="UpdateAllButton.Content" xml:space="preserve"><value>Обновить все</value></data>
   <data name="CancelAllButton.Content" xml:space="preserve"><value>Отменить все</value></data>
   <data name="AppsCountText" xml:space="preserve"><value>Приложения</value></data>
+  <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Метод установки</value></data>
+  <data name="InstallMethodLaunch" xml:space="preserve"><value>Запуск установочного файла</value></data>
+  <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Только скачать</value></data>
 </root>

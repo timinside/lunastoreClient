@@ -348,18 +348,6 @@ namespace LunaStore.App.Services
                         });
                         Settings.LastDebug = "selfupdate:" + info.Version + "|" + (info.Url ?? string.Empty);
                     }
-                    else
-                    {
-                        found.Insert(0, new UpdateItem
-                        {
-                            AppId = -1,
-                            Title = Strings.Get("SelfUpdateItemTitle"),
-                            IconUrl = string.Empty,
-                            CurrentVersion = string.Empty,
-                            NewVersion = string.Empty,
-                            StatusTextOverride = Strings.Get("SelfUpdateNotConfigured")
-                        });
-                    }
                 }
                 catch (Exception ex)
                 {

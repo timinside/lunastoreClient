@@ -97,7 +97,7 @@
             </StackPanel>
             <Button Grid.Column="2" x:Name="ProfileHeaderButton" Click="ProfileHeader_Click" Background="Transparent" BorderThickness="0" Padding="4,2">
                 <StackPanel Orientation="Horizontal">
-                    <Grid Width="28" Height="28" Margin="0,0,6,0">
+                    <Grid x:Name="HeaderAvatarGrid" Width="28" Height="28" Margin="0,0,6,0">
                         <Ellipse Fill="{ThemeResource CardBrush}" />
                         <Ellipse>
                             <Ellipse.Fill>
@@ -116,7 +116,12 @@
                 <SymbolIcon Symbol="Refresh" />
             </Button>
             <Button Grid.Column="5" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
-                <SymbolIcon Symbol="Download" />
+                <Grid>
+                    <SymbolIcon Symbol="Download" />
+                    <Border x:Name="DownloadsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
+                        <TextBlock x:Name="DownloadsBadgeText" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,3,1" />
+                    </Border>
+                </Grid>
             </Button>
         </Grid>
         <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
@@ -328,6 +333,8 @@
                         <ComboBox x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged" />
                         <TextBlock x:Uid="ThemeLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="ThemeBox" SelectionChanged="ThemeBox_SelectionChanged" />
+                        <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="ProfileDisplayBox" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
                         <TextBlock x:Uid="RestartHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
                         <Button x:Uid="RestartButton" Margin="0,8,0,0" Click="Restart_Click" />
                         <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Toggled="AllowIncompatibleToggle_Toggled" Margin="0,16,0,0" />
@@ -338,6 +345,8 @@
                         <Button x:Uid="DebugButton" Margin="0,16,0,0" Click="Debug_Click" />
                         <ToggleSwitch x:Name="SelfUpdateToggle" x:Uid="SelfUpdateToggle" Margin="0,16,0,0" Toggled="SelfUpdateToggle_Toggled" />
                         <TextBlock x:Uid="SelfUpdateHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" />
                         <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="ForceUpdateMethodBox" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
                         <TextBlock x:Name="ForceUpdateMethodHintText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
@@ -418,7 +427,10 @@
                     <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,16" />
                     <TextBlock x:Uid="AllSetTitle" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" />
                     <TextBlock x:Uid="AllSetSubtitle" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,8,0,16" />
-                    <Button x:Uid="CheckUpdatesButton" Click="CheckUpdates_Click" HorizontalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="CheckUpdatesButton" x:Uid="CheckUpdatesButton" Click="CheckUpdates_Click" />
+                        <ProgressRing x:Name="CheckUpdatesRing" Width="20" Height="20" Margin="8,0,0,0" IsActive="False" Visibility="Collapsed" />
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </Grid>

@@ -54,10 +54,22 @@ namespace LunaStore.App.Services
             set => Store.Values["self_update"] = value;
         }
 
+        public static string InstallMethod
+        {
+            get => Store.Values.TryGetValue("install_method", out var value) ? (string)value : "launch";
+            set => Store.Values["install_method"] = value;
+        }
+
         public static string ForceUpdateMethod
         {
             get => Store.Values.TryGetValue("force_update_method", out var value) ? (string)value : "4";
             set => Store.Values["force_update_method"] = value;
+        }
+
+        public static string ProfileDisplayMode
+        {
+            get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "dynamic";
+            set => Store.Values["profile_display"] = value;
         }
     }
 }

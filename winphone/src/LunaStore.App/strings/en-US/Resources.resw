@@ -65,6 +65,11 @@
   <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ProfileDisplayLabel.Text" xml:space="preserve"><value>Profile display</value></data>
+  <data name="ProfileDisplayDynamic" xml:space="preserve"><value>Dynamic show</value></data>
+  <data name="ProfileDisplayAvatarName" xml:space="preserve"><value>Avatar and name</value></data>
+  <data name="ProfileDisplayAvatarOnly" xml:space="preserve"><value>Avatar only</value></data>
+  <data name="ProfileDisplayNameOnly" xml:space="preserve"><value>Name only</value></data>
   <data name="RestartButton.Content" xml:space="preserve"><value>Restart app</value></data>
   <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Self-update (not configured)</value></data>
   <data name="SelfUpdateHint.Text" xml:space="preserve"><value>When configured, LunaStore will appear in the updates list.</value></data>
@@ -150,4 +155,7 @@
   <data name="UpdateAllButton.Content" xml:space="preserve"><value>Update all</value></data>
   <data name="CancelAllButton.Content" xml:space="preserve"><value>Cancel all</value></data>
   <data name="AppsCountText" xml:space="preserve"><value>Apps</value></data>
+  <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Install method</value></data>
+  <data name="InstallMethodLaunch" xml:space="preserve"><value>Run installer file</value></data>
+  <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Download only</value></data>
 </root>
