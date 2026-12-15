@@ -108,18 +108,18 @@ namespace LunaStore.App
 
         void TestDownloadNotification_Click(object sender, RoutedEventArgs e)
         {
-            Notify.Toast(Strings.Get(\"DownloadsTitle.Text\"), Strings.Get(\"DownloadingText\") + \" LunaStore\");
+            Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " LunaStore");
         }
 
         void TestUpdateNotification_Click(object sender, RoutedEventArgs e)
         {
-            Notify.Toast(Strings.Get(\"UpdatesTitle.Text\"), \"LunaStore\");
+            Notify.Toast(Strings.Get("UpdatesTitle.Text"), "LunaStore");
         }
 
         void TestError_Click(object sender, RoutedEventArgs e)
         {
-            ShowEmpty(CatalogEmpty, new Exception(Strings.Get(\"NoDeveloperSiteText\")));
-            RecordDebug(\"test\", new Exception(\"test error\"));
+            ShowEmpty(CatalogEmpty, new Exception(Strings.Get("NoDeveloperSiteText")));
+            RecordDebug("test", new Exception("test error"));
         }
 
         async Task LoadPlatformsAsync()
