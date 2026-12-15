@@ -184,19 +184,23 @@ namespace LunaStore.App
 
         async Task SearchAsync()
         {
-            var text = SearchInput.Text.Trim();
+            var text = (SearchInput.Text ?? string.Empty).Trim();
             if (text.Length == 0)
             {
                 SearchList.ItemsSource = null;
-                ShowEmpty(SearchEmpty, true);
+                SearchEmpty.Text = Strings.Get("SearchEmpty");
+                SearchEmpty.Visibility = Visibility.Visible;
                 return;
             }
 
             try
             {
+                SearchEmpty.Visibility = Visibility.Collapsed;
+                SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Platform = Settings.Platform, Limit = 100 });
                 SearchList.ItemsSource = page.Results;
                 ShowEmpty(SearchEmpty, page.Results.Count == 0);
+                RecordDebug("search", new Exception(text + " -> " + page.Results.Count));
             }
             catch (Exception ex)
             {
@@ -334,7 +338,7 @@ namespace LunaStore.App
                 ProfileBadge.Visibility = me.IsDeveloper ? Visibility.Visible : Visibility.Collapsed;
                 if (!string.IsNullOrEmpty(me.AvatarUrl))
                 {
-                    ProfileAvatar.Source = new BitmapImage(new Uri(me.AvatarUrl));
+                    ProfileAvatarBrush.ImageSource = new BitmapImage(new Uri(me.AvatarUrl));
                 }
                 else
                 {

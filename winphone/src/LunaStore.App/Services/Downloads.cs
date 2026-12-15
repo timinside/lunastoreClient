@@ -122,7 +122,7 @@ namespace LunaStore.App.Services
                     }
 
                     name = string.Join("_", name.Split(Path.GetInvalidFileNameChars()));
-                    var file = await CreateFileAsync(name);
+                    var file = await CreateFileAsync(name, countInStorage);
                     var total = response.Content.Headers.ContentLength ?? -1;
                     using (var source = await response.Content.ReadAsStreamAsync())
                     using (var target = await file.OpenStreamForWriteAsync())
@@ -318,7 +318,8 @@ namespace LunaStore.App.Services
 
             try
             {
-                return await DownloadsFolder.GetFileAsync(name);
+                var folder = await ApplicationData.Current.LocalFolder.GetFolderAsync("Downloads");
+                return await folder.GetFileAsync(name);
             }
             catch
             {
@@ -368,8 +369,14 @@ namespace LunaStore.App.Services
             }
         }
 
-        static async Task<StorageFile> CreateFileAsync(string name)
+        static async Task<StorageFile> CreateFileAsync(string name, bool managed)
         {
+            if (managed)
+            {
+                var folder = await ApplicationData.Current.LocalFolder.CreateFolderAsync("Downloads", CreationCollisionOption.OpenIfExists);
+                return await folder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+            }
+
             try
             {
                 return await DownloadsFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);

@@ -58,17 +58,22 @@ Base URL: `https://api.lunastore.app`.
 
 ## Product decisions
 
-- Platform filter is always visible at the top; the default is the current device platform.
-- Incompatible applications stay visible but have no install action.
-- Tabs: catalog, search, collections, profile, settings on the right.
+- Platform filter is visible in Catalog, Search and Collections; the selected platform is the default scope.
+- Compatible applications show download/install; incompatible applications stay visible and can be downloaded only when the setting is enabled (no auto install/launch).
+- Tabs: catalog, search, collections, profile, development, settings.
+- Downloads icon above tabs shows active downloads, recent history and available updates.
+- Settings include language, incompatible-download toggle, debug info, and managed storage usage/clear cache.
+- Profile shows avatar and profile data from the API.
 - UI languages: Russian and English; a language change applies after a restart.
 - Windows 10 Mobile is the deployment target; Windows 10/11 desktop is the test target.
 
 ## Known limits
 
-- The phone catalog of the API is a set of WP 8.1 `.xap` files. Windows 10 Mobile cannot install a `.xap` directly; it needs an external XAP deployer. The app downloads the file to the Downloads folder and hands it to the shell.
+- The phone catalog of the API is mostly WP 8.1 `.xap` files. Windows 10 Mobile cannot install a `.xap` directly; the app can download the file but cannot deploy it as a modern package.
+- Managed storage counter includes compatible app downloads saved by the app. Incompatible downloads saved to the system Downloads folder and already installed other apps are not counted.
 - Windows 10 Mobile stopped receiving root certificate updates in 2017, so trust in ISRG Root X1 must be checked on the device before the API is reachable. Open `https://api.lunastore.app/v3/health/` in Edge on the phone: `{"status":"ok"}` means the chain is trusted.
 - The signing certificate is generated on every build. Reinstalling over an installed build with a different certificate fails; uninstall the old package first.
+- Tile text is updated on app launch; pinned tile content depends on the Windows 10 Mobile tile template/size.
 
 ## Repository note
 
