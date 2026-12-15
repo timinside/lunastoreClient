@@ -117,4 +117,5 @@
   <data name="SendReviewButton.Content" xml:space="preserve"><value>Send</value></data>
   <data name="PublishedByText" xml:space="preserve"><value>Published by:</value></data>
   <data name="OfficialPublisherBadge" xml:space="preserve"><value>Official publisher</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Force update/install method</value></data>
 </root>

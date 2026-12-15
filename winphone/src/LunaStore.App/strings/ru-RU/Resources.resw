@@ -117,4 +117,5 @@
   <data name="SendReviewButton.Content" xml:space="preserve"><value>Отправить</value></data>
   <data name="PublishedByText" xml:space="preserve"><value>Опубликовал:</value></data>
   <data name="OfficialPublisherBadge" xml:space="preserve"><value>Официальный издатель</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Метод принудительной установки/обновления</value></data>
 </root>

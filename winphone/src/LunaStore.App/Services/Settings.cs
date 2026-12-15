@@ -53,5 +53,11 @@ namespace LunaStore.App.Services
             get => Store.Values.TryGetValue("self_update", out var value) && value is bool b && b;
             set => Store.Values["self_update"] = value;
         }
+
+        public static string ForceUpdateMethod
+        {
+            get => Store.Values.TryGetValue("force_update_method", out var value) ? (string)value : "4";
+            set => Store.Values["force_update_method"] = value;
+        }
     }
 }

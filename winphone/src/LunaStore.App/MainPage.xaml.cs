@@ -67,6 +67,12 @@ namespace LunaStore.App
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
             ThemeBox.SelectedItem = ThemeBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == theme) ?? ThemeBox.Items[0];
+            ForceUpdateMethodBox.Items.Add(Item("6", "6"));
+            ForceUpdateMethodBox.Items.Add(Item("4", "4"));
+            ForceUpdateMethodBox.Items.Add(Item("3", "3"));
+            ForceUpdateMethodBox.Items.Add(Item("2", "2"));
+            var forceMethod = Settings.ForceUpdateMethod;
+            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[1];
             _languageReady = true;
         }
 
@@ -110,6 +116,16 @@ namespace LunaStore.App
         {
             Settings.SelfUpdateEnabled = SelfUpdateToggle.IsOn;
             _ = App.Downloads.CheckUpdatesAsync();
+        }
+
+        void ForceUpdateMethodBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(ForceUpdateMethodBox.SelectedItem is ComboBoxItem item))
+            {
+                return;
+            }
+
+            Settings.ForceUpdateMethod = (string)item.Tag;
         }
 
         void AppTestHeader_Click(object sender, RoutedEventArgs e)

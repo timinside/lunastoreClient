@@ -303,6 +303,8 @@
                         <TextBlock x:Name="DebugText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
                         <ToggleSwitch x:Name="SelfUpdateToggle" x:Uid="SelfUpdateToggle" Margin="0,16,0,0" Toggled="SelfUpdateToggle_Toggled" />
                         <TextBlock x:Uid="SelfUpdateHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="ForceUpdateMethodBox" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
                         <Button x:Name="AppTestHeader" Margin="0,16,0,0" Click="AppTestHeader_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
                             <TextBlock x:Uid="AppTestLabel" />
                         </Button>
