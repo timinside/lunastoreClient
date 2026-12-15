@@ -1029,10 +1029,10 @@ namespace LunaStore.App
                 try
                 {
                     await Launcher.LaunchFileAsync(file);
-                    App.Downloads.MarkInstalled(update.AppId);
                 }
-                catch
+                catch (Exception ex)
                 {
+                    RecordDebug("update-launch", ex);
                 }
             }
             catch (Exception ex)

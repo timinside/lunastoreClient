@@ -101,14 +101,7 @@ namespace LunaStore.App
                 {
                     _distribution = compatibleDistribution;
                     _canLaunch = true;
-                    if (_record != null && _record.Installed && _hasFile)
-                    {
-                        Install.Content = Strings.Get("LaunchText");
-                        Install.Visibility = Visibility.Visible;
-                        ClearContentButton.Content = Strings.Get("UninstallText");
-                        ClearContentButton.Visibility = Visibility.Visible;
-                    }
-                    else if (_hasFile)
+                    if (_hasFile)
                     {
                         AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
                         AlreadyDownloaded.Visibility = Visibility.Visible;
@@ -132,29 +125,19 @@ namespace LunaStore.App
                 {
                     Compatibility.Text = anyDistribution == null ? Strings.Get("NoContentForDownloadText") : Strings.Get("IncompatibleText");
                     Compatibility.Visibility = Visibility.Visible;
-                    if (_record != null && _record.Installed && _hasFile)
+                    if (_hasFile)
                     {
-                        Install.Content = Strings.Get("LaunchText");
-                        Install.Visibility = Visibility.Visible;
-                        ClearContentButton.Content = Strings.Get("UninstallText");
+                        AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
+                        AlreadyDownloaded.Visibility = Visibility.Visible;
+                        ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
                         ClearContentButton.Visibility = Visibility.Visible;
                     }
-                    else
+                    if (Settings.AllowIncompatibleDownloads && anyDistribution != null)
                     {
-                        if (_hasFile)
-                        {
-                            AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
-                            AlreadyDownloaded.Visibility = Visibility.Visible;
-                            ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
-                            ClearContentButton.Visibility = Visibility.Visible;
-                        }
-                        if (Settings.AllowIncompatibleDownloads && anyDistribution != null)
-                        {
-                            _distribution = anyDistribution;
-                            _canLaunch = false;
-                            Install.Content = Strings.Get("DownloadOnlyText");
-                            Install.Visibility = Visibility.Visible;
-                        }
+                        _distribution = anyDistribution;
+                        _canLaunch = false;
+                        Install.Content = Strings.Get("DownloadOnlyText");
+                        Install.Visibility = Visibility.Visible;
                     }
                 }
 
@@ -213,13 +196,11 @@ namespace LunaStore.App
                     try
                     {
                         await Launcher.LaunchFileAsync(file);
-                        App.Downloads.MarkInstalled(_app.Id);
-                        await LoadAsync(_app.Id);
                         return;
                     }
                     catch (Exception ex)
                     {
-                        Status.Text = ex.Message;
+                        Status.Text = ex.Message + "\n" + Strings.Get("InstallErrorHint");
                     }
                 }
             }
@@ -242,10 +223,10 @@ namespace LunaStore.App
                     try
                     {
                         await Launcher.LaunchFileAsync(file);
-                        App.Downloads.MarkInstalled(_app.Id);
                     }
-                    catch
+                    catch (Exception ex)
                     {
+                        Status.Text = ex.Message + "\n" + Strings.Get("InstallErrorHint");
                     }
                 }
                 await LoadAsync(_app.Id);
