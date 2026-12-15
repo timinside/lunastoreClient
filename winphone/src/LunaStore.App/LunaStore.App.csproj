@@ -73,6 +73,7 @@
     <Compile Include="Services\Ui.cs" />
     <Compile Include="Services\Notify.cs" />
     <Compile Include="Services\Tiles.cs" />
+    <Compile Include="Services\SelfUpdate.cs" />
     <Compile Include="Services\ThemeService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

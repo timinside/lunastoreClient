@@ -17,6 +17,8 @@ namespace LunaStore.App
 
         public static Frame RootFrame { get; private set; }
 
+        public static System.Collections.Generic.List<string> DebugLog { get; } = new System.Collections.Generic.List<string>();
+
         public App()
         {
             if (!string.IsNullOrEmpty(Settings.Language))

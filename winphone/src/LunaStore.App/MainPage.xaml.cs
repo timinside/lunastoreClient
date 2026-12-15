@@ -30,6 +30,18 @@ namespace LunaStore.App
         public MainPage()
         {
             InitializeComponent();
+            var v = Windows.ApplicationModel.Package.Current.Id.Version;
+            VersionText.Text = ""v"" + v.Major + ""."" + v.Minor + ""."" + v.Build;
+        }
+
+        async void RefreshTab_Click(object sender, RoutedEventArgs e)
+        {
+            if (Tabs.SelectedIndex == 0) await LoadHomeAsync();
+            else if (Tabs.SelectedIndex == 1) await LoadCatalogAsync();
+            else if (Tabs.SelectedIndex == 2) await SearchAsync();
+            else if (Tabs.SelectedIndex == 3) await LoadCollectionsAsync();
+            else if (Tabs.SelectedIndex == 4) await LoadProfileAsync();
+            else if (Tabs.SelectedIndex == 6) await RefreshStorageAsync();
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -79,9 +91,8 @@ namespace LunaStore.App
         void ApplySettingsState()
         {
             AllowIncompatibleToggle.IsOn = Settings.AllowIncompatibleDownloads;
-            DebugToggle.IsOn = Settings.DebugEnabled;
+
             SelfUpdateToggle.IsOn = Settings.SelfUpdateEnabled;
-            UpdateDebug();
         }
 
         static ComboBoxItem Item(string tag, string text) => new ComboBoxItem { Tag = tag, Content = text };
@@ -678,6 +689,12 @@ namespace LunaStore.App
             DownloadsOverlay.Visibility = Visibility.Collapsed;
         }
 
+        void CancelDownloads_Click(object sender, RoutedEventArgs e)
+        {
+            App.Downloads.CancelActive();
+            RefreshDownloads();
+        }
+
         async void CheckUpdates_Click(object sender, RoutedEventArgs e)
         {
             await App.Downloads.CheckUpdatesAsync();
@@ -723,11 +740,7 @@ namespace LunaStore.App
             Settings.AllowIncompatibleDownloads = AllowIncompatibleToggle.IsOn;
         }
 
-        void DebugToggle_Toggled(object sender, RoutedEventArgs e)
-        {
-            Settings.DebugEnabled = DebugToggle.IsOn;
-            UpdateDebug();
-        }
+
 
         async Task RefreshStorageAsync()
         {
@@ -740,6 +753,22 @@ namespace LunaStore.App
             await App.Downloads.ClearManagedStorageAsync();
             await RefreshStorageAsync();
             StorageUsageText.Text = Strings.Get("CacheClearedText");
+        }
+
+        void RecordDebug(string area, Exception ex)
+        {
+            var line = DateTimeOffset.Now.ToString(""u"") + "" "" + area + "": "" + (ex == null ? string.Empty : ex.Message);
+            App.DebugLog.Add(line);
+            Settings.LastDebug = line;
+        }
+
+        async void Debug_Click(object sender, RoutedEventArgs e)
+        {
+            var text = App.DebugLog.Count == 0 ? ""-"" : string.Join(""\n"", App.DebugLog);
+            var box = new TextBox { Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true };
+            var scroll = new ScrollViewer { Content = box, MaxHeight = 400 };
+            var dialog = new ContentDialog { Title = Strings.Get(""DebugButton.Content""), Content = scroll, CloseButtonText = Strings.Get(""CancelText"") };
+            await dialog.ShowAsync();
         }
 
         static string FormatSize(long bytes)

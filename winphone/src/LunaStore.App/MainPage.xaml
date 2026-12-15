@@ -26,9 +26,9 @@
                 <StackPanel Grid.Row="1" x:Name="ExpandedPanel" Visibility="Collapsed" Margin="0,12,0,0">
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                         <StackPanel Orientation="Horizontal">
-                            <Image Height="160" Margin="0,0,8,0" Stretch="Uniform" Source="{Binding ScreenshotUrls[0]}" Tag="{Binding ScreenshotUrls[0]}" Tapped="ScreenshotCard_Tapped" />
-                            <Image Height="160" Margin="0,0,8,0" Stretch="Uniform" Source="{Binding ScreenshotUrls[1]}" Tag="{Binding ScreenshotUrls[1]}" Tapped="ScreenshotCard_Tapped" />
-                            <Image Height="160" Stretch="Uniform" Source="{Binding ScreenshotUrls[2]}" Tag="{Binding ScreenshotUrls[2]}" Tapped="ScreenshotCard_Tapped" />
+                            <Image MaxHeight="160" Margin="0,0,8,0" Stretch="Uniform" Source="{Binding ScreenshotUrls[0]}" Tag="{Binding ScreenshotUrls[0]}" Tapped="ScreenshotCard_Tapped" />
+                            <Image MaxHeight="160" Margin="0,0,8,0" Stretch="Uniform" Source="{Binding ScreenshotUrls[1]}" Tag="{Binding ScreenshotUrls[1]}" Tapped="ScreenshotCard_Tapped" />
+                            <Image MaxHeight="160" Stretch="Uniform" Source="{Binding ScreenshotUrls[2]}" Tag="{Binding ScreenshotUrls[2]}" Tapped="ScreenshotCard_Tapped" />
                         </StackPanel>
                     </ScrollViewer>
                     <TextBlock x:Uid="MoreInfoHeader" Margin="0,8,0,4" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" />
@@ -85,10 +85,17 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Image Width="28" Height="28" Source="ms-appx:///Assets/logo.svg" Margin="0,0,8,0" />
-            <TextBlock Grid.Column="1" Text="LunaStore" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <Button Grid.Column="2" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
+            <Image Width="28" Height="28" Source="ms-appx:///Assets/Square44x44Logo.png" Margin="0,0,8,0" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="LunaStore" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Name="VersionText" Margin="6,0,0,0" VerticalAlignment="Bottom" FontSize="12" Foreground="{ThemeResource MutedBrush}" />
+            </StackPanel>
+            <Button Grid.Column="2" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0">
+                <SymbolIcon Symbol="Refresh" />
+            </Button>
+            <Button Grid.Column="3" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
                 <SymbolIcon Symbol="Download" />
             </Button>
         </Grid>
@@ -295,12 +302,10 @@
                         <Button x:Uid="RestartButton" Margin="0,8,0,0" Click="Restart_Click" />
                         <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Toggled="AllowIncompatibleToggle_Toggled" Margin="0,16,0,0" />
                         <TextBlock x:Uid="AllowIncompatibleHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
-                        <ToggleSwitch x:Name="DebugToggle" x:Uid="DebugToggle" Toggled="DebugToggle_Toggled" Margin="0,16,0,0" />
                         <TextBlock x:Uid="StorageLabel" Margin="0,16,0,0" Style="{StaticResource BodyTextBlockStyle}" />
                         <TextBlock x:Name="StorageUsageText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
                         <Button x:Uid="ClearCacheButton" Margin="0,8,0,0" Click="ClearCache_Click" />
-                        <TextBlock x:Uid="DebugLabel" Margin="0,16,0,0" Style="{StaticResource BodyTextBlockStyle}" />
-                        <TextBlock x:Name="DebugText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+                        <Button x:Uid="DebugButton" Margin="0,16,0,0" Click="Debug_Click" />
                         <ToggleSwitch x:Name="SelfUpdateToggle" x:Uid="SelfUpdateToggle" Margin="0,16,0,0" Toggled="SelfUpdateToggle_Toggled" />
                         <TextBlock x:Uid="SelfUpdateHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
                         <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,0" />
@@ -338,7 +343,7 @@
                         <SymbolIcon Symbol="Cancel" />
                     </Button>
                 </Grid>
-                <TextBlock Grid.Row="1" x:Uid="DownloadsActive" Margin="0,12,0,4" Foreground="{ThemeResource MutedBrush}" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,4"><TextBlock x:Uid="DownloadsActive" Foreground="{ThemeResource MutedBrush}" VerticalAlignment="Center" /><Button x:Uid="CancelDownloadsButton" Margin="12,0,0,0" Click="CancelDownloads_Click" /></StackPanel>
                 <StackPanel Grid.Row="2">
                     <ListView x:Name="DownloadsActiveList" ItemTemplate="{StaticResource DownloadTemplate}" SelectionMode="None" />
                     <TextBlock x:Name="DownloadsEmpty" x:Uid="DownloadsEmpty" Foreground="{ThemeResource MutedBrush}" Margin="0,8,0,0" Visibility="Collapsed" />

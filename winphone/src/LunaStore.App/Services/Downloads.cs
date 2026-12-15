@@ -68,6 +68,7 @@ namespace LunaStore.App.Services
         public string NewVersion { get; set; }
         public long DistributionId { get; set; }
         public string StatusTextOverride { get; set; }
+        public string ActionUrl { get; set; }
         public string StatusText => string.IsNullOrEmpty(StatusTextOverride) ? (CurrentVersion + " -> " + NewVersion) : StatusTextOverride;
     }
 
@@ -99,6 +100,7 @@ namespace LunaStore.App.Services
         readonly HttpClient _http = new HttpClient();
         readonly List<DownloadRecord> _records;
         readonly object _gate = new object();
+        readonly System.Collections.Generic.Dictionary<long, System.Threading.CancellationTokenSource> _cancel = new System.Collections.Generic.Dictionary<long, System.Threading.CancellationTokenSource>();
 
         public ObservableCollection<DownloadItem> Active { get; } = new ObservableCollection<DownloadItem>();
         public ObservableCollection<UpdateItem> Updates { get; } = new ObservableCollection<UpdateItem>();
@@ -120,6 +122,8 @@ namespace LunaStore.App.Services
                 IsActive = true,
                 Status = Strings.Get("DownloadingText")
             };
+            var cts = new System.Threading.CancellationTokenSource();
+            lock (_gate) { _cancel[appId] = cts; }
             await RunOnUi(() => Active.Insert(0, item));
             Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " " + title);
             try
@@ -146,6 +150,7 @@ namespace LunaStore.App.Services
                         int read;
                         while ((read = await source.ReadAsync(buffer, 0, buffer.Length)) > 0)
                         {
+                            cts.Token.ThrowIfCancellationRequested();
                             await target.WriteAsync(buffer, 0, read);
                             done += read;
                             if (total > 0)
@@ -187,6 +192,22 @@ namespace LunaStore.App.Services
                     Active.Remove(item);
                 });
                 throw;
+            }
+            finally
+            {
+                lock (_gate) { _cancel.Remove(appId); }
+                cts.Dispose();
+            }
+        }
+
+        public void CancelActive()
+        {
+            lock (_gate)
+            {
+                foreach (var pair in _cancel.ToList())
+                {
+                    try { pair.Value.Cancel(); } catch { }
+                }
             }
         }
 
@@ -238,17 +259,50 @@ namespace LunaStore.App.Services
 
             if (Settings.SelfUpdateEnabled)
             {
-                found.Insert(0, new UpdateItem
+                try
                 {
-                    AppId = -1,
-                    Title = Strings.Get("SelfUpdateItemTitle"),
-                    IconUrl = string.Empty,
-                    CurrentVersion = string.Empty,
-                    NewVersion = string.Empty,
-                    StatusTextOverride = Strings.Get("SelfUpdateNotConfigured")
-                });
+                    var info = await SelfUpdate.CheckAsync();
+                    if (info != null)
+                    {
+                        found.Insert(0, new UpdateItem
+                        {
+                            AppId = -1,
+                            Title = Strings.Get("SelfUpdateItemTitle"),
+                            IconUrl = string.Empty,
+                            CurrentVersion = Windows.ApplicationModel.Package.Current.Id.Version.Major + "." + Windows.ApplicationModel.Package.Current.Id.Version.Minor + "." + Windows.ApplicationModel.Package.Current.Id.Version.Build,
+                            NewVersion = info.Version,
+                            DistributionId = 0,
+                            StatusTextOverride = string.IsNullOrEmpty(info.Url) ? Strings.Get("SelfUpdateNotConfigured") : null,
+                            ActionUrl = info.Url
+                        });
+                        Settings.LastDebug = "selfupdate:" + info.Version + "|" + (info.Url ?? string.Empty);
+                    }
+                    else
+                    {
+                        found.Insert(0, new UpdateItem
+                        {
+                            AppId = -1,
+                            Title = Strings.Get("SelfUpdateItemTitle"),
+                            IconUrl = string.Empty,
+                            CurrentVersion = string.Empty,
+                            NewVersion = string.Empty,
+                            StatusTextOverride = Strings.Get("SelfUpdateNotConfigured")
+                        });
+                    }
+                }
+                catch (Exception ex)
+                {
+                    found.Insert(0, new UpdateItem
+                    {
+                        AppId = -1,
+                        Title = Strings.Get("SelfUpdateItemTitle"),
+                        IconUrl = string.Empty,
+                        CurrentVersion = string.Empty,
+                        NewVersion = string.Empty,
+                        StatusTextOverride = ex.Message
+                    });
+                }
             }
-
             await RunOnUi(() =>
             {
                 Updates.Clear();
