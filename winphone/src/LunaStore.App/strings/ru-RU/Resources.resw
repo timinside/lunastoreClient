@@ -143,4 +143,5 @@
   <data name="ProfileUsernameLabel" xml:space="preserve"><value>Имя пользователя</value></data>
   <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Описание</value></data>
   <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Сайт</value></data>
+  <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Код подключения Device Portal</value></data>
 </root>
