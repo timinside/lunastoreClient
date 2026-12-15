@@ -786,18 +786,6 @@ namespace LunaStore.App
             return bytes + " B";
         }
 
-        void RecordDebug(string area, Exception ex)
-        {
-            Settings.LastDebug = DateTimeOffset.Now.ToString("u") + " " + area + ": " + ex.Message;
-            UpdateDebug();
-        }
-
-        void UpdateDebug()
-        {
-            DebugText.Visibility = Settings.DebugEnabled ? Visibility.Visible : Visibility.Collapsed;
-            DebugText.Text = string.IsNullOrEmpty(Settings.LastDebug) ? "-" : Settings.LastDebug;
-        }
-
         static void ShowEmpty(TextBlock block, bool empty, string message)
         {
             block.Text = message;
