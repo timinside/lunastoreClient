@@ -49,4 +49,12 @@
   <data name="NoFilesText" xml:space="preserve"><value>No files for this phone</value></data>
   <data name="DownloadingText" xml:space="preserve"><value>Downloading…</value></data>
   <data name="SavedText" xml:space="preserve"><value>Saved file:</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsActive.Text" xml:space="preserve"><value>Current downloads</value></data>
+  <data name="DownloadsRecent.Text" xml:space="preserve"><value>Recently downloaded</value></data>
+  <data name="DownloadsEmpty.Text" xml:space="preserve"><value>No downloads yet</value></data>
+  <data name="UpdatesTitle.Text" xml:space="preserve"><value>Available updates</value></data>
+  <data name="UpdatesEmpty.Text" xml:space="preserve"><value>No updates</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateButton.Content" xml:space="preserve"><value>Update</value></data>
 </root>

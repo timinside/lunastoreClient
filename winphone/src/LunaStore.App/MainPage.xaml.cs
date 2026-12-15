@@ -42,6 +42,8 @@ namespace LunaStore.App
             {
                 await LoadProfileAsync();
             }
+
+            RefreshDownloads();
         }
 
         void SetupLanguages()
@@ -75,8 +77,12 @@ namespace LunaStore.App
                 var page = await App.Client.GetPlatformsAsync();
                 _platforms = page.Results;
                 PlatformBox.ItemsSource = _platforms;
+                SearchPlatformBox.ItemsSource = _platforms;
+                CollectionsPlatformBox.ItemsSource = _platforms;
                 var current = _platforms.FirstOrDefault(p => p.Code == Settings.Platform) ?? _platforms.FirstOrDefault();
                 PlatformBox.SelectedItem = current;
+                SearchPlatformBox.SelectedItem = current;
+                CollectionsPlatformBox.SelectedItem = current;
                 if (current != null)
                 {
                     Settings.Platform = current.Code;
@@ -93,6 +99,21 @@ namespace LunaStore.App
             }
         }
 
+        void SyncPlatform(V3Platform platform)
+        {
+            if (platform == null)
+            {
+                return;
+            }
+
+            Settings.Platform = platform.Code;
+            _loadingPlatforms = true;
+            PlatformBox.SelectedItem = platform;
+            SearchPlatformBox.SelectedItem = platform;
+            CollectionsPlatformBox.SelectedItem = platform;
+            _loadingPlatforms = false;
+        }
+
         async void PlatformBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_loadingPlatforms || !(PlatformBox.SelectedItem is V3Platform platform))
@@ -100,7 +121,32 @@ namespace LunaStore.App
                 return;
             }
 
-            Settings.Platform = platform.Code;
+            SyncPlatform(platform);
+            await LoadCatalogAsync();
+        }
+
+        async void SearchPlatformBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_loadingPlatforms || !(SearchPlatformBox.SelectedItem is V3Platform platform))
+            {
+                return;
+            }
+
+            SyncPlatform(platform);
+            if (!string.IsNullOrWhiteSpace(SearchInput.Text))
+            {
+                await SearchAsync();
+            }
+        }
+
+        async void CollectionsPlatformBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_loadingPlatforms || !(CollectionsPlatformBox.SelectedItem is V3Platform platform))
+            {
+                return;
+            }
+
+            SyncPlatform(platform);
             await LoadCatalogAsync();
         }
 
@@ -312,6 +358,57 @@ namespace LunaStore.App
         async void ProfileRefresh_Click(object sender, RoutedEventArgs e)
         {
             await LoadProfileAsync();
+        }
+
+        void Downloads_Click(object sender, RoutedEventArgs e)
+        {
+            RefreshDownloads();
+            DownloadsOverlay.Visibility = Visibility.Visible;
+            _ = App.Downloads.CheckUpdatesAsync();
+        }
+
+        void DownloadsClose_Click(object sender, RoutedEventArgs e)
+        {
+            DownloadsOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            await App.Downloads.CheckUpdatesAsync();
+            RefreshDownloads();
+        }
+
+        async void Update_Click(object sender, RoutedEventArgs e)
+        {
+            if (!((sender as FrameworkElement)?.Tag is UpdateItem update))
+            {
+                return;
+            }
+
+            try
+            {
+                var file = await App.Downloads.DownloadAsync(update.AppId, update.Title, update.IconUrl, update.NewVersion, update.DistributionId);
+                RefreshDownloads();
+                try
+                {
+                    await Launcher.LaunchFileAsync(file);
+                }
+                catch
+                {
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        void RefreshDownloads()
+        {
+            DownloadsActiveList.ItemsSource = App.Downloads.Active;
+            DownloadsRecentList.ItemsSource = App.Downloads.RecentCompleted();
+            UpdatesList.ItemsSource = App.Downloads.Updates;
+            DownloadsEmpty.Visibility = App.Downloads.Active.Count == 0 && App.Downloads.RecentCompleted().Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            UpdatesEmpty.Visibility = App.Downloads.Updates.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
         static void ShowEmpty(TextBlock block, bool empty)

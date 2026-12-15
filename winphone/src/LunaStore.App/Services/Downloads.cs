@@ -1,0 +1,305 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Windows.ApplicationModel.Core;
+using Windows.Storage;
+using Windows.UI.Core;
+
+namespace LunaStore.App.Services
+{
+    public sealed class DownloadItem : INotifyPropertyChanged
+    {
+        double _progress;
+        string _status;
+        bool _isActive;
+
+        public long AppId { get; set; }
+        public string Title { get; set; }
+        public string IconUrl { get; set; }
+        public string Version { get; set; }
+        public long DistributionId { get; set; }
+        public double Progress
+        {
+            get => _progress;
+            set
+            {
+                _progress = value;
+                Changed(nameof(Progress));
+                Changed(nameof(ProgressText));
+            }
+        }
+        public string Status
+        {
+            get => _status;
+            set
+            {
+                _status = value;
+                Changed(nameof(Status));
+                Changed(nameof(ProgressText));
+            }
+        }
+        public bool IsActive
+        {
+            get => _isActive;
+            set
+            {
+                _isActive = value;
+                Changed(nameof(IsActive));
+                Changed(nameof(ProgressText));
+            }
+        }
+        public string ProgressText => IsActive ? ((int)(Progress * 100)) + "%" : Status;
+        public event PropertyChangedEventHandler PropertyChanged;
+        void Changed(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
+
+    public sealed class UpdateItem
+    {
+        public long AppId { get; set; }
+        public string Title { get; set; }
+        public string IconUrl { get; set; }
+        public string CurrentVersion { get; set; }
+        public string NewVersion { get; set; }
+        public long DistributionId { get; set; }
+        public string StatusText => CurrentVersion + " -> " + NewVersion;
+    }
+
+    sealed class DownloadRecord
+    {
+        public long AppId { get; set; }
+        public string Title { get; set; }
+        public string IconUrl { get; set; }
+        public string Version { get; set; }
+        public long DistributionId { get; set; }
+        public string FileName { get; set; }
+        public DateTimeOffset DownloadedAt { get; set; }
+    }
+
+    public sealed class DownloadManager
+    {
+        readonly HttpClient _http = new HttpClient();
+        readonly List<DownloadRecord> _records;
+        readonly object _gate = new object();
+
+        public ObservableCollection<DownloadItem> Active { get; } = new ObservableCollection<DownloadItem>();
+        public ObservableCollection<UpdateItem> Updates { get; } = new ObservableCollection<UpdateItem>();
+
+        public DownloadManager()
+        {
+            _records = Load();
+        }
+
+        public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId)
+        {
+            var item = new DownloadItem
+            {
+                AppId = appId,
+                Title = title,
+                IconUrl = iconUrl,
+                Version = version,
+                DistributionId = distributionId,
+                IsActive = true,
+                Status = Strings.Get("DownloadingText")
+            };
+            await RunOnUi(() => Active.Insert(0, item));
+            try
+            {
+                var uri = await App.Client.ResolveDownloadAsync(distributionId);
+                using (var response = await _http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead))
+                {
+                    response.EnsureSuccessStatusCode();
+                    var name = response.Content.Headers.ContentDisposition?.FileName?.Trim('"');
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        name = title + ".appx";
+                    }
+
+                    name = string.Join("_", name.Split(Path.GetInvalidFileNameChars()));
+                    var file = await CreateFileAsync(name);
+                    var total = response.Content.Headers.ContentLength ?? -1;
+                    using (var source = await response.Content.ReadAsStreamAsync())
+                    using (var target = await file.OpenStreamForWriteAsync())
+                    {
+                        target.SetLength(0);
+                        var buffer = new byte[81920];
+                        long done = 0;
+                        int read;
+                        while ((read = await source.ReadAsync(buffer, 0, buffer.Length)) > 0)
+                        {
+                            await target.WriteAsync(buffer, 0, read);
+                            done += read;
+                            if (total > 0)
+                            {
+                                var progress = (double)done / total;
+                                await RunOnUi(() => item.Progress = progress);
+                            }
+                        }
+                    }
+
+                    SaveRecord(new DownloadRecord
+                    {
+                        AppId = appId,
+                        Title = title,
+                        IconUrl = iconUrl,
+                        Version = version,
+                        DistributionId = distributionId,
+                        FileName = file.Name,
+                        DownloadedAt = DateTimeOffset.UtcNow
+                    });
+                    await RunOnUi(() =>
+                    {
+                        item.IsActive = false;
+                        item.Progress = 1;
+                        item.Status = Strings.Get("SavedText");
+                    });
+                    return file;
+                }
+            }
+            catch (Exception ex)
+            {
+                await RunOnUi(() =>
+                {
+                    item.IsActive = false;
+                    item.Status = ex.Message;
+                });
+                throw;
+            }
+        }
+
+        public async Task CheckUpdatesAsync()
+        {
+            List<DownloadRecord> snapshot;
+            lock (_gate)
+            {
+                snapshot = _records
+                    .GroupBy(r => r.AppId)
+                    .Select(g => g.OrderByDescending(x => x.DownloadedAt).First())
+                    .ToList();
+            }
+
+            var found = new List<UpdateItem>();
+            foreach (var record in snapshot)
+            {
+                try
+                {
+                    var distributions = await App.Client.GetAppDistributionsAsync(record.AppId, 100);
+                    var latest = distributions.Results
+                        .Where(d => d.HasDownload)
+                        .OrderByDescending(d => d.Id)
+                        .FirstOrDefault();
+                    if (latest == null || latest.Id == record.DistributionId)
+                    {
+                        continue;
+                    }
+
+                    if (!string.IsNullOrEmpty(latest.Version) && string.Equals(latest.Version, record.Version, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    found.Add(new UpdateItem
+                    {
+                        AppId = record.AppId,
+                        Title = record.Title,
+                        IconUrl = record.IconUrl,
+                        CurrentVersion = record.Version ?? string.Empty,
+                        NewVersion = latest.Version ?? latest.Id.ToString(),
+                        DistributionId = latest.Id
+                    });
+                }
+                catch
+                {
+                }
+            }
+
+            await RunOnUi(() =>
+            {
+                Updates.Clear();
+                foreach (var item in found)
+                {
+                    Updates.Add(item);
+                }
+            });
+        }
+
+        public List<DownloadItem> RecentCompleted()
+        {
+            lock (_gate)
+            {
+                return _records.OrderByDescending(r => r.DownloadedAt).Take(20).Select(r => new DownloadItem
+                {
+                    AppId = r.AppId,
+                    Title = r.Title,
+                    IconUrl = r.IconUrl,
+                    Version = r.Version,
+                    DistributionId = r.DistributionId,
+                    Progress = 1,
+                    Status = r.FileName
+                }).ToList();
+            }
+        }
+
+        void SaveRecord(DownloadRecord record)
+        {
+            lock (_gate)
+            {
+                _records.RemoveAll(r => r.AppId == record.AppId);
+                _records.Insert(0, record);
+                while (_records.Count > 50)
+                {
+                    _records.RemoveAt(_records.Count - 1);
+                }
+
+                Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
+            }
+        }
+
+        static List<DownloadRecord> Load()
+        {
+            try
+            {
+                var json = Settings.DownloadHistory;
+                if (string.IsNullOrEmpty(json))
+                {
+                    return new List<DownloadRecord>();
+                }
+
+                return JsonConvert.DeserializeObject<List<DownloadRecord>>(json) ?? new List<DownloadRecord>();
+            }
+            catch
+            {
+                return new List<DownloadRecord>();
+            }
+        }
+
+        static async Task<StorageFile> CreateFileAsync(string name)
+        {
+            try
+            {
+                return await DownloadsFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+            }
+            catch
+            {
+                return await ApplicationData.Current.LocalFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+            }
+        }
+
+        static Task RunOnUi(Action action)
+        {
+            var dispatcher = CoreApplication.MainView.CoreWindow.Dispatcher;
+            if (dispatcher.HasThreadAccess)
+            {
+                action();
+                return Task.CompletedTask;
+            }
+
+            return dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => action()).AsTask();
+        }
+    }
+}

@@ -88,19 +88,18 @@ namespace LunaStore.App
 
         async void Install_Click(object sender, RoutedEventArgs e)
         {
-            if (_distribution == null)
+            if (_distribution == null || _app == null)
             {
                 return;
             }
 
             Install.IsEnabled = false;
             Progress.Visibility = Visibility.Visible;
-            Progress.Value = 0;
+            Progress.IsIndeterminate = true;
             Status.Text = Strings.Get("DownloadingText");
             try
             {
-                var progress = new Progress<double>(value => Progress.Value = value * 100);
-                var file = await App.Downloader.DownloadAsync(_distribution.Id, _app.Title, progress);
+                var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id);
                 Status.Text = Strings.Get("SavedText") + " " + file.Path;
                 try
                 {
@@ -116,6 +115,7 @@ namespace LunaStore.App
             }
             finally
             {
+                Progress.IsIndeterminate = false;
                 Progress.Visibility = Visibility.Collapsed;
                 Install.IsEnabled = true;
             }

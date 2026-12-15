@@ -12,7 +12,7 @@ namespace LunaStore.App
     {
         public static LunaStoreClient Client { get; private set; }
 
-        public static Downloader Downloader { get; private set; }
+        public static DownloadManager Downloads { get; private set; }
 
         public static Frame RootFrame { get; private set; }
 
@@ -25,7 +25,7 @@ namespace LunaStore.App
 
             InitializeComponent();
             Client = new LunaStoreClient(new VaultTokenStore());
-            Downloader = new Downloader();
+            Downloads = new DownloadManager();
         }
 
         protected override void OnLaunched(LaunchActivatedEventArgs e)

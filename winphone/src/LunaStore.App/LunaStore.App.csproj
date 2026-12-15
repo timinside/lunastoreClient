@@ -61,7 +61,7 @@
     </Compile>
     <Compile Include="Services\VaultTokenStore.cs" />
     <Compile Include="Services\Settings.cs" />
-    <Compile Include="Services\Downloader.cs" />
+    <Compile Include="Services\Downloads.cs" />
     <Compile Include="Services\Strings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

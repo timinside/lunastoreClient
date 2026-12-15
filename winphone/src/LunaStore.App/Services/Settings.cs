@@ -17,5 +17,11 @@ namespace LunaStore.App.Services
             get => Store.Values.TryGetValue("language", out var value) ? (string)value : string.Empty;
             set => Store.Values["language"] = value;
         }
+
+        public static string DownloadHistory
+        {
+            get => Store.Values.TryGetValue("downloads", out var value) ? (string)value : string.Empty;
+            set => Store.Values["downloads"] = value;
+        }
     }
 }

@@ -25,6 +25,34 @@
                 </StackPanel>
             </Grid>
         </DataTemplate>
+        <DataTemplate x:Key="DownloadTemplate">
+            <Grid Style="{StaticResource CardStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Width="48" Height="48" Source="{Binding IconUrl}" Stretch="Uniform" />
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock Text="{Binding ProgressText}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="UpdateTemplate">
+            <Grid Style="{StaticResource CardStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Image Width="48" Height="48" Source="{Binding IconUrl}" Stretch="Uniform" />
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock Text="{Binding StatusText}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+                <Button Grid.Column="2" x:Uid="UpdateButton" VerticalAlignment="Center" Tag="{Binding}" Click="Update_Click" />
+            </Grid>
+        </DataTemplate>
     </Page.Resources>
 
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
@@ -33,17 +61,31 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Padding="12,8">
-            <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
-            <ComboBox x:Name="PlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
-        </StackPanel>
+        <Grid Padding="12,8,12,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="LunaStore" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <Button Grid.Column="1" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
+                <SymbolIcon Symbol="Download" />
+            </Button>
+        </Grid>
 
         <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
             <PivotItem x:Uid="CatalogTab">
                 <Grid>
-                    <ListView x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" />
-                    <TextBlock x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-                    <ProgressRing x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="12,8">
+                        <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <ComboBox x:Name="PlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
+                    </StackPanel>
+                    <ListView Grid.Row="1" x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" />
+                    <TextBlock Grid.Row="1" x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <ProgressRing Grid.Row="1" x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
                 </Grid>
             </PivotItem>
 
@@ -51,14 +93,19 @@
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="12,8">
+                    <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
                         <TextBox x:Uid="SearchBox" x:Name="SearchInput" MinWidth="220" KeyDown="SearchInput_KeyDown" />
                         <Button x:Uid="SearchButton" Margin="8,0,0,0" Click="Search_Click" />
                     </StackPanel>
-                    <ListView Grid.Row="1" x:Name="SearchList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" />
-                    <TextBlock Grid.Row="1" x:Name="SearchEmpty" x:Uid="SearchEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="12,8">
+                        <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <ComboBox x:Name="SearchPlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="SearchPlatformBox_SelectionChanged" />
+                    </StackPanel>
+                    <ListView Grid.Row="2" x:Name="SearchList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" />
+                    <TextBlock Grid.Row="2" x:Name="SearchEmpty" x:Uid="SearchEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
                 </Grid>
             </PivotItem>
 
@@ -68,9 +115,15 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="12,8">
-                        <Button x:Name="CollectionsBack" Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Visibility="Collapsed" Click="CollectionsBack_Click" />
-                        <TextBlock x:Name="CollectionsTitle" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    <StackPanel Margin="12,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <ComboBox x:Name="CollectionsPlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="CollectionsPlatformBox_SelectionChanged" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="CollectionsBack" Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Visibility="Collapsed" Click="CollectionsBack_Click" />
+                            <TextBlock x:Name="CollectionsTitle" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
                     </StackPanel>
                     <ListView Grid.Row="1" x:Name="CollectionsList" IsItemClickEnabled="True" ItemClick="OnCollectionClick" ItemTemplate="{StaticResource AppTemplate}" />
                     <TextBlock Grid.Row="1" x:Name="CollectionsEmpty" x:Uid="CollectionsEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
@@ -111,5 +164,40 @@
                 </ScrollViewer>
             </PivotItem>
         </Pivot>
+
+        <Grid x:Name="DownloadsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#CC000000">
+            <Grid Margin="16,56,16,16" Background="{ThemeResource CardBrush}" Padding="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Uid="DownloadsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Click="DownloadsClose_Click" Background="Transparent" BorderThickness="0">
+                        <SymbolIcon Symbol="Cancel" />
+                    </Button>
+                </Grid>
+                <TextBlock Grid.Row="1" x:Uid="DownloadsActive" Margin="0,12,0,4" Foreground="{ThemeResource MutedBrush}" />
+                <StackPanel Grid.Row="2">
+                    <ListView x:Name="DownloadsActiveList" ItemTemplate="{StaticResource DownloadTemplate}" SelectionMode="None" />
+                    <TextBlock x:Name="DownloadsEmpty" x:Uid="DownloadsEmpty" Foreground="{ThemeResource MutedBrush}" Margin="0,8,0,0" Visibility="Collapsed" />
+                    <TextBlock x:Uid="DownloadsRecent" Margin="0,12,0,4" Foreground="{ThemeResource MutedBrush}" />
+                    <ListView x:Name="DownloadsRecentList" ItemTemplate="{StaticResource DownloadTemplate}" SelectionMode="None" />
+                </StackPanel>
+                <TextBlock Grid.Row="3" x:Uid="UpdatesTitle" Margin="0,12,0,4" Foreground="{ThemeResource MutedBrush}" />
+                <StackPanel Grid.Row="4">
+                    <ListView x:Name="UpdatesList" ItemTemplate="{StaticResource UpdateTemplate}" SelectionMode="None" />
+                    <TextBlock x:Name="UpdatesEmpty" x:Uid="UpdatesEmpty" Foreground="{ThemeResource MutedBrush}" Margin="0,8,0,0" Visibility="Collapsed" />
+                    <Button x:Uid="CheckUpdatesButton" Margin="0,8,0,0" HorizontalAlignment="Left" Click="CheckUpdates_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
     </Grid>
 </Page>

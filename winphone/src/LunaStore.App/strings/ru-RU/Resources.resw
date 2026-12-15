@@ -49,4 +49,12 @@
   <data name="NoFilesText" xml:space="preserve"><value>Для этого телефона файлов нет</value></data>
   <data name="DownloadingText" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="SavedText" xml:space="preserve"><value>Файл сохранён:</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Загрузки</value></data>
+  <data name="DownloadsActive.Text" xml:space="preserve"><value>Текущие загрузки</value></data>
+  <data name="DownloadsRecent.Text" xml:space="preserve"><value>Недавно загруженные</value></data>
+  <data name="DownloadsEmpty.Text" xml:space="preserve"><value>Загрузок пока нет</value></data>
+  <data name="UpdatesTitle.Text" xml:space="preserve"><value>Доступные обновления</value></data>
+  <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Обновлений нет</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="UpdateButton.Content" xml:space="preserve"><value>Обновить</value></data>
 </root>
