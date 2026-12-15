@@ -102,11 +102,10 @@ namespace LunaStore.App
 
         void SetupLanguages()
         {
-            LanguageBox.Items.Add(Item(string.Empty, Strings.Get("LangSystem")));
-            LanguageBox.Items.Add(Item("ru-RU", Strings.Get("LangRu")));
             LanguageBox.Items.Add(Item("en-US", Strings.Get("LangEn")));
+            LanguageBox.Items.Add(Item("ru-RU", Strings.Get("LangRu")));
             var current = Settings.Language;
-            if (string.IsNullOrWhiteSpace(current)) current = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "en-US" : "ru-RU";
+            if (string.IsNullOrWhiteSpace(current)) current = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ru", StringComparison.OrdinalIgnoreCase) ? "ru-RU" : "en-US";
             LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
             ThemeBox.Items.Add(Item("system", Strings.Get("ThemeSystem")));
             ThemeBox.Items.Add(Item("dark", Strings.Get("ThemeDark")));
@@ -137,7 +136,7 @@ namespace LunaStore.App
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
             var forceMethod = Settings.ForceUpdateMethod;
-            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[2];
+            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == "2");
             ForceUpdateMethodHintText.Text = Strings.Get("InstallMethodHint");
             _languageReady = true;
         }
@@ -218,26 +217,6 @@ namespace LunaStore.App
             ScheduleUpdateCheck();
         }
 
-        void AppTestHeader_Click(object sender, RoutedEventArgs e)
-        {
-            AppTestPanel.Visibility = AppTestPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-        }
-
-        void TestDownloadNotification_Click(object sender, RoutedEventArgs e)
-        {
-            Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " LunaStore");
-        }
-
-        void TestUpdateNotification_Click(object sender, RoutedEventArgs e)
-        {
-            Notify.Toast(Strings.Get("UpdatesTitle.Text"), "LunaStore");
-        }
-
-        void TestError_Click(object sender, RoutedEventArgs e)
-        {
-            ShowEmpty(CatalogEmpty, new Exception(Strings.Get("NoDeveloperSiteText")));
-            RecordDebug("test", new Exception("test error"));
-        }
 
         async Task LoadPlatformsAsync()
         {
@@ -1216,14 +1195,6 @@ namespace LunaStore.App
             Settings.LastDebug = line;
         }
 
-        async void Debug_Click(object sender, RoutedEventArgs e)
-        {
-            var text = App.DebugLog.Count == 0 ? "-" : string.Join("\n", App.DebugLog);
-            var box = new TextBox { Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true };
-            var scroll = new ScrollViewer { Content = box, MaxHeight = 400 };
-            var dialog = new ContentDialog { Title = Strings.Get("DebugButton.Content"), Content = scroll, CloseButtonText = Strings.Get("CancelText") };
-            await dialog.ShowAsync();
-        }
 
         static string FormatSize(long bytes)
         {

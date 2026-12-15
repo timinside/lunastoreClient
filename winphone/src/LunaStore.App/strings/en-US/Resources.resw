@@ -90,7 +90,8 @@
   <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Other content from developer</value></data>
   <data name="ReportButton.Content" xml:space="preserve"><value>Report</value></data>
   <data name="DeveloperSiteButton.Content" xml:space="preserve"><value>Developer official site</value></data>
-  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Add to collection</value></data>
+  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="DoneText" xml:space="preserve"><value>Done</value></data>
   <data name="OriginalAuthorText" xml:space="preserve"><value>Original author</value></data>
   <data name="SystemRequirementsHeader.Text" xml:space="preserve"><value>System requirements</value></data>
   <data name="SupportedPlatformsText" xml:space="preserve"><value>Supported platforms</value></data>

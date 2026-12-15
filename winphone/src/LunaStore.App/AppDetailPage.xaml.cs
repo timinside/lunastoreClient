@@ -23,7 +23,6 @@ namespace LunaStore.App
         bool _canLaunch;
         bool _hasFile;
         int _rating = 5;
-        long? _collectionIdWithApp;
 
         public AppDetailPage()
         {
@@ -283,143 +282,63 @@ namespace LunaStore.App
             await Ui.OpenUrlAsync("https://lunastore.app/report_app.php?id=" + _app.Id);
         }
 
-        async Task UpdateCollectionActionAsync()
+        Task UpdateCollectionActionAsync()
         {
-            _collectionIdWithApp = null;
             CollectionActionButton.Content = Strings.Get("AddToCollectionButton.Content");
-            if (_app == null || !App.Client.IsAuthenticated)
-            {
-                return;
-            }
-
-            try
-            {
-                var me = await App.Client.GetMeAsync();
-                var collections = await App.Client.GetCollectionsAsync(me.Id, 100);
-                foreach (var collection in collections.Results)
-                {
-                    var apps = await App.Client.GetCollectionAppsAsync(collection.Id, 1, 100);
-                    if (apps.Results.Any(a => a.Id == _app.Id))
-                    {
-                        _collectionIdWithApp = collection.Id;
-                        CollectionActionButton.Content = Strings.Get("RemoveFromCollectionButton.Content");
-                        return;
-                    }
-                }
-            }
-            catch
-            {
-            }
+            return Task.CompletedTask;
         }
 
         async void CollectionAction_Click(object sender, RoutedEventArgs e)
         {
-            if (_app == null)
-            {
-                return;
-            }
-
+            if (_app == null) return;
             if (!App.Client.IsAuthenticated)
             {
                 Status.Text = Strings.Get("SignInToCollectText");
                 return;
             }
 
-            if (_collectionIdWithApp.HasValue)
-            {
-                try
-                {
-                    await App.Client.RemoveCollectionAppAsync(_collectionIdWithApp.Value, _app.Id);
-                    Status.Text = Strings.Get("RemovedFromCollectionText");
-                    await UpdateCollectionActionAsync();
-                }
-                catch (Exception ex)
-                {
-                    Status.Text = ex.Message;
-                }
-                return;
-            }
-
             try
             {
                 var me = await App.Client.GetMeAsync();
                 var collections = await App.Client.GetCollectionsAsync(me.Id, 100);
-                var list = new ListView
-                {
-                    ItemsSource = collections.Results,
-                    DisplayMemberPath = "Title",
-                    SelectionMode = ListViewSelectionMode.Single,
-                    MaxHeight = 300
-                };
-                if (collections.Results.Count > 0)
-                {
-                    list.SelectedIndex = 0;
-                }
-
                 var panel = new StackPanel();
-                panel.Children.Add(list);
+                var items = new List<Tuple<V3Collection, CheckBox, bool>>();
+                foreach (var collection in collections.Results)
+                {
+                    var apps = await App.Client.GetCollectionAppsAsync(collection.Id, 1, 100);
+                    var has = apps.Results.Any(a => a.Id == _app.Id);
+                    var cb = new CheckBox { Content = collection.Title, IsChecked = has, Tag = collection };
+                    panel.Children.Add(cb);
+                    items.Add(Tuple.Create(collection, cb, has));
+                }
 
                 var dialog = new ContentDialog
                 {
                     Title = Strings.Get("ChooseCollectionTitle"),
-                    Content = panel,
-                    PrimaryButtonText = Strings.Get("AddToCollectionButton.Content"),
-                    SecondaryButtonText = Strings.Get("CreateCollectionButton"),
+                    Content = new ScrollViewer { Content = panel, MaxHeight = 360 },
+                    PrimaryButtonText = Strings.Get("DoneText"),
                     CloseButtonText = Strings.Get("CancelText")
                 };
 
                 var result = await dialog.ShowAsync();
-                if (result == ContentDialogResult.Primary)
-                {
-                    var target = list.SelectedItem as V3Collection;
-                    if (target == null)
-                    {
-                        return;
-                    }
+                if (result != ContentDialogResult.Primary) return;
 
-                    await App.Client.AddCollectionAppAsync(target.Id, _app.Id);
-                    Status.Text = Strings.Get("AddedToCollectionText");
-                    await UpdateCollectionActionAsync();
-                }
-                else if (result == ContentDialogResult.Secondary)
+                foreach (var item in items)
                 {
-                    await CreateCollectionAndAddAsync();
+                    var now = item.Item2.IsChecked == true;
+                    if (now && !item.Item3)
+                    {
+                        await App.Client.AddCollectionAppAsync(item.Item1.Id, _app.Id);
+                    }
+                    else if (!now && item.Item3)
+                    {
+                        await App.Client.RemoveCollectionAppAsync(item.Item1.Id, _app.Id);
+                    }
                 }
             }
             catch (Exception ex)
             {
                 Status.Text = ex.Message;
-            }
-        }
-        async Task CreateCollectionAndAddAsync()
-        {
-            var nameBox = new TextBox { PlaceholderText = Strings.Get("CollectionNamePlaceholder") };
-            var dialog = new ContentDialog
-            {
-                Title = Strings.Get("CreateCollectionTitle"),
-                Content = nameBox,
-                PrimaryButtonText = Strings.Get("CreateCollectionButton"),
-                CloseButtonText = Strings.Get("CancelText")
-            };
-
-            var result = await dialog.ShowAsync();
-            if (result != ContentDialogResult.Primary)
-            {
-                return;
-            }
-
-            var title = (nameBox.Text ?? string.Empty).Trim();
-            if (title.Length == 0)
-            {
-                return;
-            }
-
-            var collection = await App.Client.CreateCollectionAsync(title, string.Empty, false);
-            if (collection != null && _app != null)
-            {
-                await App.Client.AddCollectionAppAsync(collection.Id, _app.Id);
-                Status.Text = Strings.Get("AddedToCollectionText");
-                await UpdateCollectionActionAsync();
             }
         }
 
