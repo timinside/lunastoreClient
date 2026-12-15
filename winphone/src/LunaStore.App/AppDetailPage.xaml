@@ -4,29 +4,29 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <ScrollViewer>
-            <StackPanel Margin="16,12" Spacing="12">
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                    <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Top" Click="Back_Click" />
-                    <Image x:Name="Icon" Width="72" Height="72" Stretch="Uniform" />
+            <StackPanel Margin="16,12">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Top" Margin="0,0,12,0" Click="Back_Click" />
+                    <Image x:Name="Icon" Width="72" Height="72" Stretch="Uniform" Margin="0,0,12,0" />
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="AppTitle" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock x:Name="AppAuthor" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
                     </StackPanel>
                 </StackPanel>
-                <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
-                <TextBlock x:Name="Compatibility" TextWrapping="Wrap" />
-                <Button x:Uid="InstallButton" x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Click="Install_Click" />
-                <ProgressBar x:Name="Progress" Visibility="Collapsed" />
-                <TextBlock x:Name="Status" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
-                <TextBlock x:Name="AppDescription" TextWrapping="Wrap" />
+                <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                <TextBlock x:Name="Compatibility" TextWrapping="Wrap" Margin="0,0,0,12" />
+                <Button x:Uid="InstallButton" x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,0,0,12" Click="Install_Click" />
+                <ProgressBar x:Name="Progress" Visibility="Collapsed" Margin="0,0,0,12" />
+                <TextBlock x:Name="Status" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                <TextBlock x:Name="AppDescription" TextWrapping="Wrap" Margin="0,0,0,12" />
                 <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0" />
                 <TextBlock x:Uid="NoReviewsText" x:Name="NoReviewsText" Foreground="{ThemeResource MutedBrush}" />
                 <ItemsControl x:Name="ReviewList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Margin="0,0,0,12">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="{Binding User.Username}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding User.Username}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" Margin="0,0,8,0" />
                                     <TextBlock Text="{Binding Rating}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" />
                                 </StackPanel>
                                 <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />

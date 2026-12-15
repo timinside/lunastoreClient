@@ -79,30 +79,30 @@
 
             <PivotItem x:Uid="ProfileTab">
                 <ScrollViewer>
-                    <StackPanel Margin="12,8" Spacing="8">
-                        <StackPanel x:Name="SignedOut" Spacing="8">
-                            <TextBlock x:Uid="ProfileGuest" TextWrapping="Wrap" />
-                            <TextBox x:Uid="UsernameBox" x:Name="LoginUser" />
-                            <PasswordBox x:Uid="PasswordBox" x:Name="LoginPassword" />
-                            <TextBox x:Uid="TotpBox" x:Name="LoginTotp" />
+                    <StackPanel Margin="12,8">
+                        <StackPanel x:Name="SignedOut">
+                            <TextBlock x:Uid="ProfileGuest" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <TextBox x:Uid="UsernameBox" x:Name="LoginUser" Margin="0,0,0,8" />
+                            <PasswordBox x:Uid="PasswordBox" x:Name="LoginPassword" Margin="0,0,0,8" />
+                            <TextBox x:Uid="TotpBox" x:Name="LoginTotp" Margin="0,0,0,8" />
                             <Button x:Uid="LoginButton" HorizontalAlignment="Left" Click="Login_Click" />
                         </StackPanel>
-                        <StackPanel x:Name="SignedIn" Spacing="8" Visibility="Collapsed">
-                            <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" />
-                            <TextBlock x:Uid="NotificationsLabel" x:Name="NotificationCount" />
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" />
+                        <StackPanel x:Name="SignedIn" Visibility="Collapsed">
+                            <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
+                            <TextBlock x:Uid="NotificationsLabel" x:Name="NotificationCount" Margin="0,0,0,8" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" Margin="0,0,8,0" />
                                 <Button x:Uid="LogoutButton" Click="Logout_Click" />
                             </StackPanel>
                         </StackPanel>
-                        <TextBlock x:Name="ProfileStatus" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="ProfileStatus" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>
                 </ScrollViewer>
             </PivotItem>
 
             <PivotItem x:Uid="SettingsTab">
                 <ScrollViewer>
-                    <StackPanel Margin="12,8" Spacing="8">
+                    <StackPanel Margin="12,8">
                         <TextBlock x:Uid="LanguageLabel" />
                         <ComboBox x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged" />
                         <TextBlock x:Uid="RestartHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
