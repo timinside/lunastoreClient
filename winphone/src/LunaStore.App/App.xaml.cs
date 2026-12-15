@@ -1,3 +1,4 @@
+using System;
 using LunaStore.App.Services;
 using LunaStore.Core;
 using Windows.ApplicationModel.Activation;
