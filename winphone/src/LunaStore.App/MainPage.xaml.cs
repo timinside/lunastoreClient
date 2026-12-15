@@ -79,12 +79,14 @@ namespace LunaStore.App
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
             ThemeBox.SelectedItem = ThemeBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == theme) ?? ThemeBox.Items[0];
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod6"), "6"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod1"), "1"));
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod5"), "5"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod6"), "6"));
             var forceMethod = Settings.ForceUpdateMethod;
-            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[0];
+            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[2];
             ForceUpdateMethodHintText.Text = Strings.Get("InstallMethodHint");
             _languageReady = true;
         }
@@ -237,7 +239,7 @@ namespace LunaStore.App
         static string CategoryName(V3Category cat)
         {
             var name = cat == null ? string.Empty : (cat.Name ?? string.Empty);
-            if (Strings.CurrentLanguage != "en-US") return name;
+            if (Settings.Language != "en-US") return name;
             var key = name.Trim().ToLowerInvariant();
             if (key == "офисные приложения") return "Office apps";
             if (key == "программирование") return "Development";
@@ -259,7 +261,7 @@ namespace LunaStore.App
 
         static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
         {
-            if (Strings.CurrentLanguage != "en-US" || apps == null) return;
+            if (Settings.Language != "en-US" || apps == null) return;
             foreach (var app in apps)
             {
                 if (!string.IsNullOrWhiteSpace(app.SloganEn)) app.Slogan = app.SloganEn;

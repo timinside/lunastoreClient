@@ -67,6 +67,12 @@ namespace LunaStore.App.Services
                 throw new InvalidOperationException(Strings.Get("SelfUpdateNoAsset"));
             }
 
+            if (method == "1" || method == "4" || method == "5" || method == "6")
+            {
+                await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
+                return Strings.Get("SelfUpdateReady");
+            }
+
             if (status != null)
             {
                 status(Strings.Get("SelfUpdateDownloading"));
@@ -90,10 +96,10 @@ namespace LunaStore.App.Services
                 status(Strings.Get("SelfUpdateInstalling"));
             }
 
-            var options = DeploymentOptions.None;
-            if (method == "6" || method == "4")
+            var options = DeploymentOptions.ForceApplicationShutdown;
+            if (method == "2")
             {
-                options = DeploymentOptions.ForceApplicationShutdown;
+                options = DeploymentOptions.None;
             }
 
             var pm = new PackageManager();

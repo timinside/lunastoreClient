@@ -469,7 +469,7 @@ namespace LunaStore.App
 
         static string PickLocalized(string ru, string en)
         {
-            if (Strings.CurrentLanguage == "en-US" && !string.IsNullOrWhiteSpace(en)) return en;
+            if (Settings.Language == "en-US" && !string.IsNullOrWhiteSpace(en)) return en;
             return ru ?? string.Empty;
         }
 

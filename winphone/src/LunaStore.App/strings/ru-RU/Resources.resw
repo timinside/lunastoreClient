@@ -122,8 +122,13 @@
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Отменить</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Удалить из коллекции</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Удалено из коллекции</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>Если установка не удалась, попробуйте другой метод.</value></data>
-  <data name="InstallMethod6" xml:space="preserve"><value>Принудительное обновление (закрыть приложение)</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>1 CI: повысить версию в манифесте. 2: переустановка (сотрёт данные). 3: PackageManager в приложении. 4: Device Portal. 5: перепаковка/подпись. 6: interop-unlock.</value></data>
+  <data name="InstallMethod1" xml:space="preserve"><value>Пересборка с большей версией (CI)</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Переустановка (удалить и установить)</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>PackageManager (из приложения)</value></data>
+  <data name="InstallMethod4" xml:space="preserve"><value>Device Portal (внешняя установка)</value></data>
+  <data name="InstallMethod5" xml:space="preserve"><value>Перепаковка/подпись с новой версией</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Interop-unlock (системный деплой)</value></data>
   <data name="InstallMethod4" xml:space="preserve"><value>Принудительное обновление</value></data>
   <data name="InstallMethod3" xml:space="preserve"><value>Установить все ресурсы</value></data>
   <data name="InstallMethod2" xml:space="preserve"><value>Обычная установка</value></data>

@@ -122,8 +122,13 @@
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>If installation fails, try another method.</value></data>
-  <data name="InstallMethod6" xml:space="preserve"><value>Force update (close app)</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>1 CI: bump version in manifest. 2: reinstall (resets app data). 3: in-app PackageManager. 4: Device Portal. 5: repack/resign. 6: interop-unlock tools.</value></data>
+  <data name="InstallMethod1" xml:space="preserve"><value>Rebuild with higher version (CI)</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Reinstall (uninstall then install)</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>PackageManager (in-app)</value></data>
+  <data name="InstallMethod4" xml:space="preserve"><value>Device Portal deploy</value></data>
+  <data name="InstallMethod5" xml:space="preserve"><value>Repack/sign with higher version</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Interop-unlock system deploy</value></data>
   <data name="InstallMethod4" xml:space="preserve"><value>Force update</value></data>
   <data name="InstallMethod3" xml:space="preserve"><value>Install all resources</value></data>
   <data name="InstallMethod2" xml:space="preserve"><value>Normal install</value></data>
