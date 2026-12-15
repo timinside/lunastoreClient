@@ -440,14 +440,6 @@ namespace LunaStore.App.Services
             {
             }
 
-            try
-            {
-                return await DownloadsFolder.GetFileAsync(name);
-            }
-            catch
-            {
-            }
-
             return null;
         }
 
