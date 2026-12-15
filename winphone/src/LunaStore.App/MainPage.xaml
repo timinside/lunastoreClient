@@ -38,11 +38,13 @@
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="CategoryAppTemplate">
-            <StackPanel Style="{StaticResource CardStyle}" Width="152" MinHeight="180">
-                <Image Width="64" Height="64" Source="{Binding IconUrl}" Stretch="Uniform" HorizontalAlignment="Center" />
-                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
-                <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" HorizontalAlignment="Center" TextAlignment="Center" />
-            </StackPanel>
+            <Grid Style="{StaticResource CardStyle}" Width="152" MinHeight="180">
+                <StackPanel>
+                    <Image Width="64" Height="64" Source="{Binding IconUrl}" Stretch="Uniform" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
+                    <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" HorizontalAlignment="Center" TextAlignment="Center" />
+                </StackPanel>
+            </Grid>
         </DataTemplate>
         <DataTemplate x:Key="CollectionTemplate">
             <Grid Style="{StaticResource CardStyle}">
