@@ -2,6 +2,7 @@
     x:Class="LunaStore.App.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:LunaStore.App"
     NavigationCacheMode="Required">
     <Page.Resources>
         <DataTemplate x:Key="AppTemplate">
@@ -107,7 +108,7 @@
                         <TextBlock x:Uid="WelcomeTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock x:Uid="WelcomeText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,4,0,12" />
                         <TextBlock x:Uid="QuickCategoriesHeader" Margin="0,0,0,4" Foreground="{ThemeResource MutedBrush}" />
-                        <VariableSizedWrapGrid x:Name="HomeCategoriesPanel" Orientation="Horizontal" Margin="0,0,0,12" />
+                        <local:WrapPanel x:Name="HomeCategoriesPanel" Margin="0,0,0,12" />
                         <TextBlock x:Uid="AppOfDayHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
                         <Grid x:Name="AppOfDayCard" Style="{StaticResource CardStyle}" Tapped="AppOfDay_Tapped">
                             <Grid.ColumnDefinitions>

@@ -27,6 +27,9 @@ namespace LunaStore.Core.Models
         [JsonProperty("description")]
         public string Description { get; set; }
 
+        [JsonProperty("description_en")]
+        public string DescriptionEn { get; set; }
+
         [JsonProperty("icon_url")]
         public string IconUrl { get; set; }
 
@@ -51,6 +54,9 @@ namespace LunaStore.Core.Models
         [JsonProperty("description")]
         public string Description { get; set; }
 
+        [JsonProperty("description_en")]
+        public string DescriptionEn { get; set; }
+
         [JsonProperty("website")]
         public string Website { get; set; }
 
@@ -72,17 +78,26 @@ namespace LunaStore.Core.Models
         [JsonProperty("description")]
         public string Description { get; set; }
 
+        [JsonProperty("description_en")]
+        public string DescriptionEn { get; set; }
+
         [JsonProperty("original_author")]
         public string OriginalAuthor { get; set; }
 
         [JsonProperty("slogan")]
         public string Slogan { get; set; }
 
+        [JsonProperty("slogan_en")]
+        public string SloganEn { get; set; }
+
         [JsonProperty("price")]
         public int? Price { get; set; }
 
         [JsonProperty("requirements")]
         public string Requirements { get; set; }
+
+        [JsonProperty("requirements_en")]
+        public string RequirementsEn { get; set; }
 
         [JsonProperty("screenshot_urls")]
         public List<string> ScreenshotUrls { get; set; } = new List<string>();
@@ -204,6 +219,9 @@ namespace LunaStore.Core.Models
         [JsonProperty("description")]
         public string Description { get; set; }
 
+        [JsonProperty("description_en")]
+        public string DescriptionEn { get; set; }
+
         [JsonProperty("owner")]
         public V3User Owner { get; set; }
 
@@ -275,5 +293,26 @@ namespace LunaStore.Core.Models
 
         [JsonProperty("avatar_url")]
         public string AvatarUrl { get; set; }
+    }
+
+    public sealed class ProfileWrite
+    {
+        [JsonProperty("username")]
+        public string Username { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("website")]
+        public string Website { get; set; }
+
+        [JsonProperty("telegram")]
+        public string Telegram { get; set; }
+
+        [JsonProperty("discord")]
+        public string Discord { get; set; }
+
+        [JsonProperty("open_vk")]
+        public string OpenVk { get; set; }
     }
 }

@@ -77,8 +77,8 @@ namespace LunaStore.App
                 ScreenshotsList.ItemsSource = _app.ScreenshotUrls ?? new List<string>();
                 NoScreenshotsText.Visibility = _app.ScreenshotUrls != null && _app.ScreenshotUrls.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
 
-                Markdown.Render(DescriptionBlock, _app.Description ?? string.Empty);
-                Markdown.Render(RequirementsBlock, string.IsNullOrWhiteSpace(_app.Requirements) ? "-" : _app.Requirements);
+                Markdown.Render(DescriptionBlock, PickLocalized(_app.Description, _app.DescriptionEn));
+                Markdown.Render(RequirementsBlock, string.IsNullOrWhiteSpace(PickLocalized(_app.Requirements, _app.RequirementsEn)) ? "-" : PickLocalized(_app.Requirements, _app.RequirementsEn));
                 SupportedPlatformsText.Text = Strings.Get("SupportedPlatformsText") + ": " + string.Join(", ", _app.Platforms.Select(p => p.Name));
 
                 var compatible = _app.Platforms.Any(p => p.Code == PhonePlatform);
@@ -465,6 +465,12 @@ namespace LunaStore.App
             {
                 Frame.GoBack();
             }
+        }
+
+        static string PickLocalized(string ru, string en)
+        {
+            if (Strings.CurrentLanguage == "en-US" && !string.IsNullOrWhiteSpace(en)) return en;
+            return ru ?? string.Empty;
         }
 
         sealed class ReviewView

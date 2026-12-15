@@ -219,6 +219,7 @@ namespace LunaStore.App
             try
             {
                 var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 100 });
+                LocalizeApps(page.Results);
                 CatalogList.ItemsSource = page.Results;
                 ShowEmpty(CatalogEmpty, page.Results.Count == 0, Strings.Get("CatalogEmpty.Text"));
             }
@@ -233,6 +234,39 @@ namespace LunaStore.App
             }
         }
 
+        static string CategoryName(V3Category cat)
+        {
+            var name = cat == null ? string.Empty : (cat.Name ?? string.Empty);
+            if (Strings.CurrentLanguage != "en-US") return name;
+            var key = name.Trim().ToLowerInvariant();
+            if (key == "офисные приложения") return "Office apps";
+            if (key == "программирование") return "Development";
+            if (key == "система и дополнения") return "System & add-ons";
+            if (key == "темы оформления") return "Themes";
+            if (key == "игры") return "Games";
+            if (key == "интернет") return "Internet";
+            if (key == "мультимедиа") return "Multimedia";
+            if (key == "навигация") return "Navigation";
+            if (key == "прочее") return "Other";
+            if (key == "безопасность") return "Security";
+            if (key == "социальные") return "Social";
+            if (key == "утилиты") return "Utilities";
+            if (key == "фото и видео") return "Photo & video";
+            if (key == "здоровье и фитнес") return "Health & fitness";
+            if (key == "образование") return "Education";
+            return name;
+        }
+
+        static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
+        {
+            if (Strings.CurrentLanguage != "en-US" || apps == null) return;
+            foreach (var app in apps)
+            {
+                if (!string.IsNullOrWhiteSpace(app.SloganEn)) app.Slogan = app.SloganEn;
+                if (!string.IsNullOrWhiteSpace(app.DescriptionEn)) app.Description = app.DescriptionEn;
+            }
+        }
+
         async Task LoadCategoriesAsync()
         {
             try
@@ -241,7 +275,8 @@ namespace LunaStore.App
                 HomeCategoriesPanel.Children.Clear();
                 foreach (var cat in page.Results)
                 {
-                    var b = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,8) };
+                    var tb = new TextBlock { Text = CategoryName(cat), TextWrapping = TextWrapping.Wrap, MaxWidth = 180 };
+                    var b = new Button { Content = tb, Tag = cat, Margin = new Thickness(0,0,8,8) };
                     b.Click += CategoryQuick_Click;
                     HomeCategoriesPanel.Children.Add(b);
                 }
@@ -256,6 +291,7 @@ namespace LunaStore.App
             try
             {
                 var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 20 });
+                LocalizeApps(page.Results);
                 HomeList.ItemsSource = page.Results;
                 var first = page.Results.FirstOrDefault();
                 if (first != null)
@@ -302,6 +338,7 @@ namespace LunaStore.App
             {
                 SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Category = cat.Id, Platform = Settings.Platform, Limit = 100 });
+                LocalizeApps(page.Results);
                 SearchList.ItemsSource = page.Results;
                 ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get("SearchEmpty.Text"));
             }
@@ -383,6 +420,7 @@ namespace LunaStore.App
                 SearchEmpty.Visibility = Visibility.Collapsed;
                 SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Platform = Settings.Platform, Limit = 100 });
+                LocalizeApps(page.Results);
                 SearchList.ItemsSource = page.Results;
                 ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get("SearchEmpty.Text"));
                 RecordDebug("search", new Exception(text + " / " + (Settings.Platform ?? string.Empty) + " -> " + page.Results.Count));
@@ -653,6 +691,48 @@ namespace LunaStore.App
 
             await LoadProfileAsync();
             ShowCollections();
+        }
+
+        async void EditProfile_Click(object sender, RoutedEventArgs e)
+        {
+            if (!App.Client.IsAuthenticated)
+            {
+                return;
+            }
+
+            try
+            {
+                var me = await App.Client.GetMeAsync();
+                var user = await App.Client.GetUserAsync(me.Id);
+                var username = new TextBox { Text = user.Username ?? string.Empty, Header = Strings.Get("ProfileUsernameLabel") };
+                var desc = new TextBox { Text = user.Description ?? string.Empty, Header = Strings.Get("ProfileDescriptionLabel"), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 80 };
+                var website = new TextBox { Text = user.Website ?? string.Empty, Header = Strings.Get("ProfileWebsiteLabel") };
+                var telegram = new TextBox { Text = user.Telegram ?? string.Empty, Header = "Telegram" };
+                var discord = new TextBox { Text = user.Discord ?? string.Empty, Header = "Discord" };
+                var openvk = new TextBox { Text = user.OpenVk ?? string.Empty, Header = "OpenVK" };
+                var panel = new StackPanel();
+                panel.Children.Add(username);
+                panel.Children.Add(desc);
+                panel.Children.Add(website);
+                panel.Children.Add(telegram);
+                panel.Children.Add(discord);
+                panel.Children.Add(openvk);
+                var dialog = new ContentDialog { Title = Strings.Get("EditProfileTitle"), Content = new ScrollViewer { Content = panel, MaxHeight = 420 }, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
+                var result = await dialog.ShowAsync();
+                if (result != ContentDialogResult.Primary)
+                {
+                    return;
+                }
+
+                await App.Client.UpdateMeAsync(username.Text, desc.Text, website.Text, telegram.Text, discord.Text, openvk.Text);
+                await LoadProfileAsync();
+                await new ContentDialog { Title = Strings.Get("EditProfileTitle"), Content = Strings.Get("ProfileSavedText"), CloseButtonText = "OK" }.ShowAsync();
+            }
+            catch (Exception ex)
+            {
+                RecordDebug("profile-edit", ex);
+                await new ContentDialog { Title = Strings.Get("EditProfileTitle"), Content = ex.Message, CloseButtonText = "OK" }.ShowAsync();
+            }
         }
 
         async void ProfileRefresh_Click(object sender, RoutedEventArgs e)
