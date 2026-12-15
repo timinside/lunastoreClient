@@ -79,12 +79,10 @@ namespace LunaStore.App
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
             ThemeBox.SelectedItem = ThemeBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == theme) ?? ThemeBox.Items[0];
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod1"), "1"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod5"), "5"));
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod6"), "6"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
             var forceMethod = Settings.ForceUpdateMethod;
             ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[2];
             ForceUpdateMethodHintText.Text = Strings.Get("InstallMethodHint");
@@ -782,12 +780,10 @@ namespace LunaStore.App
                 }
 
                 var methodBox = new ComboBox { MinWidth = 260 };
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod1"), Tag = "1" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod2"), Tag = "2" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod3"), Tag = "3" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod4"), Tag = "4" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod5"), Tag = "5" });
                 methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod6"), Tag = "6" });
+                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod4"), Tag = "4" });
+                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod3"), Tag = "3" });
+                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod2"), Tag = "2" });
                 var saved = Settings.ForceUpdateMethod;
                 methodBox.SelectedItem = methodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == saved) ?? methodBox.Items[2];
                 var panel = new StackPanel();
