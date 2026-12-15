@@ -129,9 +129,6 @@
   <data name="InstallMethod4" xml:space="preserve"><value>Device Portal deploy</value></data>
   <data name="InstallMethod5" xml:space="preserve"><value>Repack/sign with higher version</value></data>
   <data name="InstallMethod6" xml:space="preserve"><value>Interop-unlock system deploy</value></data>
-  <data name="InstallMethod4" xml:space="preserve"><value>Force update</value></data>
-  <data name="InstallMethod3" xml:space="preserve"><value>Install all resources</value></data>
-  <data name="InstallMethod2" xml:space="preserve"><value>Normal install</value></data>
   <data name="SelfUpdateReady" xml:space="preserve"><value>Update ready to install</value></data>
   <data name="SelfUpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
   <data name="SelfUpdateInstalling" xml:space="preserve"><value>Installing update...</value></data>
