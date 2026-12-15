@@ -437,6 +437,23 @@
                 </StackPanel>
             </Grid>
         </Grid>
+        <Grid x:Name="CategoryOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Click="CategoryClose_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Name="CategoryTitleText" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </Grid>
+            <ListView Grid.Row="1" x:Name="CategoryAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" SelectionMode="None" />
+        </Grid>
         <Grid x:Name="NotificationsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />

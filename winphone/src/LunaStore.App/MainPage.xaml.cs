@@ -23,7 +23,6 @@ namespace LunaStore.App
         bool _languageReady;
         bool _collectionsMode = true;
         bool _initialized;
-        bool _suppressSearch;
         Windows.UI.Xaml.DispatcherTimer _searchTimer;
         Windows.UI.Xaml.DispatcherTimer _downloadsTimer;
         Windows.UI.Xaml.DispatcherTimer _updateTimer;
@@ -403,40 +402,30 @@ namespace LunaStore.App
         async void CategoryQuick_Click(object sender, RoutedEventArgs e)
         {
             var cat = (sender as FrameworkElement)?.Tag as V3Category;
-            if (cat == null)
-            {
-                return;
-            }
-
-            Tabs.SelectedIndex = 2;
-            _suppressSearch = true;
-            SearchInput.Text = CategoryName(cat);
-            _suppressSearch = false;
-            _searchPending = string.Empty;
-            if (_searchTimer != null)
-            {
-                _searchTimer.Stop();
-            }
-            SuggestionsList.Visibility = Visibility.Collapsed;
+            if (cat == null) return;
+            CategoryTitleText.Text = CategoryName(cat);
+            CategoryAppsList.ItemsSource = null;
+            CategoryOverlay.Visibility = Visibility.Visible;
             try
             {
-                SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Category = cat.Id, Platform = Settings.Platform, Limit = 100 });
                 var items = Visible(page.Results);
                 LocalizeApps(items);
-                SearchList.ItemsSource = items;
-                ShowEmpty(SearchEmpty, items.Count == 0, Strings.Get("SearchEmpty.Text"));
+                CategoryAppsList.ItemsSource = items;
             }
             catch (Exception ex)
             {
-                RecordDebug("category-search", ex);
-                ShowEmpty(SearchEmpty, ex);
+                RecordDebug("category", ex);
             }
+        }
+
+        void CategoryClose_Click(object sender, RoutedEventArgs e)
+        {
+            CategoryOverlay.Visibility = Visibility.Collapsed;
         }
 
         void SearchInput_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (_suppressSearch) return;
             _searchPending = SearchInput.Text ?? string.Empty;
             if (_searchTimer == null)
             {
