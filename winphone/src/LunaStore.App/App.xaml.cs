@@ -49,11 +49,11 @@ namespace LunaStore.App
             Window.Current.Activate();
         }
 
-        public static async void Restart()
+        public static void Restart()
         {
             try
             {
-                await CoreApplication.RequestRestartAsync(string.Empty);
+                _ = CoreApplication.RequestRestartAsync(string.Empty);
             }
             catch
             {
