@@ -100,18 +100,27 @@ namespace LunaStore.App
                 {
                     _distribution = compatibleDistribution;
                     _canLaunch = true;
-                    if (_hasFile)
+                    if (_record != null && _record.Installed && _hasFile)
+                    {
+                        Install.Content = Strings.Get("LaunchText");
+                        Install.Visibility = Visibility.Visible;
+                        ClearContentButton.Content = Strings.Get("UninstallText");
+                        ClearContentButton.Visibility = Visibility.Visible;
+                    }
+                    else if (_hasFile)
                     {
                         AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
                         AlreadyDownloaded.Visibility = Visibility.Visible;
                         Install.Content = Strings.Get("InstallText");
+                        Install.Visibility = Visibility.Visible;
+                        ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
                         ClearContentButton.Visibility = Visibility.Visible;
                     }
                     else
                     {
                         Install.Content = Strings.Get("DownloadAndInstallText");
+                        Install.Visibility = Visibility.Visible;
                     }
-                    Install.Visibility = Visibility.Visible;
                 }
                 else if (compatible)
                 {
@@ -122,18 +131,29 @@ namespace LunaStore.App
                 {
                     Compatibility.Text = anyDistribution == null ? Strings.Get("NoContentForDownloadText") : Strings.Get("IncompatibleText");
                     Compatibility.Visibility = Visibility.Visible;
-                    if (_hasFile)
+                    if (_record != null && _record.Installed && _hasFile)
                     {
-                        AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
-                        AlreadyDownloaded.Visibility = Visibility.Visible;
+                        Install.Content = Strings.Get("LaunchText");
+                        Install.Visibility = Visibility.Visible;
+                        ClearContentButton.Content = Strings.Get("UninstallText");
                         ClearContentButton.Visibility = Visibility.Visible;
                     }
-                    if (Settings.AllowIncompatibleDownloads && anyDistribution != null)
+                    else
                     {
-                        _distribution = anyDistribution;
-                        _canLaunch = false;
-                        Install.Content = Strings.Get("DownloadOnlyText");
-                        Install.Visibility = Visibility.Visible;
+                        if (_hasFile)
+                        {
+                            AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
+                            AlreadyDownloaded.Visibility = Visibility.Visible;
+                            ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
+                            ClearContentButton.Visibility = Visibility.Visible;
+                        }
+                        if (Settings.AllowIncompatibleDownloads && anyDistribution != null)
+                        {
+                            _distribution = anyDistribution;
+                            _canLaunch = false;
+                            Install.Content = Strings.Get("DownloadOnlyText");
+                            Install.Visibility = Visibility.Visible;
+                        }
                     }
                 }
 
@@ -163,6 +183,8 @@ namespace LunaStore.App
                     try
                     {
                         await Launcher.LaunchFileAsync(file);
+                        App.Downloads.MarkInstalled(_app.Id);
+                        await LoadAsync(_app.Id);
                         return;
                     }
                     catch (Exception ex)
@@ -191,6 +213,7 @@ namespace LunaStore.App
                     try
                     {
                         await Launcher.LaunchFileAsync(file);
+                        App.Downloads.MarkInstalled(_app.Id);
                     }
                     catch
                     {

@@ -2,7 +2,7 @@ name: winphone
 
 on:
   push:
-    branches: [winphone]
+    branches: [main]
     paths:
       - "winphone/**"
       - ".github/workflows/winphone.yml"
@@ -51,8 +51,25 @@ jobs:
           Copy-Item out/x86/**/*.appx dist/x86/
           Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
           Copy-Item LunaStore.cer dist/
+          New-Item -ItemType Directory -Force -Path dist_arm,dist_x86 | Out-Null
+          Copy-Item dist/ARM/* dist_arm/
+          Copy-Item dist/Dependencies dist_arm/Dependencies -Recurse -Force
+          Copy-Item dist/LunaStore.cer dist_arm/
+          Copy-Item dist/x86/* dist_x86/
+          Copy-Item dist/Dependencies dist_x86/Dependencies -Recurse -Force
+          Copy-Item dist/LunaStore.cer dist_x86/
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LunaStore-winphone
+          name: LunaStore-ARM
+          path: dist_arm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LunaStore-x86
+          path: dist_x86
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LunaStore-archive
           path: dist

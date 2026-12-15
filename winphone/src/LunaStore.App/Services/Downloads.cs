@@ -141,6 +141,7 @@ namespace LunaStore.App.Services
         public string FileName { get; set; }
         public DateTimeOffset DownloadedAt { get; set; }
         public bool CountInStorage { get; set; }
+        public bool Installed { get; set; }
     }
 
     public sealed class DownloadRecordInfo
@@ -152,6 +153,7 @@ namespace LunaStore.App.Services
         public long DistributionId { get; set; }
         public string FileName { get; set; }
         public bool CountInStorage { get; set; }
+        public bool Installed { get; set; }
     }
 
     public sealed class DownloadManager
@@ -413,7 +415,8 @@ namespace LunaStore.App.Services
                     Version = r.Version,
                     DistributionId = r.DistributionId,
                     FileName = r.FileName,
-                    CountInStorage = r.CountInStorage
+                    CountInStorage = r.CountInStorage,
+                    Installed = r.Installed
                 };
             }
         }
@@ -561,6 +564,8 @@ namespace LunaStore.App.Services
         {
             lock (_gate)
             {
+                var old = _records.FirstOrDefault(r => r.AppId == record.AppId);
+                if (old != null && old.Installed) record.Installed = true;
                 _records.RemoveAll(r => r.AppId == record.AppId);
                 _records.Insert(0, record);
                 while (_records.Count > 50)
@@ -568,6 +573,17 @@ namespace LunaStore.App.Services
                     _records.RemoveAt(_records.Count - 1);
                 }
 
+                Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
+            }
+        }
+
+        public void MarkInstalled(long appId)
+        {
+            lock (_gate)
+            {
+                var r = _records.FirstOrDefault(x => x.AppId == appId);
+                if (r == null) return;
+                r.Installed = true;
                 Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
             }
         }

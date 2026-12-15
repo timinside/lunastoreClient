@@ -343,8 +343,10 @@
                         <TextBlock x:Name="StorageUsageText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
                         <Button x:Uid="ClearCacheButton" Margin="0,8,0,0" Click="ClearCache_Click" />
                         <Button x:Uid="DebugButton" Margin="0,16,0,0" Click="Debug_Click" />
-                        <ToggleSwitch x:Name="SelfUpdateToggle" x:Uid="SelfUpdateToggle" Margin="0,16,0,0" Toggled="SelfUpdateToggle_Toggled" />
-                        <TextBlock x:Uid="SelfUpdateHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" Margin="0,16,0,0" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
+                        <TextBlock x:Uid="UpdateCheckIntervalLabel" Margin="0,8,0,0" />
+                        <ComboBox x:Name="UpdateCheckIntervalBox" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
+
                         <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" />
                         <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,0" />
@@ -360,6 +362,8 @@
                         </StackPanel>
                         <TextBlock x:Uid="AboutText" Margin="0,24,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
                         <TextBlock Text="LunaStore API: v3 (https://api.lunastore.app)" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                        <HyperlinkButton Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,12,0,0" />
+                        <HyperlinkButton Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" />
                     </StackPanel>
                 </ScrollViewer>
             

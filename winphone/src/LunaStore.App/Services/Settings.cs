@@ -50,8 +50,8 @@ namespace LunaStore.App.Services
 
         public static bool SelfUpdateEnabled
         {
-            get => Store.Values.TryGetValue("self_update", out var value) && value is bool b && b;
-            set => Store.Values["self_update"] = value;
+            get => true;
+            set { }
         }
 
         public static string InstallMethod
@@ -70,6 +70,24 @@ namespace LunaStore.App.Services
         {
             get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "dynamic";
             set => Store.Values["profile_display"] = value;
+        }
+
+        public static bool CheckUpdatesOnLaunch
+        {
+            get => !Store.Values.TryGetValue("upd_launch", out var value) || !(value is bool b) || b;
+            set => Store.Values["upd_launch"] = value;
+        }
+
+        public static int UpdateCheckIntervalHours
+        {
+            get => Store.Values.TryGetValue("upd_hours", out var value) && value is int n ? n : 0;
+            set => Store.Values["upd_hours"] = value;
+        }
+
+        public static string LastUpdateCheckUtc
+        {
+            get => Store.Values.TryGetValue("upd_last", out var value) ? (string)value : string.Empty;
+            set => Store.Values["upd_last"] = value;
         }
     }
 }

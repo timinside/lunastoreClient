@@ -47,6 +47,11 @@
   <data name="UpdatesTitle.Text" xml:space="preserve"><value>Доступные обновления</value></data>
   <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Обновлений нет</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Проверять наличие обновлений при запуске</value></data>
+  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Проверять наличие обновлений каждые</value></data>
+  <data name="UpdateCheckNever" xml:space="preserve"><value>Никогда</value></data>
+  <data name="UpdateCheckHour" xml:space="preserve"><value>{0} ч.</value></data>
+  <data name="UpdateCheckHours" xml:space="preserve"><value>{0} ч.</value></data>
   <data name="UpdateButton.Content" xml:space="preserve"><value>Обновить</value></data>
   <data name="DevTab.Header" xml:space="preserve"><value>Разработка</value></data>
   <data name="DevUnavailable.Text" xml:space="preserve"><value>Эта возможность недоступна на данный момент при использовании официального API LunaStore.</value></data>
@@ -79,6 +84,8 @@
   <data name="TestErrorButton.Content" xml:space="preserve"><value>Тест ошибки</value></data>
   <data name="AlreadyDownloadedText" xml:space="preserve"><value>Контент уже скачан на ваше устройство</value></data>
   <data name="InstallText" xml:space="preserve"><value>Установить</value></data>
+  <data name="LaunchText" xml:space="preserve"><value>Запустить</value></data>
+  <data name="UninstallText" xml:space="preserve"><value>Удалить</value></data>
   <data name="ClearContentButton.Content" xml:space="preserve"><value>Очистить контент</value></data>
   <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Другой контент разработчика</value></data>
   <data name="ReportButton.Content" xml:space="preserve"><value>Жалоба</value></data>
@@ -98,6 +105,10 @@
   <data name="NoDeveloperSiteText" xml:space="preserve"><value>Сайт разработчика не указан</value></data>
   <data name="AddedToCollectionText" xml:space="preserve"><value>Добавлено в коллекцию</value></data>
   <data name="SignInToCollectText" xml:space="preserve"><value>Войдите, чтобы использовать коллекции</value></data>
+  <data name="WelcomePopupTitle" xml:space="preserve"><value>Добро пожаловать!</value></data>
+  <data name="WelcomePopupText" xml:space="preserve"><value>Пожалуйста, оцените наш клиент на LunaStore</value></data>
+  <data name="RateButton" xml:space="preserve"><value>Оценить</value></data>
+  <data name="NoThanksButton" xml:space="preserve"><value>Нет, спасибо</value></data>
   <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (само-обновление)</value></data>
   <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Не настроено</value></data>
   <data name="NoScreenshotsText.Text" xml:space="preserve"><value>Пока что здесь нет скриншотов</value></data>

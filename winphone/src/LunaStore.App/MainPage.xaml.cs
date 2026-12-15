@@ -26,14 +26,14 @@ namespace LunaStore.App
         bool _suppressSearch;
         Windows.UI.Xaml.DispatcherTimer _searchTimer;
         Windows.UI.Xaml.DispatcherTimer _downloadsTimer;
+        Windows.UI.Xaml.DispatcherTimer _updateTimer;
         string _searchPending = string.Empty;
         long _appOfDayId;
 
         public MainPage()
         {
             InitializeComponent();
-            var v = Windows.ApplicationModel.Package.Current.Id.Version;
-            VersionText.Text = "v" + v.Major + "." + v.Minor + "." + v.Build;
+            VersionText.Text = "v0.8 Beta";
             UpdateHeaderUser(null, null);
             SizeChanged += MainPage_SizeChanged;
             _downloadsTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -82,6 +82,11 @@ namespace LunaStore.App
                 await LoadPlatformsAsync();
                 await LoadCategoriesAsync();
                 await LoadHomeAsync();
+                if (Settings.CheckUpdatesOnLaunch)
+                {
+                    _ = RunUpdateCheckAsync();
+                }
+                ScheduleUpdateCheck();
             }
 
             ApplySettingsState();
@@ -118,6 +123,15 @@ namespace LunaStore.App
             InstallMethodBox.SelectedItem = InstallMethodBox.Items[0];
             Settings.InstallMethod = "launch";
 
+            int[] hours = { 0, 1, 2, 4, 6, 8, 12, 24, 48 };
+            foreach (var h in hours)
+            {
+                var label = h == 0 ? Strings.Get("UpdateCheckNever") : string.Format(Strings.Get(h == 1 ? "UpdateCheckHour" : "UpdateCheckHours"), h);
+                UpdateCheckIntervalBox.Items.Add(Item(h.ToString(), label));
+            }
+            var curH = Settings.UpdateCheckIntervalHours;
+            UpdateCheckIntervalBox.SelectedItem = UpdateCheckIntervalBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curH.ToString()) ?? UpdateCheckIntervalBox.Items[0];
+
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod6"), "6"));
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
@@ -131,8 +145,7 @@ namespace LunaStore.App
         void ApplySettingsState()
         {
             AllowIncompatibleToggle.IsOn = Settings.AllowIncompatibleDownloads;
-
-            SelfUpdateToggle.IsOn = Settings.SelfUpdateEnabled;
+            CheckUpdatesOnLaunchToggle.IsOn = Settings.CheckUpdatesOnLaunch;
         }
 
         static ComboBoxItem Item(string tag, string text) => new ComboBoxItem { Tag = tag, Content = text };
@@ -170,11 +183,7 @@ namespace LunaStore.App
             App.Restart();
         }
 
-        void SelfUpdateToggle_Toggled(object sender, RoutedEventArgs e)
-        {
-            Settings.SelfUpdateEnabled = SelfUpdateToggle.IsOn;
-            _ = App.Downloads.CheckUpdatesAsync();
-        }
+
 
         void InstallMethodBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -194,6 +203,19 @@ namespace LunaStore.App
             }
 
             Settings.ForceUpdateMethod = (string)item.Tag;
+        }
+
+        void CheckUpdatesOnLaunchToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            Settings.CheckUpdatesOnLaunch = CheckUpdatesOnLaunchToggle.IsOn;
+        }
+
+        void UpdateCheckIntervalBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(UpdateCheckIntervalBox.SelectedItem is ComboBoxItem item)) return;
+            int h;
+            if (int.TryParse((string)item.Tag, out h)) Settings.UpdateCheckIntervalHours = h;
+            ScheduleUpdateCheck();
         }
 
         void AppTestHeader_Click(object sender, RoutedEventArgs e)
@@ -789,6 +811,18 @@ namespace LunaStore.App
                 LoginTotp.Text = string.Empty;
                 await LoadProfileAsync();
                 await LoadCollectionsAsync();
+                var welcome = new ContentDialog
+                {
+                    Title = Strings.Get("WelcomePopupTitle"),
+                    Content = Strings.Get("WelcomePopupText"),
+                    PrimaryButtonText = Strings.Get("RateButton"),
+                    CloseButtonText = Strings.Get("NoThanksButton")
+                };
+                var wr = await welcome.ShowAsync();
+                if (wr == ContentDialogResult.Primary)
+                {
+                    await Ui.OpenUrlAsync("https://lunastore.app/app.php?id=958");
+                }
             }
             catch (Exception ex)
             {
@@ -1011,6 +1045,7 @@ namespace LunaStore.App
                 try
                 {
                     await Launcher.LaunchFileAsync(file);
+                    App.Downloads.MarkInstalled(update.AppId);
                 }
                 catch
                 {
@@ -1128,6 +1163,38 @@ namespace LunaStore.App
         }
 
 
+
+        async Task RunUpdateCheckAsync()
+        {
+            try
+            {
+                await App.Downloads.CheckUpdatesAsync();
+                Settings.LastUpdateCheckUtc = DateTime.UtcNow.ToString("o");
+                RefreshDownloads();
+            }
+            catch
+            {
+            }
+        }
+
+        void ScheduleUpdateCheck()
+        {
+            if (_updateTimer == null)
+            {
+                _updateTimer = new DispatcherTimer();
+                _updateTimer.Tick += UpdateTimer_Tick;
+            }
+            _updateTimer.Stop();
+            var h = Settings.UpdateCheckIntervalHours;
+            if (h <= 0) return;
+            _updateTimer.Interval = TimeSpan.FromHours(h);
+            _updateTimer.Start();
+        }
+
+        async void UpdateTimer_Tick(object sender, object e)
+        {
+            await RunUpdateCheckAsync();
+        }
 
         async Task RefreshStorageAsync()
         {
