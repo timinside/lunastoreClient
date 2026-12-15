@@ -169,7 +169,7 @@ namespace LunaStore.App
             {
                 var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 100 });
                 CatalogList.ItemsSource = page.Results;
-                ShowEmpty(CatalogEmpty, page.Results.Count == 0);
+                ShowEmpty(CatalogEmpty, page.Results.Count == 0, Strings.Get("CatalogEmpty.Text"));
             }
             catch (Exception ex)
             {
@@ -188,7 +188,7 @@ namespace LunaStore.App
             if (text.Length == 0)
             {
                 SearchList.ItemsSource = null;
-                SearchEmpty.Text = Strings.Get("SearchEmpty");
+                SearchEmpty.Text = Strings.Get("SearchEmpty.Text");
                 SearchEmpty.Visibility = Visibility.Visible;
                 return;
             }
@@ -199,8 +199,8 @@ namespace LunaStore.App
                 SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Platform = Settings.Platform, Limit = 100 });
                 SearchList.ItemsSource = page.Results;
-                ShowEmpty(SearchEmpty, page.Results.Count == 0);
-                RecordDebug("search", new Exception(text + " -> " + page.Results.Count));
+                ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get("SearchEmpty.Text"));
+                RecordDebug("search", new Exception(text + " / " + (Settings.Platform ?? string.Empty) + " -> " + page.Results.Count));
             }
             catch (Exception ex)
             {
@@ -277,7 +277,7 @@ namespace LunaStore.App
             CollectionsList.ItemsSource = _collections;
             CollectionsBack.Visibility = Visibility.Collapsed;
             CollectionsTitle.Text = string.Empty;
-            ShowEmpty(CollectionsEmpty, _collections == null || _collections.Count == 0);
+            ShowEmpty(CollectionsEmpty, _collections == null || _collections.Count == 0, Strings.Get("CollectionsEmpty.Text"));
         }
 
         async void OnCollectionClick(object sender, ItemClickEventArgs e)
@@ -301,7 +301,7 @@ namespace LunaStore.App
                 CollectionsList.ItemsSource = page.Results;
                 CollectionsBack.Visibility = Visibility.Visible;
                 CollectionsTitle.Text = collection.Title;
-                ShowEmpty(CollectionsEmpty, page.Results.Count == 0);
+                ShowEmpty(CollectionsEmpty, page.Results.Count == 0, Strings.Get("CollectionsEmpty.Text"));
             }
             catch (Exception ex)
             {
@@ -503,8 +503,9 @@ namespace LunaStore.App
             DebugText.Text = string.IsNullOrEmpty(Settings.LastDebug) ? "-" : Settings.LastDebug;
         }
 
-        static void ShowEmpty(TextBlock block, bool empty)
+        static void ShowEmpty(TextBlock block, bool empty, string message)
         {
+            block.Text = message;
             block.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
         }
 

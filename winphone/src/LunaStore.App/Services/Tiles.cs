@@ -14,15 +14,15 @@ namespace LunaStore.App.Services
                 updater.Clear();
                 updater.EnableNotificationQueue(false);
 
-                var square = TileUpdateManager.GetTemplateContent(TileTemplateType.TileSquare150x150Text02);
-                var squareTexts = square.GetElementsByTagName("text");
-                squareTexts[0].InnerText = "LunaStore";
-                squareTexts[1].InnerText = "Windows 10 Mobile";
-                updater.Update(new TileNotification(square));
-
                 var wide = TileUpdateManager.GetTemplateContent(TileTemplateType.TileWide310x150Text03);
-                wide.GetElementsByTagName("text")[0].InnerText = "LunaStore";
+                wide.GetElementsByTagName("text")[0].InnerText = "LunaStore - " + Strings.Get("CatalogTab.Header");
                 updater.Update(new TileNotification(wide));
+
+                var square = TileUpdateManager.GetTemplateContent(TileTemplateType.TileSquare150x150Text02);
+                var texts = square.GetElementsByTagName("text");
+                texts[0].InnerText = "LunaStore";
+                texts[1].InnerText = Strings.Get("CatalogTab.Header");
+                updater.Update(new TileNotification(square));
             }
             catch
             {
