@@ -821,7 +821,7 @@ namespace LunaStore.App
                 var wr = await welcome.ShowAsync();
                 if (wr == ContentDialogResult.Primary)
                 {
-                    await Ui.OpenUrlAsync("https://lunastore.app/app.php?id=958");
+                    Frame.Navigate(typeof(AppDetailPage), SelfUpdate.AppId);
                 }
             }
             catch (Exception ex)
