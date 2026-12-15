@@ -14,8 +14,8 @@
                     </StackPanel>
                 </StackPanel>
                 <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
-                <TextBlock x:Name="Compatibility" TextWrapping="Wrap" Margin="0,0,0,12" />
-                <Button x:Uid="InstallButton" x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,0,0,12" Click="Install_Click" />
+                <TextBlock x:Name="Compatibility" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />
+                <Button x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,0,0,12" Click="Install_Click" />
                 <ProgressBar x:Name="Progress" Visibility="Collapsed" Margin="0,0,0,12" />
                 <TextBlock x:Name="Status" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
                 <TextBlock x:Name="AppDescription" TextWrapping="Wrap" Margin="0,0,0,12" />

@@ -63,6 +63,7 @@
     <Compile Include="Services\Settings.cs" />
     <Compile Include="Services\Downloads.cs" />
     <Compile Include="Services\Strings.cs" />
+    <Compile Include="Services\Tiles.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

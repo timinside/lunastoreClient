@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="PlatformLabel.Text" xml:space="preserve"><value>Platform</value></data>
   <data name="CatalogTab.Header" xml:space="preserve"><value>Catalog</value></data>
   <data name="CatalogEmpty.Text" xml:space="preserve"><value>No applications</value></data>
@@ -44,9 +36,8 @@
   <data name="NoReviewsText.Text" xml:space="preserve"><value>No reviews yet</value></data>
   <data name="FreeText" xml:space="preserve"><value>Free</value></data>
   <data name="PlatformsText" xml:space="preserve"><value>Platforms</value></data>
-  <data name="CompatibleText" xml:space="preserve"><value>Compatible with this phone</value></data>
   <data name="IncompatibleText" xml:space="preserve"><value>Not available on this phone</value></data>
-  <data name="NoFilesText" xml:space="preserve"><value>No files for this phone</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>Compatible with this phone, but there are no files</value></data>
   <data name="DownloadingText" xml:space="preserve"><value>Downloading…</value></data>
   <data name="SavedText" xml:space="preserve"><value>Saved file:</value></data>
   <data name="DownloadsTitle.Text" xml:space="preserve"><value>Downloads</value></data>
@@ -57,4 +48,17 @@
   <data name="UpdatesEmpty.Text" xml:space="preserve"><value>No updates</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
   <data name="UpdateButton.Content" xml:space="preserve"><value>Update</value></data>
+  <data name="DevTab.Header" xml:space="preserve"><value>Development</value></data>
+  <data name="DevUnavailable.Text" xml:space="preserve"><value>This feature is not available at the moment when using the official LunaStore API.</value></data>
+  <data name="DebugLabel.Text" xml:space="preserve"><value>Debug</value></data>
+  <data name="DebugToggle.Header" xml:space="preserve"><value>Show debug information</value></data>
+  <data name="AllowIncompatibleToggle.Header" xml:space="preserve"><value>Allow downloading incompatible content</value></data>
+  <data name="AllowIncompatibleHint.Text" xml:space="preserve"><value>The file will be downloaded but will not be installed or launched automatically.</value></data>
+  <data name="StorageLabel.Text" xml:space="preserve"><value>Storage</value></data>
+  <data name="ClearCacheButton.Content" xml:space="preserve"><value>Clear cache</value></data>
+  <data name="StorageUsedText" xml:space="preserve"><value>Used</value></data>
+  <data name="CacheClearedText" xml:space="preserve"><value>Cache cleared</value></data>
+  <data name="DownloadAndInstallText" xml:space="preserve"><value>Download and install</value></data>
+  <data name="DownloadOnlyText" xml:space="preserve"><value>Download</value></data>
+  <data name="DeveloperBadge" xml:space="preserve"><value>Developer</value></data>
 </root>

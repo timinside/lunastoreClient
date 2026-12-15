@@ -141,7 +141,18 @@
                             <Button x:Uid="LoginButton" HorizontalAlignment="Left" Click="Login_Click" />
                         </StackPanel>
                         <StackPanel x:Name="SignedIn" Visibility="Collapsed">
-                            <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Ellipse Width="64" Height="64">
+                                    <Ellipse.Fill>
+                                        <ImageBrush x:Name="ProfileAvatarBrush" Stretch="UniformToFill" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    <TextBlock x:Name="ProfileBadge" Foreground="{ThemeResource MutedBrush}" Visibility="Collapsed" />
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock x:Name="ProfileDescription" TextWrapping="Wrap" Margin="0,0,0,8" />
                             <TextBlock x:Uid="NotificationsLabel" x:Name="NotificationCount" Margin="0,0,0,8" />
                             <StackPanel Orientation="Horizontal">
                                 <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" Margin="0,0,8,0" />
@@ -153,12 +164,26 @@
                 </ScrollViewer>
             </PivotItem>
 
+            <PivotItem x:Uid="DevTab">
+                <Grid>
+                    <TextBlock x:Uid="DevUnavailable" Margin="12,12,12,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                </Grid>
+            </PivotItem>
+
             <PivotItem x:Uid="SettingsTab">
                 <ScrollViewer>
                     <StackPanel Margin="12,8">
                         <TextBlock x:Uid="LanguageLabel" />
                         <ComboBox x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged" />
                         <TextBlock x:Uid="RestartHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Toggled="AllowIncompatibleToggle_Toggled" Margin="0,16,0,0" />
+                        <TextBlock x:Uid="AllowIncompatibleHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <ToggleSwitch x:Name="DebugToggle" x:Uid="DebugToggle" Toggled="DebugToggle_Toggled" Margin="0,16,0,0" />
+                        <TextBlock x:Uid="StorageLabel" Margin="0,16,0,0" Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock x:Name="StorageUsageText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        <Button x:Uid="ClearCacheButton" Margin="0,8,0,0" Click="ClearCache_Click" />
+                        <TextBlock x:Uid="DebugLabel" Margin="0,16,0,0" Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock x:Name="DebugText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
                         <TextBlock x:Uid="AboutText" Margin="0,24,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
                     </StackPanel>
                 </ScrollViewer>

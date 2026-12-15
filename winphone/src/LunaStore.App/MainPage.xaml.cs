@@ -9,6 +9,8 @@ using Windows.System;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
+using Windows.UI.Xaml.Media.Imaging;
+using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
 
 namespace LunaStore.App
@@ -37,6 +39,7 @@ namespace LunaStore.App
                 await LoadPlatformsAsync();
             }
 
+            ApplySettingsState();
             await LoadCatalogAsync();
             if (App.Client.IsAuthenticated)
             {
@@ -44,6 +47,7 @@ namespace LunaStore.App
             }
 
             RefreshDownloads();
+            await RefreshStorageAsync();
         }
 
         void SetupLanguages()
@@ -54,6 +58,13 @@ namespace LunaStore.App
             var current = Settings.Language;
             LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
             _languageReady = true;
+        }
+
+        void ApplySettingsState()
+        {
+            AllowIncompatibleToggle.IsOn = Settings.AllowIncompatibleDownloads;
+            DebugToggle.IsOn = Settings.DebugEnabled;
+            UpdateDebug();
         }
 
         static ComboBoxItem Item(string tag, string text) => new ComboBoxItem { Tag = tag, Content = text };
@@ -90,6 +101,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
+                RecordDebug("platforms", ex);
                 ShowEmpty(CatalogEmpty, ex);
             }
             finally
@@ -161,6 +173,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
+                RecordDebug("catalog", ex);
                 ShowEmpty(CatalogEmpty, ex);
             }
             finally
@@ -187,6 +200,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
+                RecordDebug("search", ex);
                 ShowEmpty(SearchEmpty, ex);
             }
         }
@@ -219,6 +233,10 @@ namespace LunaStore.App
             {
                 await LoadProfileAsync();
             }
+            else if (Tabs.SelectedIndex == 5)
+            {
+                await RefreshStorageAsync();
+            }
         }
 
         async Task LoadCollectionsAsync()
@@ -243,6 +261,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
+                RecordDebug("collections", ex);
                 ShowEmpty(CollectionsEmpty, ex);
             }
         }
@@ -282,6 +301,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
+                RecordDebug("collection-apps", ex);
                 ShowEmpty(CollectionsEmpty, ex);
             }
         }
@@ -298,6 +318,9 @@ namespace LunaStore.App
                 SignedOut.Visibility = Visibility.Visible;
                 SignedIn.Visibility = Visibility.Collapsed;
                 ProfileStatus.Text = string.Empty;
+                ProfileDescription.Text = string.Empty;
+                ProfileBadge.Visibility = Visibility.Collapsed;
+                ProfileAvatarBrush.ImageSource = null;
                 return;
             }
 
@@ -306,12 +329,24 @@ namespace LunaStore.App
                 var me = await App.Client.GetMeAsync();
                 var notifications = await App.Client.GetNotificationsAsync();
                 ProfileName.Text = me.Username;
+                ProfileDescription.Text = me.Description ?? string.Empty;
+                ProfileBadge.Text = me.IsDeveloper ? Strings.Get("DeveloperBadge") : string.Empty;
+                ProfileBadge.Visibility = me.IsDeveloper ? Visibility.Visible : Visibility.Collapsed;
+                if (!string.IsNullOrEmpty(me.AvatarUrl))
+                {
+                    ProfileAvatar.Source = new BitmapImage(new Uri(me.AvatarUrl));
+                }
+                else
+                {
+                    ProfileAvatarBrush.ImageSource = null;
+                }
                 NotificationCount.Text = Strings.Get("NotificationsLabel") + ": " + notifications.UnreadCount;
                 SignedOut.Visibility = Visibility.Collapsed;
                 SignedIn.Visibility = Visibility.Visible;
             }
             catch (Exception ex)
             {
+                RecordDebug("profile", ex);
                 ProfileStatus.Text = Describe(ex);
             }
         }
@@ -337,6 +372,7 @@ namespace LunaStore.App
             }
             catch (Exception ex)
             {
+                RecordDebug("login", ex);
                 ProfileStatus.Text = Describe(ex);
             }
         }
@@ -387,7 +423,7 @@ namespace LunaStore.App
 
             try
             {
-                var file = await App.Downloads.DownloadAsync(update.AppId, update.Title, update.IconUrl, update.NewVersion, update.DistributionId);
+                var file = await App.Downloads.DownloadAsync(update.AppId, update.Title, update.IconUrl, update.NewVersion, update.DistributionId, true);
                 RefreshDownloads();
                 try
                 {
@@ -397,8 +433,9 @@ namespace LunaStore.App
                 {
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                RecordDebug("update", ex);
             }
         }
 
@@ -409,6 +446,57 @@ namespace LunaStore.App
             UpdatesList.ItemsSource = App.Downloads.Updates;
             DownloadsEmpty.Visibility = App.Downloads.Active.Count == 0 && App.Downloads.RecentCompleted().Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             UpdatesEmpty.Visibility = App.Downloads.Updates.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        void AllowIncompatibleToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            Settings.AllowIncompatibleDownloads = AllowIncompatibleToggle.IsOn;
+        }
+
+        void DebugToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            Settings.DebugEnabled = DebugToggle.IsOn;
+            UpdateDebug();
+        }
+
+        async Task RefreshStorageAsync()
+        {
+            var bytes = await App.Downloads.GetManagedStorageBytesAsync();
+            StorageUsageText.Text = Strings.Get("StorageUsedText") + ": " + FormatSize(bytes);
+        }
+
+        async void ClearCache_Click(object sender, RoutedEventArgs e)
+        {
+            await App.Downloads.ClearManagedStorageAsync();
+            await RefreshStorageAsync();
+            StorageUsageText.Text = Strings.Get("CacheClearedText");
+        }
+
+        static string FormatSize(long bytes)
+        {
+            if (bytes >= 1024L * 1024L)
+            {
+                return (bytes / 1024d / 1024d).ToString("0.0") + " MB";
+            }
+
+            if (bytes >= 1024)
+            {
+                return (bytes / 1024d).ToString("0.0") + " KB";
+            }
+
+            return bytes + " B";
+        }
+
+        void RecordDebug(string area, Exception ex)
+        {
+            Settings.LastDebug = DateTimeOffset.Now.ToString("u") + " " + area + ": " + ex.Message;
+            UpdateDebug();
+        }
+
+        void UpdateDebug()
+        {
+            DebugText.Visibility = Settings.DebugEnabled ? Visibility.Visible : Visibility.Collapsed;
+            DebugText.Text = string.IsNullOrEmpty(Settings.LastDebug) ? "-" : Settings.LastDebug;
         }
 
         static void ShowEmpty(TextBlock block, bool empty)

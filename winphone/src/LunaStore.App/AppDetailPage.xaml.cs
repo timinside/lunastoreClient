@@ -18,6 +18,7 @@ namespace LunaStore.App
 
         V3Application _app;
         V3Distribution _distribution;
+        bool _canLaunch;
 
         public AppDetailPage()
         {
@@ -61,19 +62,38 @@ namespace LunaStore.App
                 Meta.Text = string.Join("  ·  ", meta);
 
                 var compatible = _app.Platforms.Any(p => p.Code == PhonePlatform);
-                Compatibility.Text = compatible ? Strings.Get("CompatibleText") : Strings.Get("IncompatibleText");
-
                 var distributions = await App.Client.GetAppDistributionsAsync(id, 100);
-                _distribution = distributions.Results.FirstOrDefault(d => d.HasDownload && d.Platform != null && d.Platform.Code == PhonePlatform);
+                var compatibleDistribution = distributions.Results.FirstOrDefault(d => d.HasDownload && d.Platform != null && d.Platform.Code == PhonePlatform);
+                var anyDistribution = distributions.Results.FirstOrDefault(d => d.HasDownload);
 
-                if (compatible && _distribution != null)
+                Compatibility.Text = string.Empty;
+                Compatibility.Visibility = Visibility.Collapsed;
+                Install.Visibility = Visibility.Collapsed;
+                _canLaunch = false;
+
+                if (compatible && compatibleDistribution != null)
                 {
+                    _distribution = compatibleDistribution;
+                    _canLaunch = true;
+                    Install.Content = Strings.Get("DownloadAndInstallText");
                     Install.Visibility = Visibility.Visible;
                 }
-
-                if (compatible && _distribution == null)
+                else if (compatible)
                 {
-                    Status.Text = Strings.Get("NoFilesText");
+                    Compatibility.Text = Strings.Get("NoFilesText");
+                    Compatibility.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    Compatibility.Text = Strings.Get("IncompatibleText");
+                    Compatibility.Visibility = Visibility.Visible;
+                    if (Settings.AllowIncompatibleDownloads && anyDistribution != null)
+                    {
+                        _distribution = anyDistribution;
+                        _canLaunch = false;
+                        Install.Content = Strings.Get("DownloadOnlyText");
+                        Install.Visibility = Visibility.Visible;
+                    }
                 }
 
                 var reviews = await App.Client.GetAppReviewsAsync(id);
@@ -99,14 +119,17 @@ namespace LunaStore.App
             Status.Text = Strings.Get("DownloadingText");
             try
             {
-                var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id);
+                var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id, _canLaunch);
                 Status.Text = Strings.Get("SavedText") + " " + file.Path;
-                try
+                if (_canLaunch)
                 {
-                    await Launcher.LaunchFileAsync(file);
-                }
-                catch
-                {
+                    try
+                    {
+                        await Launcher.LaunchFileAsync(file);
+                    }
+                    catch
+                    {
+                    }
                 }
             }
             catch (Exception ex)

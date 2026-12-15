@@ -1,17 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="PlatformLabel.Text" xml:space="preserve"><value>Платформа</value></data>
   <data name="CatalogTab.Header" xml:space="preserve"><value>Каталог</value></data>
   <data name="CatalogEmpty.Text" xml:space="preserve"><value>Приложений нет</value></data>
@@ -44,9 +36,8 @@
   <data name="NoReviewsText.Text" xml:space="preserve"><value>Отзывов пока нет</value></data>
   <data name="FreeText" xml:space="preserve"><value>Бесплатно</value></data>
   <data name="PlatformsText" xml:space="preserve"><value>Платформы</value></data>
-  <data name="CompatibleText" xml:space="preserve"><value>Совместимо с этим телефоном</value></data>
   <data name="IncompatibleText" xml:space="preserve"><value>Недоступно на этом телефоне</value></data>
-  <data name="NoFilesText" xml:space="preserve"><value>Для этого телефона файлов нет</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>Совместимо с этим телефоном, но файлов нет</value></data>
   <data name="DownloadingText" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="SavedText" xml:space="preserve"><value>Файл сохранён:</value></data>
   <data name="DownloadsTitle.Text" xml:space="preserve"><value>Загрузки</value></data>
@@ -57,4 +48,17 @@
   <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Обновлений нет</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Проверить обновления</value></data>
   <data name="UpdateButton.Content" xml:space="preserve"><value>Обновить</value></data>
+  <data name="DevTab.Header" xml:space="preserve"><value>Разработка</value></data>
+  <data name="DevUnavailable.Text" xml:space="preserve"><value>Эта возможность недоступна на данный момент при использовании официального API LunaStore.</value></data>
+  <data name="DebugLabel.Text" xml:space="preserve"><value>Отладка</value></data>
+  <data name="DebugToggle.Header" xml:space="preserve"><value>Показывать отладочную информацию</value></data>
+  <data name="AllowIncompatibleToggle.Header" xml:space="preserve"><value>Разрешить скачивание несовместимого контента</value></data>
+  <data name="AllowIncompatibleHint.Text" xml:space="preserve"><value>Файл будет скачан, но не будет установлен или запущен автоматически.</value></data>
+  <data name="StorageLabel.Text" xml:space="preserve"><value>Хранилище</value></data>
+  <data name="ClearCacheButton.Content" xml:space="preserve"><value>Очистить кэш</value></data>
+  <data name="StorageUsedText" xml:space="preserve"><value>Использовано</value></data>
+  <data name="CacheClearedText" xml:space="preserve"><value>Кэш очищен</value></data>
+  <data name="DownloadAndInstallText" xml:space="preserve"><value>Скачать и установить</value></data>
+  <data name="DownloadOnlyText" xml:space="preserve"><value>Скачать</value></data>
+  <data name="DeveloperBadge" xml:space="preserve"><value>Разработчик</value></data>
 </root>

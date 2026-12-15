@@ -23,5 +23,23 @@ namespace LunaStore.App.Services
             get => Store.Values.TryGetValue("downloads", out var value) ? (string)value : string.Empty;
             set => Store.Values["downloads"] = value;
         }
+
+        public static bool AllowIncompatibleDownloads
+        {
+            get => Store.Values.TryGetValue("allow_incompatible", out var value) && value is bool b && b;
+            set => Store.Values["allow_incompatible"] = value;
+        }
+
+        public static bool DebugEnabled
+        {
+            get => Store.Values.TryGetValue("debug", out var value) && value is bool b && b;
+            set => Store.Values["debug"] = value;
+        }
+
+        public static string LastDebug
+        {
+            get => Store.Values.TryGetValue("last_debug", out var value) ? (string)value : string.Empty;
+            set => Store.Values["last_debug"] = value;
+        }
     }
 }

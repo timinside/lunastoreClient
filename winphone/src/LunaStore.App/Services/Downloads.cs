@@ -79,6 +79,7 @@ namespace LunaStore.App.Services
         public long DistributionId { get; set; }
         public string FileName { get; set; }
         public DateTimeOffset DownloadedAt { get; set; }
+        public bool CountInStorage { get; set; }
     }
 
     public sealed class DownloadManager
@@ -95,7 +96,7 @@ namespace LunaStore.App.Services
             _records = Load();
         }
 
-        public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId)
+        public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId, bool countInStorage)
         {
             var item = new DownloadItem
             {
@@ -150,13 +151,15 @@ namespace LunaStore.App.Services
                         Version = version,
                         DistributionId = distributionId,
                         FileName = file.Name,
-                        DownloadedAt = DateTimeOffset.UtcNow
+                        DownloadedAt = DateTimeOffset.UtcNow,
+                        CountInStorage = countInStorage
                     });
                     await RunOnUi(() =>
                     {
                         item.IsActive = false;
                         item.Progress = 1;
                         item.Status = Strings.Get("SavedText");
+                        Active.Remove(item);
                     });
                     return file;
                 }
@@ -167,6 +170,7 @@ namespace LunaStore.App.Services
                 {
                     item.IsActive = false;
                     item.Status = ex.Message;
+                    Active.Remove(item);
                 });
                 throw;
             }
@@ -243,6 +247,92 @@ namespace LunaStore.App.Services
                     Status = r.FileName
                 }).ToList();
             }
+        }
+
+        public async Task<long> GetManagedStorageBytesAsync()
+        {
+            List<DownloadRecord> snapshot;
+            lock (_gate)
+            {
+                snapshot = _records.Where(r => r.CountInStorage).ToList();
+            }
+
+            long total = 0;
+            foreach (var record in snapshot)
+            {
+                try
+                {
+                    var file = await TryGetDownloadedFileAsync(record.FileName);
+                    if (file == null)
+                    {
+                        continue;
+                    }
+
+                    var props = await file.GetBasicPropertiesAsync();
+                    total += (long)props.Size;
+                }
+                catch
+                {
+                }
+            }
+
+            return total;
+        }
+
+        public async Task ClearManagedStorageAsync()
+        {
+            List<DownloadRecord> snapshot;
+            lock (_gate)
+            {
+                snapshot = _records.Where(r => r.CountInStorage).ToList();
+            }
+
+            foreach (var record in snapshot)
+            {
+                try
+                {
+                    var file = await TryGetDownloadedFileAsync(record.FileName);
+                    if (file != null)
+                    {
+                        await file.DeleteAsync(StorageDeleteOption.PermanentDelete);
+                    }
+                }
+                catch
+                {
+                }
+            }
+
+            lock (_gate)
+            {
+                _records.RemoveAll(r => r.CountInStorage);
+                Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
+            }
+        }
+
+        static async Task<StorageFile> TryGetDownloadedFileAsync(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return null;
+            }
+
+            try
+            {
+                return await DownloadsFolder.GetFileAsync(name);
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                return await ApplicationData.Current.LocalFolder.GetFileAsync(name);
+            }
+            catch
+            {
+            }
+
+            return null;
         }
 
         void SaveRecord(DownloadRecord record)
