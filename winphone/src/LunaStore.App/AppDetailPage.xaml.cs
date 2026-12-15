@@ -380,11 +380,11 @@ namespace LunaStore.App
 
         void UpdateStars()
         {
-            Star1.Content = _rating >= 1 ? ""★"" : ""☆"";
-            Star2.Content = _rating >= 2 ? ""★"" : ""☆"";
-            Star3.Content = _rating >= 3 ? ""★"" : ""☆"";
-            Star4.Content = _rating >= 4 ? ""★"" : ""☆"";
-            Star5.Content = _rating >= 5 ? ""★"" : ""☆"";
+            Star1.Content = _rating >= 1 ? "\u2605" : "\u2606";
+            Star2.Content = _rating >= 2 ? "\u2605" : "\u2606";
+            Star3.Content = _rating >= 3 ? "\u2605" : "\u2606";
+            Star4.Content = _rating >= 4 ? "\u2605" : "\u2606";
+            Star5.Content = _rating >= 5 ? "\u2605" : "\u2606";
         }
 
         async void SendReview_Click(object sender, RoutedEventArgs e)
