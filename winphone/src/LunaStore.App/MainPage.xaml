@@ -37,6 +37,13 @@
                 </StackPanel>
             </Grid>
         </DataTemplate>
+        <DataTemplate x:Key="CategoryAppTemplate">
+            <StackPanel Style="{StaticResource CardStyle}" Width="152" MinHeight="180">
+                <Image Width="64" Height="64" Source="{Binding IconUrl}" Stretch="Uniform" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
+                <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" HorizontalAlignment="Center" TextAlignment="Center" />
+            </StackPanel>
+        </DataTemplate>
         <DataTemplate x:Key="CollectionTemplate">
             <Grid Style="{StaticResource CardStyle}">
                 <StackPanel>
@@ -452,7 +459,21 @@
                 </Button>
                 <TextBlock Grid.Column="1" x:Name="CategoryTitleText" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
             </Grid>
-            <ListView Grid.Row="1" x:Name="CategoryAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" SelectionMode="None" />
+            <ListView Grid.Row="1" x:Name="CategoryAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource CategoryAppTemplate}" SelectionMode="None">
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsWrapGrid Orientation="Horizontal" ItemWidth="170" ItemHeight="220" />
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Padding" Value="4" />
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
         </Grid>
         <Grid x:Name="NotificationsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.RowDefinitions>
