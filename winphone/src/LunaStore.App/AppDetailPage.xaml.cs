@@ -20,6 +20,7 @@ namespace LunaStore.App
         V3Application _app;
         V3Distribution _distribution;
         DownloadRecordInfo _record;
+        List<V3Distribution> _distributions = new List<V3Distribution>();
         bool _canLaunch;
         bool _hasFile;
         int _rating = 5;
@@ -82,8 +83,9 @@ namespace LunaStore.App
 
                 var compatible = _app.Platforms.Any(p => p.Code == PhonePlatform);
                 var distributions = await App.Client.GetAppDistributionsAsync(id, 100);
-                var compatibleDistribution = distributions.Results.FirstOrDefault(d => d.HasDownload && d.Platform != null && d.Platform.Code == PhonePlatform);
-                var anyDistribution = distributions.Results.FirstOrDefault(d => d.HasDownload);
+                _distributions = distributions.Results == null ? new List<V3Distribution>() : distributions.Results.Where(d => d.HasDownload).ToList();
+                var compatibleDistribution = _distributions.FirstOrDefault(d => d.Platform != null && d.Platform.Code == PhonePlatform);
+                var anyDistribution = _distributions.FirstOrDefault();
                 _record = App.Downloads.GetRecordForApp(id);
                 _hasFile = _record != null && await App.Downloads.HasDownloadedFileAsync(id);
 
@@ -167,6 +169,35 @@ namespace LunaStore.App
             }
         }
 
+        async Task<V3Distribution> PickDistributionAsync(bool compatibleOnly)
+        {
+            var list = compatibleOnly
+                ? _distributions.Where(d => d.Platform != null && d.Platform.Code == PhonePlatform).ToList()
+                : _distributions.ToList();
+            if (list.Count == 0) return null;
+            if (list.Count == 1) return list[0];
+
+            var lv = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 320 };
+            foreach (var d in list)
+            {
+                var name = string.IsNullOrWhiteSpace(d.Version) ? ("#" + d.Id) : d.Version;
+                var platform = d.Platform == null ? string.Empty : (d.Platform.Name ?? d.Platform.Code ?? string.Empty);
+                var text = string.IsNullOrWhiteSpace(platform) ? name : (name + " - " + platform);
+                lv.Items.Add(new ListViewItem { Content = text, Tag = d });
+            }
+            lv.SelectedIndex = 0;
+            var dialog = new ContentDialog
+            {
+                Title = Strings.Get("VersionSelectTitle"),
+                Content = lv,
+                PrimaryButtonText = "OK",
+                CloseButtonText = Strings.Get("CancelText")
+            };
+            var res = await dialog.ShowAsync();
+            if (res != ContentDialogResult.Primary) return null;
+            return (lv.SelectedItem as ListViewItem)?.Tag as V3Distribution;
+        }
+
         async void Install_Click(object sender, RoutedEventArgs e)
         {
             if (_app == null)
@@ -193,10 +224,9 @@ namespace LunaStore.App
                 }
             }
 
-            if (_distribution == null)
-            {
-                return;
-            }
+            var pick = await PickDistributionAsync(_canLaunch);
+            if (pick == null) return;
+            _distribution = pick;
 
             Install.IsEnabled = false;
             Progress.Visibility = Visibility.Visible;

@@ -22,7 +22,8 @@
   <data name="LoginButton.Content" xml:space="preserve"><value>Войти</value></data>
   <data name="LogoutButton.Content" xml:space="preserve"><value>Выйти</value></data>
   <data name="RefreshButton.Content" xml:space="preserve"><value>Обновить</value></data>
-  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Непрочитанные уведомления</value></data>
+  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="MarkAllReadButton.Content" xml:space="preserve"><value>Прочитать все</value></data>
   <data name="SettingsTab.Header" xml:space="preserve"><value>Настройки</value></data>
   <data name="LanguageLabel.Text" xml:space="preserve"><value>Язык интерфейса</value></data>
   <data name="LangSystem" xml:space="preserve"><value>Как в системе</value></data>
@@ -167,6 +168,7 @@
   <data name="UpdateAllButton.Content" xml:space="preserve"><value>Обновить все</value></data>
   <data name="CancelAllButton.Content" xml:space="preserve"><value>Отменить все</value></data>
   <data name="AppsCountText" xml:space="preserve"><value>Приложения</value></data>
+  <data name="VersionSelectTitle" xml:space="preserve"><value>Выберите версию</value></data>
   <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Метод установки</value></data>
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Запуск установочного файла</value></data>
   <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Только скачать</value></data>

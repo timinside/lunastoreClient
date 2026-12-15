@@ -48,6 +48,8 @@ namespace LunaStore.Core
 
         public bool IsAuthenticated => !string.IsNullOrEmpty(_tokens.AccessToken);
 
+        public string Language { get; set; }
+
         public Task<Health> GetHealthAsync(CancellationToken cancellationToken = default)
         {
             return SendAsync<Health>(HttpMethod.Get, "/v3/health/", null, false, cancellationToken);
@@ -665,6 +667,10 @@ namespace LunaStore.Core
         {
             var uri = BuildUri(pathOrUrl);
             var request = new HttpRequestMessage(method, uri);
+            if (!string.IsNullOrWhiteSpace(Language))
+            {
+                request.Headers.TryAddWithoutValidation("Accept-Language", Language);
+            }
             if (includeAuth
                 && !string.IsNullOrEmpty(_tokens.AccessToken)
                 && string.Equals(

@@ -28,6 +28,7 @@ namespace LunaStore.App
 
             InitializeComponent();
             Client = new LunaStoreClient(new VaultTokenStore());
+            Client.Language = ResolveApiLanguage(Settings.Language);
             Downloads = new DownloadManager();
         }
 
@@ -67,6 +68,19 @@ namespace LunaStore.App
                 {
                 }
             }
+        }
+
+        static string ResolveApiLanguage(string setting)
+        {
+            var lang = setting;
+            if (string.IsNullOrWhiteSpace(lang)) lang = System.Globalization.CultureInfo.CurrentUICulture.Name;
+            if (lang.StartsWith("ru", StringComparison.OrdinalIgnoreCase)) return "ru";
+            return "en";
+        }
+
+        public static void ApplyApiLanguage()
+        {
+            if (Client != null) Client.Language = ResolveApiLanguage(Settings.Language);
         }
 
         void OnBackRequested(object sender, BackRequestedEventArgs e)

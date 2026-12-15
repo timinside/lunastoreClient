@@ -157,6 +157,7 @@ namespace LunaStore.App
             }
 
             Settings.Language = (string)item.Tag;
+            App.ApplyApiLanguage();
         }
 
         void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -504,11 +505,11 @@ namespace LunaStore.App
             {
                 SearchEmpty.Visibility = Visibility.Collapsed;
                 SearchList.ItemsSource = null;
-                var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Platform = Settings.Platform, Limit = 100 });
+                var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Limit = 100 });
                 LocalizeApps(page.Results);
                 SearchList.ItemsSource = page.Results;
                 ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get("SearchEmpty.Text"));
-                RecordDebug("search", new Exception(text + " / " + (Settings.Platform ?? string.Empty) + " -> " + page.Results.Count));
+                RecordDebug("search", new Exception(text + " -> " + page.Results.Count));
             }
             catch (Exception ex)
             {
@@ -705,6 +706,8 @@ namespace LunaStore.App
                 ProfileDescription.Text = string.Empty;
                 ProfileBadge.Visibility = Visibility.Collapsed;
                 ProfileAvatarBrush.ImageSource = null;
+                NotificationsButton.Visibility = Visibility.Collapsed;
+                NotificationsBadge.Visibility = Visibility.Collapsed;
                 return;
             }
 
@@ -713,6 +716,8 @@ namespace LunaStore.App
                 var me = await App.Client.GetMeAsync();
                 var notifications = await App.Client.GetNotificationsAsync();
                 UpdateHeaderUser(me.Username, me.AvatarUrl);
+                NotificationsButton.Visibility = Visibility.Visible;
+                UpdateNotificationsBadge(notifications.UnreadCount);
                 ProfileName.Text = me.Username;
                 ProfileDescription.Text = me.Description ?? string.Empty;
                 ProfileBadge.Text = me.IsDeveloper ? Strings.Get("DeveloperBadge") : string.Empty;
@@ -1046,6 +1051,55 @@ namespace LunaStore.App
             }
             DownloadsBadgeText.Text = count > 9 ? "9+" : count.ToString();
             DownloadsBadge.Visibility = Visibility.Visible;
+        }
+
+        void UpdateNotificationsBadge(int count)
+        {
+            if (count <= 0)
+            {
+                NotificationsBadge.Visibility = Visibility.Collapsed;
+                return;
+            }
+            NotificationsBadgeText.Text = count > 9 ? "9+" : count.ToString();
+            NotificationsBadge.Visibility = Visibility.Visible;
+        }
+
+        async void Notifications_Click(object sender, RoutedEventArgs e)
+        {
+            NotificationsOverlay.Visibility = Visibility.Visible;
+            await LoadNotificationsAsync();
+        }
+
+        void NotificationsClose_Click(object sender, RoutedEventArgs e)
+        {
+            NotificationsOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        async Task LoadNotificationsAsync()
+        {
+            try
+            {
+                var page = await App.Client.GetNotificationsAsync();
+                NotificationsList.ItemsSource = page.Results;
+                UpdateNotificationsBadge(page.UnreadCount);
+            }
+            catch (Exception ex)
+            {
+                RecordDebug("notifications", ex);
+            }
+        }
+
+        async void MarkAllRead_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                await App.Client.MarkAllNotificationsReadAsync();
+                await LoadNotificationsAsync();
+            }
+            catch (Exception ex)
+            {
+                RecordDebug("notifications-read", ex);
+            }
         }
 
         void RefreshDownloads()

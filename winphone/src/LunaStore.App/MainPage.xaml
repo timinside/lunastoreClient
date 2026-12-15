@@ -89,6 +89,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" Margin="0,0,8,0" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -109,13 +110,21 @@
                     <TextBlock x:Name="HeaderUserName" Text="Guest" VerticalAlignment="Center" MaxWidth="120" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
             </Button>
-            <Button Grid.Column="3" x:Name="SettingsHeaderButton" Click="SettingsHeader_Click" Background="Transparent" BorderThickness="0">
+            <Button Grid.Column="3" x:Name="NotificationsButton" Click="Notifications_Click" Background="Transparent" BorderThickness="0" Visibility="Collapsed">
+                <Grid>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA8F;" FontSize="18" VerticalAlignment="Center" />
+                    <Border x:Name="NotificationsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
+                        <TextBlock x:Name="NotificationsBadgeText" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,3,1" />
+                    </Border>
+                </Grid>
+            </Button>
+            <Button Grid.Column="4" x:Name="SettingsHeaderButton" Click="SettingsHeader_Click" Background="Transparent" BorderThickness="0">
                 <SymbolIcon Symbol="Setting" />
             </Button>
-            <Button Grid.Column="4" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0">
+            <Button Grid.Column="5" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0">
                 <SymbolIcon Symbol="Refresh" />
             </Button>
-            <Button Grid.Column="5" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
+            <Button Grid.Column="6" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
                 <Grid>
                     <SymbolIcon Symbol="Download" />
                     <Border x:Name="DownloadsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
@@ -428,6 +437,34 @@
                     </StackPanel>
                 </StackPanel>
             </Grid>
+        </Grid>
+        <Grid x:Name="NotificationsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Click="NotificationsClose_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Uid="NotificationsLabel" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                <Button Grid.Column="2" x:Name="MarkAllReadButton" x:Uid="MarkAllReadButton" Click="MarkAllRead_Click" />
+            </Grid>
+            <ListView Grid.Row="1" x:Name="NotificationsList" SelectionMode="None">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="12,8">
+                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Content}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
         </Grid>
     </Grid>
 </Page>
