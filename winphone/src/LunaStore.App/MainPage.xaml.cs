@@ -796,9 +796,20 @@ namespace LunaStore.App
                 }
 
                 var method = (methodBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "3";
+                string code = null;
+                if (method == "4")
+                {
+                    var codeBox = new TextBox { PlaceholderText = Strings.Get("DevicePortalCodePlaceholder") };
+                    var codeDialog = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = codeBox, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
+                    if (await codeDialog.ShowAsync() != ContentDialogResult.Primary)
+                    {
+                        return;
+                    }
+                    code = (codeBox.Text ?? string.Empty).Trim();
+                }
                 try
                 {
-                    var result = await SelfUpdate.DownloadAndInstallAsync(update.ActionUrl, method, null);
+                    var result = await SelfUpdate.DownloadAndInstallAsync(update.ActionUrl, method, code, null);
                     await new ContentDialog { Title = Strings.Get("SelfUpdateItemTitle"), Content = result, CloseButtonText = Strings.Get("CancelText") }.ShowAsync();
                 }
                 catch (Exception ex)
