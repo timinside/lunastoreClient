@@ -87,7 +87,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Image Width="28" Height="28" Source="ms-appx:///Assets/Square44x44Logo.png" Margin="0,0,8,0" />
+            <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" Margin="0,0,8,0" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="LunaStore" Style="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBlock x:Name="VersionText" Margin="6,0,0,0" VerticalAlignment="Bottom" FontSize="12" Foreground="{ThemeResource MutedBrush}" />
@@ -107,9 +107,7 @@
                         <TextBlock x:Uid="WelcomeTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock x:Uid="WelcomeText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,4,0,12" />
                         <TextBlock x:Uid="QuickCategoriesHeader" Margin="0,0,0,4" Foreground="{ThemeResource MutedBrush}" />
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,12">
-                            <StackPanel x:Name="HomeCategoriesPanel" Orientation="Horizontal" />
-                        </ScrollViewer>
+                        <VariableSizedWrapGrid x:Name="HomeCategoriesPanel" Orientation="Horizontal" Margin="0,0,0,12" />
                         <TextBlock x:Uid="AppOfDayHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
                         <Grid x:Name="AppOfDayCard" Style="{StaticResource CardStyle}" Tapped="AppOfDay_Tapped">
                             <Grid.ColumnDefinitions>
@@ -169,15 +167,18 @@
                         <Button x:Uid="SearchButton" Margin="8,0,0,0" Click="Search_Click" />
                     </StackPanel>
                     <StackPanel Grid.Row="1" Margin="12,8">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
-                            <ComboBox x:Name="SearchPlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="SearchPlatformBox_SelectionChanged" />
-                        </StackPanel>
-                        <ListView x:Name="SuggestionsList" MaxHeight="120" IsItemClickEnabled="True" ItemClick="SuggestionsList_ItemClick" Visibility="Collapsed" />
+                        <ListView x:Name="SuggestionsList" MaxHeight="120" IsItemClickEnabled="True" ItemClick="SuggestionsList_ItemClick" Visibility="Collapsed">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                                        <Image Width="28" Height="28" Source="{Binding IconUrl}" Stretch="UniformToFill" />
+                                        <TextBlock Text="{Binding Title}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
                         <TextBlock x:Uid="QuickCategoriesHeader" Margin="0,8,0,4" Foreground="{ThemeResource MutedBrush}" />
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                            <StackPanel x:Name="QuickCategoriesPanel" Orientation="Horizontal" />
-                        </ScrollViewer>
+                        <VariableSizedWrapGrid x:Name="QuickCategoriesPanel" Orientation="Horizontal" />
                     </StackPanel>
                                         <ListView Grid.Row="2" x:Name="SearchList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
                         <ListView.ItemContainerStyle>

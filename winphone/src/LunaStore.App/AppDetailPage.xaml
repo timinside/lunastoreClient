@@ -30,7 +30,7 @@
 
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <Button x:Uid="OtherDeveloperContentButton" Margin="0,0,8,8" Click="OtherDeveloper_Click" />
-                    <Button x:Uid="AddToCollectionButton" Margin="0,0,8,8" Click="AddToCollection_Click" />
+                    <Button x:Name="CollectionActionButton" Margin="0,0,8,8" Click="CollectionAction_Click" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                     <Button x:Uid="DeveloperSiteButton" Margin="0,0,8,0" Click="DeveloperSite_Click" />

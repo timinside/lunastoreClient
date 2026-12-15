@@ -23,6 +23,7 @@ namespace LunaStore.App
         bool _canLaunch;
         bool _hasFile;
         int _rating = 5;
+        long? _collectionIdWithApp;
 
         public AppDetailPage()
         {
@@ -139,6 +140,7 @@ namespace LunaStore.App
                 var reviews = await App.Client.GetAppReviewsAsync(id);
                 ReviewList.ItemsSource = reviews.Results.Select((r, i) => new ReviewView(r, i)).ToList();
                 NoReviewsText.Visibility = reviews.Results.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                await UpdateCollectionActionAsync();
             }
             catch (Exception ex)
             {
@@ -258,7 +260,36 @@ namespace LunaStore.App
             await Ui.OpenUrlAsync("https://lunastore.app/report_app.php?id=" + _app.Id);
         }
 
-        async void AddToCollection_Click(object sender, RoutedEventArgs e)
+        async Task UpdateCollectionActionAsync()
+        {
+            _collectionIdWithApp = null;
+            CollectionActionButton.Content = Strings.Get("AddToCollectionButton.Content");
+            if (_app == null || !App.Client.IsAuthenticated)
+            {
+                return;
+            }
+
+            try
+            {
+                var me = await App.Client.GetMeAsync();
+                var collections = await App.Client.GetCollectionsAsync(me.Id, 100);
+                foreach (var collection in collections.Results)
+                {
+                    var apps = await App.Client.GetCollectionAppsAsync(collection.Id, 1, 100);
+                    if (apps.Results.Any(a => a.Id == _app.Id))
+                    {
+                        _collectionIdWithApp = collection.Id;
+                        CollectionActionButton.Content = Strings.Get("RemoveFromCollectionButton.Content");
+                        return;
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        async void CollectionAction_Click(object sender, RoutedEventArgs e)
         {
             if (_app == null)
             {
@@ -268,6 +299,21 @@ namespace LunaStore.App
             if (!App.Client.IsAuthenticated)
             {
                 Status.Text = Strings.Get("SignInToCollectText");
+                return;
+            }
+
+            if (_collectionIdWithApp.HasValue)
+            {
+                try
+                {
+                    await App.Client.RemoveCollectionAppAsync(_collectionIdWithApp.Value, _app.Id);
+                    Status.Text = Strings.Get("RemovedFromCollectionText");
+                    await UpdateCollectionActionAsync();
+                }
+                catch (Exception ex)
+                {
+                    Status.Text = ex.Message;
+                }
                 return;
             }
 
@@ -310,6 +356,7 @@ namespace LunaStore.App
 
                     await App.Client.AddCollectionAppAsync(target.Id, _app.Id);
                     Status.Text = Strings.Get("AddedToCollectionText");
+                    await UpdateCollectionActionAsync();
                 }
                 else if (result == ContentDialogResult.Secondary)
                 {
@@ -321,7 +368,6 @@ namespace LunaStore.App
                 Status.Text = ex.Message;
             }
         }
-
         async Task CreateCollectionAndAddAsync()
         {
             var nameBox = new TextBox { PlaceholderText = Strings.Get("CollectionNamePlaceholder") };
@@ -350,6 +396,7 @@ namespace LunaStore.App
             {
                 await App.Client.AddCollectionAppAsync(collection.Id, _app.Id);
                 Status.Text = Strings.Get("AddedToCollectionText");
+                await UpdateCollectionActionAsync();
             }
         }
 

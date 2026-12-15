@@ -120,4 +120,6 @@
   <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Force update/install method</value></data>
   <data name="DebugButton.Content" xml:space="preserve"><value>Debug</value></data>
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
+  <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
 </root>

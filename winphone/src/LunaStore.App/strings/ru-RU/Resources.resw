@@ -120,4 +120,6 @@
   <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Метод принудительной установки/обновления</value></data>
   <data name="DebugButton.Content" xml:space="preserve"><value>Отладка</value></data>
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Отменить</value></data>
+  <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Удалить из коллекции</value></data>
+  <data name="RemovedFromCollectionText" xml:space="preserve"><value>Удалено из коллекции</value></data>
 </root>

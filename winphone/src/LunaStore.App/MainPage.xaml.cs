@@ -169,10 +169,8 @@ namespace LunaStore.App
                 var page = await App.Client.GetPlatformsAsync();
                 _platforms = page.Results;
                 PlatformBox.ItemsSource = _platforms;
-                SearchPlatformBox.ItemsSource = _platforms;
                 var current = _platforms.FirstOrDefault(p => p.Code == Settings.Platform) ?? _platforms.FirstOrDefault();
                 PlatformBox.SelectedItem = current;
-                SearchPlatformBox.SelectedItem = current;
                 if (current != null)
                 {
                     Settings.Platform = current.Code;
@@ -200,7 +198,6 @@ namespace LunaStore.App
             Settings.Platform = platform.Code;
             _loadingPlatforms = true;
             PlatformBox.SelectedItem = platform;
-            SearchPlatformBox.SelectedItem = platform;
             _loadingPlatforms = false;
         }
 
@@ -214,22 +211,6 @@ namespace LunaStore.App
             SyncPlatform(platform);
             await LoadCatalogAsync();
         }
-
-        async void SearchPlatformBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (_loadingPlatforms || !(SearchPlatformBox.SelectedItem is V3Platform platform))
-            {
-                return;
-            }
-
-            SyncPlatform(platform);
-            if (!string.IsNullOrWhiteSpace(SearchInput.Text))
-            {
-                await SearchAsync();
-            }
-        }
-
-
 
         async Task LoadCatalogAsync()
         {
@@ -260,11 +241,11 @@ namespace LunaStore.App
                 HomeCategoriesPanel.Children.Clear();
                 foreach (var cat in page.Results)
                 {
-                    var b = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,0) };
+                    var b = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,8) };
                     b.Click += CategoryQuick_Click;
                     QuickCategoriesPanel.Children.Add(b);
 
-                    var b2 = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,0) };
+                    var b2 = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,8) };
                     b2.Click += CategoryQuick_Click;
                     HomeCategoriesPanel.Children.Add(b2);
                 }
@@ -361,7 +342,7 @@ namespace LunaStore.App
             try
             {
                 var suggestions = await App.Client.GetSuggestionsAsync(text, "apps", 8);
-                var items = suggestions.Apps.Select(a => a.Title).Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().Take(8).ToList();
+                var items = suggestions.Apps.Where(a => a != null && !string.IsNullOrWhiteSpace(a.Title)).Take(8).ToList();
                 SuggestionsList.ItemsSource = items;
                 SuggestionsList.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -371,17 +352,17 @@ namespace LunaStore.App
             }
         }
 
-        async void SuggestionsList_ItemClick(object sender, ItemClickEventArgs e)
+        void SuggestionsList_ItemClick(object sender, ItemClickEventArgs e)
         {
-            var text = e.ClickedItem as string;
-            if (string.IsNullOrWhiteSpace(text))
+            var item = e.ClickedItem as AppSuggestion;
+            if (item == null)
             {
                 return;
             }
 
-            SearchInput.Text = text;
             SuggestionsList.Visibility = Visibility.Collapsed;
-            await SearchAsync();
+            SearchInput.Text = string.Empty;
+            Frame.Navigate(typeof(AppDetailPage), item.Id);
         }
 
         async Task SearchAsync()

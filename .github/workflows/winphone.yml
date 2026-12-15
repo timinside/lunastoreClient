@@ -43,9 +43,16 @@ jobs:
         run: |
           msbuild winphone/src/LunaStore.App/LunaStore.App.csproj /p:Configuration=Release /p:Platform=x86 /p:AppxPackageSigningEnabled=true /p:PackageCertificateKeyFile="$env:GITHUB_WORKSPACE\LunaStore.pfx" /p:PackageCertificatePassword=lunastore /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$env:GITHUB_WORKSPACE\out\x86\"
 
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/ARM,dist/x86,dist/Dependencies | Out-Null
+          Copy-Item out/ARM/**/*.appx dist/ARM/
+          Copy-Item out/x86/**/*.appx dist/x86/
+          Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
+          Copy-Item LunaStore.cer dist/
+
       - uses: actions/upload-artifact@v4
         with:
           name: LunaStore-winphone
-          path: |
-            out/**/*.appx
-            LunaStore.cer
+          path: dist
