@@ -122,4 +122,14 @@
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>If installation fails, try another method. Method 6 is recommended for updates.</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Method 6 (force update + shutdown)</value></data>
+  <data name="InstallMethod4" xml:space="preserve"><value>Method 4 (force update)</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Method 3 (install all resources)</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Method 2 (normal)</value></data>
+  <data name="SelfUpdateReady" xml:space="preserve"><value>Update ready to install</value></data>
+  <data name="SelfUpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
+  <data name="SelfUpdateInstalling" xml:space="preserve"><value>Installing update...</value></data>
+  <data name="SelfUpdateInstalled" xml:space="preserve"><value>Update installed. Restart the app.</value></data>
+  <data name="SelfUpdateNoAsset" xml:space="preserve"><value>No update package found for this device.</value></data>
 </root>

@@ -79,12 +79,13 @@ namespace LunaStore.App
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
             ThemeBox.SelectedItem = ThemeBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == theme) ?? ThemeBox.Items[0];
-            ForceUpdateMethodBox.Items.Add(Item("6", "6"));
-            ForceUpdateMethodBox.Items.Add(Item("4", "4"));
-            ForceUpdateMethodBox.Items.Add(Item("3", "3"));
-            ForceUpdateMethodBox.Items.Add(Item("2", "2"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod6"), "6"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
+            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
             var forceMethod = Settings.ForceUpdateMethod;
-            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[1];
+            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items[0];
+            ForceUpdateMethodHintText.Text = Strings.Get("InstallMethodHint");
             _languageReady = true;
         }
 
@@ -237,17 +238,12 @@ namespace LunaStore.App
             try
             {
                 var page = await App.Client.GetCategoriesAsync(100);
-                QuickCategoriesPanel.Children.Clear();
                 HomeCategoriesPanel.Children.Clear();
                 foreach (var cat in page.Results)
                 {
                     var b = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,8) };
                     b.Click += CategoryQuick_Click;
-                    QuickCategoriesPanel.Children.Add(b);
-
-                    var b2 = new Button { Content = cat.Name, Tag = cat, Margin = new Thickness(0,0,8,8) };
-                    b2.Click += CategoryQuick_Click;
-                    HomeCategoriesPanel.Children.Add(b2);
+                    HomeCategoriesPanel.Children.Add(b);
                 }
             }
             catch
@@ -295,9 +291,15 @@ namespace LunaStore.App
                 return;
             }
 
+            Tabs.SelectedIndex = 2;
+            SearchInput.Text = cat.Name;
+            if (_searchTimer != null)
+            {
+                _searchTimer.Stop();
+            }
+            SuggestionsList.Visibility = Visibility.Collapsed;
             try
             {
-                SearchInput.Text = cat.Name;
                 SearchList.ItemsSource = null;
                 var page = await App.Client.GetAppsAsync(new AppQuery { Category = cat.Id, Platform = Settings.Platform, Limit = 100 });
                 SearchList.ItemsSource = page.Results;
@@ -686,6 +688,27 @@ namespace LunaStore.App
         {
             if (!((sender as FrameworkElement)?.Tag is UpdateItem update))
             {
+                return;
+            }
+
+            if (update.AppId < 0)
+            {
+                if (string.IsNullOrWhiteSpace(update.ActionUrl))
+                {
+                    RecordDebug("update", new Exception(Strings.Get("SelfUpdateNotConfigured")));
+                    return;
+                }
+
+                try
+                {
+                    var result = await SelfUpdate.DownloadAndInstallAsync(update.ActionUrl, Settings.ForceUpdateMethod, null);
+                    await new ContentDialog { Title = Strings.Get("SelfUpdateItemTitle"), Content = result, CloseButtonText = Strings.Get("CancelText") }.ShowAsync();
+                }
+                catch (Exception ex)
+                {
+                    RecordDebug("selfupdate", ex);
+                    await new ContentDialog { Title = Strings.Get("SelfUpdateItemTitle"), Content = ex.Message, CloseButtonText = Strings.Get("CancelText") }.ShowAsync();
+                }
                 return;
             }
 

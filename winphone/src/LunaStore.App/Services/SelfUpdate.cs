@@ -1,69 +1,110 @@
 using System;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
 using Windows.ApplicationModel;
-using Windows.System;
+using Windows.Foundation;
+using Windows.Management.Deployment;
+using Windows.Networking.BackgroundTransfer;
+using Windows.Storage;
+using Windows.Web.Http;
 
 namespace LunaStore.App.Services
 {
-    public static class SelfUpdate
+    sealed class SelfUpdateInfo
+    {
+        public string Version { get; set; }
+        public string Url { get; set; }
+        public string Name { get; set; }
+    }
+
+    static class SelfUpdate
     {
         public static async Task<SelfUpdateInfo> CheckAsync()
         {
-            var client = new System.Net.Http.HttpClient();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStore-WinPhone");
-            var json = await client.GetStringAsync("https://api.github.com/repos/timinside/lunastoreClient/releases/latest");
-            var obj = JObject.Parse(json);
-            var tag = (obj["tag_name"] ?? string.Empty).ToString().TrimStart('v', 'V');
-            var current = Package.Current.Id.Version;
-            var currentText = current.Major + "." + current.Minor + "." + current.Build + "." + current.Revision;
-            if (string.IsNullOrWhiteSpace(tag) || !IsNewer(tag, currentText))
+            var client = new HttpClient();
+            client.DefaultRequestHeaders.UserAgent.TryParseAdd("LunaStoreWinPhone/1.0");
+            var response = await client.GetAsync(new Uri("https://api.github.com/repos/timinside/lunastoreClient/releases/latest"));
+            var json = await response.Content.ReadAsStringAsync();
+            if (!response.IsSuccessStatusCode)
             {
                 return null;
             }
 
+            var obj = Windows.Data.Json.JsonObject.Parse(json);
+            var version = obj.GetNamedString("tag_name", string.Empty);
+            var url = string.Empty;
+            var name = string.Empty;
             var arch = Package.Current.Id.Architecture.ToString().ToLowerInvariant();
-            var assets = obj["assets"] as JArray;
-            string url = null;
-            if (assets != null)
+            if (obj.ContainsKey("assets"))
             {
-                foreach (var asset in assets.OfType<JObject>())
+                var assets = obj.GetNamedArray("assets");
+                foreach (var item in assets)
                 {
-                    var name = (asset["name"] ?? string.Empty).ToString().ToLowerInvariant();
-                    if (name.Contains(arch) && name.EndsWith(".appx"))
+                    var asset = item.GetObject();
+                    var assetName = asset.GetNamedString("name", string.Empty);
+                    var lower = assetName.ToLowerInvariant();
+                    if (lower.Contains(".appx") && (lower.Contains(arch) || string.IsNullOrEmpty(url)))
                     {
-                        url = (asset["browser_download_url"] ?? string.Empty).ToString();
-                        break;
+                        url = asset.GetNamedString("browser_download_url", string.Empty);
+                        name = assetName;
+                        if (lower.Contains(arch))
+                        {
+                            break;
+                        }
                     }
                 }
             }
 
-            return new SelfUpdateInfo { Version = tag, Url = url };
+            return new SelfUpdateInfo { Version = version, Url = url, Name = name };
         }
 
-        static bool IsNewer(string remote, string local)
+        public static async Task<string> DownloadAndInstallAsync(string url, string method, Action<string> status)
         {
-            Version r;
-            Version l;
-            if (!Version.TryParse(Normalize(remote), out r)) return false;
-            if (!Version.TryParse(Normalize(local), out l)) return true;
-            return r > l;
-        }
+            if (string.IsNullOrWhiteSpace(url))
+            {
+                throw new InvalidOperationException(Strings.Get("SelfUpdateNoAsset"));
+            }
 
-        static string Normalize(string value)
-        {
-            var parts = (value ?? string.Empty).Split('.');
-            if (parts.Length == 3) return value + ".0";
-            if (parts.Length == 2) return value + ".0.0";
-            if (parts.Length == 1) return value + ".0.0.0";
-            return value;
-        }
-    }
+            if (status != null)
+            {
+                status(Strings.Get("SelfUpdateDownloading"));
+            }
 
-    public sealed class SelfUpdateInfo
-    {
-        public string Version { get; set; }
-        public string Url { get; set; }
+            var uri = new Uri(url);
+            var fileName = Path.GetFileName(uri.LocalPath);
+            if (string.IsNullOrWhiteSpace(fileName))
+            {
+                fileName = "LunaStore.appx";
+            }
+
+            var folder = await ApplicationData.Current.LocalFolder.CreateFolderAsync("Updates", CreationCollisionOption.OpenIfExists);
+            var file = await folder.CreateFileAsync(fileName, CreationCollisionOption.ReplaceExisting);
+            var downloader = new BackgroundDownloader();
+            var download = downloader.CreateDownload(uri, file);
+            await download.StartAsync().AsTask();
+
+            if (status != null)
+            {
+                status(Strings.Get("SelfUpdateInstalling"));
+            }
+
+            var options = DeploymentOptions.None;
+            if (method == "6" || method == "4")
+            {
+                options = DeploymentOptions.ForceApplicationShutdown;
+            }
+
+            var pm = new PackageManager();
+            var operation = pm.AddPackageAsync(new Uri(file.Path), null, options);
+            var result = await operation.AsTask();
+            if (!string.IsNullOrWhiteSpace(result.ErrorText))
+            {
+                throw new Exception(result.ErrorText);
+            }
+
+            return Strings.Get("SelfUpdateInstalled");
+        }
     }
 }
