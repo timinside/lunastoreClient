@@ -108,6 +108,8 @@
   <data name="AddedToCollectionText" xml:space="preserve"><value>Added to collection</value></data>
   <data name="SignInToCollectText" xml:space="preserve"><value>Sign in to use collections</value></data>
   <data name="WelcomePopupTitle" xml:space="preserve"><value>Welcome!</value></data>
+  <data name="RateUsTitle" xml:space="preserve"><value>Please rate us</value></data>
+  <data name="GotSomethingToSayButton" xml:space="preserve"><value>Got something to say?</value></data>
   <data name="WelcomePopupText" xml:space="preserve"><value>Please rate our client on LunaStore</value></data>
   <data name="RateButton" xml:space="preserve"><value>Rate</value></data>
   <data name="NoThanksButton" xml:space="preserve"><value>No, thanks</value></data>

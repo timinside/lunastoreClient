@@ -794,23 +794,53 @@ namespace LunaStore.App
                 LoginTotp.Text = string.Empty;
                 await LoadProfileAsync();
                 await LoadCollectionsAsync();
-                var welcome = new ContentDialog
-                {
-                    Title = Strings.Get("WelcomePopupTitle"),
-                    Content = Strings.Get("WelcomePopupText"),
-                    PrimaryButtonText = Strings.Get("RateButton"),
-                    CloseButtonText = Strings.Get("NoThanksButton")
-                };
-                var wr = await welcome.ShowAsync();
-                if (wr == ContentDialogResult.Primary)
-                {
-                    Frame.Navigate(typeof(AppDetailPage), SelfUpdate.AppId);
-                }
+                await ShowRateDialogAsync();
             }
             catch (Exception ex)
             {
                 RecordDebug("login", ex);
                 ProfileStatus.Text = Describe(ex);
+            }
+        }
+
+        async Task ShowRateDialogAsync()
+        {
+            int rating = 0;
+            var stars = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
+            var dialog = new ContentDialog
+            {
+                Title = Strings.Get("RateUsTitle"),
+                PrimaryButtonText = Strings.Get("GotSomethingToSayButton"),
+                CloseButtonText = Strings.Get("NoThanksButton")
+            };
+            var buttons = new List<Button>();
+            Action refresh = () =>
+            {
+                for (int i = 0; i < buttons.Count; i++) buttons[i].Content = i < rating ? "\u2605" : "\u2606";
+            };
+            for (int i = 1; i <= 5; i++)
+            {
+                var value = i;
+                var b = new Button { Content = "\u2606", Tag = value, Margin = new Thickness(0, 0, 4, 0), MinWidth = 40 };
+                b.Click += async (s, e) =>
+                {
+                    rating = value;
+                    refresh();
+                    try { await App.Client.UpsertReviewAsync(SelfUpdate.AppId, rating, string.Empty); } catch { }
+                    dialog.Hide();
+                };
+                buttons.Add(b);
+                stars.Children.Add(b);
+            }
+            refresh();
+            var panel = new StackPanel();
+            panel.Children.Add(new TextBlock { Text = Strings.Get("WelcomePopupText"), TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(stars);
+            dialog.Content = panel;
+            var result = await dialog.ShowAsync();
+            if (result == ContentDialogResult.Primary)
+            {
+                Frame.Navigate(typeof(AppDetailPage), SelfUpdate.AppId);
             }
         }
 
