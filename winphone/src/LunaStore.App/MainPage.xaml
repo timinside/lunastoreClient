@@ -279,7 +279,6 @@
                                 </StackPanel>
                             </StackPanel>
                             <TextBlock x:Name="ProfileDescription" TextWrapping="Wrap" Margin="0,0,0,8" />
-                            <TextBlock x:Uid="NotificationsLabel" x:Name="NotificationCount" Margin="0,0,0,8" />
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                                 <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" Margin="0,0,8,0" />
                                 <Button x:Uid="LogoutButton" Click="Logout_Click" />

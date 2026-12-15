@@ -730,7 +730,6 @@ namespace LunaStore.App
                 {
                     ProfileAvatarBrush.ImageSource = null;
                 }
-                NotificationCount.Text = Strings.Get("NotificationsLabel") + ": " + notifications.UnreadCount;
 
                 try
                 {
