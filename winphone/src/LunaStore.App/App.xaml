@@ -1,12 +1,11 @@
 <Application
     x:Class="LunaStore.App.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    RequestedTheme="Dark">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
         <ResourceDictionary>
-            <SolidColorBrush x:Key="CardBrush" Color="#FF1F1F24" />
-            <SolidColorBrush x:Key="MutedBrush" Color="#FFA0A0A8" />
+            <SolidColorBrush x:Key="CardBrush" Color="{ThemeResource SystemChromeMediumLowColor}" />
+            <SolidColorBrush x:Key="MutedBrush" Color="{ThemeResource SystemBaseMediumColor}" />
             <Style x:Key="CardStyle" TargetType="Grid">
                 <Setter Property="Background" Value="{ThemeResource CardBrush}" />
                 <Setter Property="Padding" Value="12" />

@@ -18,6 +18,12 @@ namespace LunaStore.App.Services
             set => Store.Values["language"] = value;
         }
 
+        public static string Theme
+        {
+            get => Store.Values.TryGetValue("theme", out var value) ? (string)value : "system";
+            set => Store.Values["theme"] = value;
+        }
+
         public static string DownloadHistory
         {
             get => Store.Values.TryGetValue("downloads", out var value) ? (string)value : string.Empty;
@@ -40,6 +46,12 @@ namespace LunaStore.App.Services
         {
             get => Store.Values.TryGetValue("last_debug", out var value) ? (string)value : string.Empty;
             set => Store.Values["last_debug"] = value;
+        }
+
+        public static bool SelfUpdateEnabled
+        {
+            get => Store.Values.TryGetValue("self_update", out var value) && value is bool b && b;
+            set => Store.Values["self_update"] = value;
         }
     }
 }

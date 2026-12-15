@@ -61,4 +61,38 @@
   <data name="DownloadAndInstallText" xml:space="preserve"><value>Download and install</value></data>
   <data name="DownloadOnlyText" xml:space="preserve"><value>Download</value></data>
   <data name="DeveloperBadge" xml:space="preserve"><value>Developer</value></data>
+  <data name="ThemeLabel.Text" xml:space="preserve"><value>App theme</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="RestartButton.Content" xml:space="preserve"><value>Restart app</value></data>
+  <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Self-update (not configured)</value></data>
+  <data name="SelfUpdateHint.Text" xml:space="preserve"><value>When configured, LunaStore will appear in the updates list.</value></data>
+  <data name="AppTestLabel.Text" xml:space="preserve"><value>App Test</value></data>
+  <data name="TestDownloadNotificationButton.Content" xml:space="preserve"><value>Test download notification</value></data>
+  <data name="TestUpdateNotificationButton.Content" xml:space="preserve"><value>Test update notification</value></data>
+  <data name="TestErrorButton.Content" xml:space="preserve"><value>Test error</value></data>
+  <data name="AlreadyDownloadedText" xml:space="preserve"><value>Content already downloaded to your device</value></data>
+  <data name="InstallText" xml:space="preserve"><value>Install</value></data>
+  <data name="ClearContentButton.Content" xml:space="preserve"><value>Clear content</value></data>
+  <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Other content from developer</value></data>
+  <data name="ReportButton.Content" xml:space="preserve"><value>Report</value></data>
+  <data name="DeveloperSiteButton.Content" xml:space="preserve"><value>Developer official site</value></data>
+  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Add to collection</value></data>
+  <data name="OriginalAuthorText" xml:space="preserve"><value>Original author</value></data>
+  <data name="SystemRequirementsHeader.Text" xml:space="preserve"><value>System requirements</value></data>
+  <data name="SupportedPlatformsText" xml:space="preserve"><value>Supported platforms</value></data>
+  <data name="ScreenshotsHeader.Text" xml:space="preserve"><value>Screenshots</value></data>
+  <data name="MoreInfoHeader.Text" xml:space="preserve"><value>Additional information</value></data>
+  <data name="ExpandText" xml:space="preserve"><value>More</value></data>
+  <data name="CollapseText" xml:space="preserve"><value>Less</value></data>
+  <data name="EmptyReview1" xml:space="preserve"><value>User is silent</value></data>
+  <data name="EmptyReview2" xml:space="preserve"><value>This review is empty</value></data>
+  <data name="EmptyReview3" xml:space="preserve"><value>I don't know how to write</value></data>
+  <data name="ReportSentText" xml:space="preserve"><value>Report is not available in this client yet</value></data>
+  <data name="NoDeveloperSiteText" xml:space="preserve"><value>No developer site</value></data>
+  <data name="AddedToCollectionText" xml:space="preserve"><value>Added to collection</value></data>
+  <data name="SignInToCollectText" xml:space="preserve"><value>Sign in to use collections</value></data>
+  <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (self-update)</value></data>
+  <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Not configured</value></data>
 </root>

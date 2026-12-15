@@ -79,6 +79,49 @@ namespace LunaStore.App
             Settings.Language = (string)item.Tag;
         }
 
+        void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(ThemeBox.SelectedItem is ComboBoxItem item))
+            {
+                return;
+            }
+
+            Settings.Theme = (string)item.Tag;
+            ThemeService.Apply();
+        }
+
+        void Restart_Click(object sender, RoutedEventArgs e)
+        {
+            App.Restart();
+        }
+
+        void SelfUpdateToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            Settings.SelfUpdateEnabled = SelfUpdateToggle.IsOn;
+            _ = App.Downloads.CheckUpdatesAsync();
+        }
+
+        void AppTestHeader_Click(object sender, RoutedEventArgs e)
+        {
+            AppTestPanel.Visibility = AppTestPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        void TestDownloadNotification_Click(object sender, RoutedEventArgs e)
+        {
+            Notify.Toast(Strings.Get(\"DownloadsTitle.Text\"), Strings.Get(\"DownloadingText\") + \" LunaStore\");
+        }
+
+        void TestUpdateNotification_Click(object sender, RoutedEventArgs e)
+        {
+            Notify.Toast(Strings.Get(\"UpdatesTitle.Text\"), \"LunaStore\");
+        }
+
+        void TestError_Click(object sender, RoutedEventArgs e)
+        {
+            ShowEmpty(CatalogEmpty, new Exception(Strings.Get(\"NoDeveloperSiteText\")));
+            RecordDebug(\"test\", new Exception(\"test error\"));
+        }
+
         async Task LoadPlatformsAsync()
         {
             _loadingPlatforms = true;
@@ -219,11 +262,36 @@ namespace LunaStore.App
             }
         }
 
+        DateTimeOffset _suppressNavUntil;
+
         void OnAppClick(object sender, ItemClickEventArgs e)
         {
+            if (DateTimeOffset.UtcNow < _suppressNavUntil)
+            {
+                return;
+            }
+
             if (e.ClickedItem is V3Application app)
             {
                 Frame.Navigate(typeof(AppDetailPage), app.Id);
+            }
+        }
+
+        void ExpandCard_Click(object sender, RoutedEventArgs e)
+        {
+            _suppressNavUntil = DateTimeOffset.UtcNow.AddMilliseconds(500);
+            var btn = sender as FrameworkElement;
+            var grid = btn?.Parent as Grid;
+            var root = grid?.Parent as Grid;
+            if (root == null || root.Children.Count < 2)
+            {
+                return;
+            }
+
+            var expanded = root.Children[1] as FrameworkElement;
+            if (expanded != null)
+            {
+                expanded.Visibility = expanded.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
             }
         }
 

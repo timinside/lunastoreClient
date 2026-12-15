@@ -67,7 +67,8 @@ namespace LunaStore.App.Services
         public string CurrentVersion { get; set; }
         public string NewVersion { get; set; }
         public long DistributionId { get; set; }
-        public string StatusText => CurrentVersion + " -> " + NewVersion;
+        public string StatusTextOverride { get; set; }
+        public string StatusText => string.IsNullOrEmpty(StatusTextOverride) ? (CurrentVersion + " -> " + NewVersion) : StatusTextOverride;
     }
 
     sealed class DownloadRecord
@@ -79,6 +80,17 @@ namespace LunaStore.App.Services
         public long DistributionId { get; set; }
         public string FileName { get; set; }
         public DateTimeOffset DownloadedAt { get; set; }
+        public bool CountInStorage { get; set; }
+    }
+
+    public sealed class DownloadRecordInfo
+    {
+        public long AppId { get; set; }
+        public string Title { get; set; }
+        public string IconUrl { get; set; }
+        public string Version { get; set; }
+        public long DistributionId { get; set; }
+        public string FileName { get; set; }
         public bool CountInStorage { get; set; }
     }
 
@@ -109,6 +121,7 @@ namespace LunaStore.App.Services
                 Status = Strings.Get("DownloadingText")
             };
             await RunOnUi(() => Active.Insert(0, item));
+            Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " " + title);
             try
             {
                 var uri = await App.Client.ResolveDownloadAsync(distributionId);
@@ -161,6 +174,7 @@ namespace LunaStore.App.Services
                         item.Status = Strings.Get("SavedText");
                         Active.Remove(item);
                     });
+                    Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("SavedText") + " " + title);
                     return file;
                 }
             }
@@ -222,6 +236,19 @@ namespace LunaStore.App.Services
                 }
             }
 
+            if (Settings.SelfUpdateEnabled)
+            {
+                found.Insert(0, new UpdateItem
+                {
+                    AppId = -1,
+                    Title = Strings.Get("SelfUpdateItemTitle"),
+                    IconUrl = string.Empty,
+                    CurrentVersion = string.Empty,
+                    NewVersion = string.Empty,
+                    StatusTextOverride = Strings.Get("SelfUpdateNotConfigured")
+                });
+            }
+
             await RunOnUi(() =>
             {
                 Updates.Clear();
@@ -230,6 +257,10 @@ namespace LunaStore.App.Services
                     Updates.Add(item);
                 }
             });
+            if (found.Any(x => x.AppId >= 0))
+            {
+                Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count(x => x.AppId >= 0).ToString());
+            }
         }
 
         public List<DownloadItem> RecentCompleted()
@@ -249,7 +280,61 @@ namespace LunaStore.App.Services
             }
         }
 
-        public async Task<long> GetManagedStorageBytesAsync()
+
+        public DownloadRecordInfo GetRecordForApp(long appId)
+        {
+            lock (_gate)
+            {
+                var r = _records.FirstOrDefault(x => x.AppId == appId);
+                if (r == null)
+                {
+                    return null;
+                }
+
+                return new DownloadRecordInfo
+                {
+                    AppId = r.AppId,
+                    Title = r.Title,
+                    IconUrl = r.IconUrl,
+                    Version = r.Version,
+                    DistributionId = r.DistributionId,
+                    FileName = r.FileName,
+                    CountInStorage = r.CountInStorage
+                };
+            }
+        }
+
+        public async Task RemoveRecordForAppAsync(long appId)
+        {
+            DownloadRecord record;
+            lock (_gate)
+            {
+                record = _records.FirstOrDefault(r => r.AppId == appId);
+            }
+
+            if (record == null)
+            {
+                return;
+            }
+
+            var file = await TryGetDownloadedFileAsync(record.FileName);
+            if (file != null)
+            {
+                try
+                {
+                    await file.DeleteAsync(StorageDeleteOption.PermanentDelete);
+                }
+                catch
+                {
+                }
+            }
+
+            lock (_gate)
+            {
+                _records.RemoveAll(r => r.AppId == appId);
+                Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
+            }
+        }        public async Task<long> GetManagedStorageBytesAsync()
         {
             List<DownloadRecord> snapshot;
             lock (_gate)
@@ -309,6 +394,28 @@ namespace LunaStore.App.Services
             }
         }
 
+        public async Task<bool> HasDownloadedFileAsync(long appId)
+        {
+            var record = GetRecordForApp(appId);
+            if (record == null)
+            {
+                return false;
+            }
+
+            return await TryGetDownloadedFileAsync(record.FileName) != null;
+        }
+
+        public async Task<StorageFile> GetDownloadedFileAsync(long appId)
+        {
+            var record = GetRecordForApp(appId);
+            if (record == null)
+            {
+                return null;
+            }
+
+            return await TryGetDownloadedFileAsync(record.FileName);
+        }
+
         static async Task<StorageFile> TryGetDownloadedFileAsync(string name)
         {
             if (string.IsNullOrEmpty(name))
@@ -328,6 +435,14 @@ namespace LunaStore.App.Services
             try
             {
                 return await ApplicationData.Current.LocalFolder.GetFileAsync(name);
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                return await DownloadsFolder.GetFileAsync(name);
             }
             catch
             {
@@ -400,3 +515,4 @@ namespace LunaStore.App.Services
         }
     }
 }
+

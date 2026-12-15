@@ -11,14 +11,53 @@
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="AppTitle" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap" />
                         <TextBlock x:Name="AppAuthor" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <TextBlock x:Name="OriginalAuthorText" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" Visibility="Collapsed" />
                     </StackPanel>
                 </StackPanel>
-                <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
                 <TextBlock x:Name="Compatibility" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />
-                <Button x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Margin="0,0,0,12" Click="Install_Click" />
+                <TextBlock x:Name="AlreadyDownloaded" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Click="Install_Click" />
+                    <Button x:Name="ClearContentButton" x:Uid="ClearContentButton" Margin="8,0,0,0" Visibility="Collapsed" Click="ClearContent_Click" />
+                </StackPanel>
                 <ProgressBar x:Name="Progress" Visibility="Collapsed" Margin="0,0,0,12" />
                 <TextBlock x:Name="Status" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
-                <TextBlock x:Name="AppDescription" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button x:Uid="OtherDeveloperContentButton" Margin="0,0,8,8" Click="OtherDeveloper_Click" />
+                    <Button x:Uid="AddToCollectionButton" Margin="0,0,8,8" Click="AddToCollection_Click" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button x:Uid="DeveloperSiteButton" Margin="0,0,8,0" Click="DeveloperSite_Click" />
+                    <Button x:Uid="ReportButton" Click="Report_Click" />
+                </StackPanel>
+
+                <TextBlock x:Uid="ScreenshotsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,8" />
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,12">
+                    <ItemsControl x:Name="ScreenshotsList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Image Width="180" Height="320" Margin="0,0,8,0" Stretch="UniformToFill" Source="{Binding}" Tapped="Screenshot_Tapped" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <TextBlock x:Name="NoScreenshotsText" Foreground="{ThemeResource MutedBrush}" Visibility="Collapsed" />
+
+                <TextBlock x:Uid="MoreInfoHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,8" />
+                <RichTextBlock x:Name="DescriptionBlock" TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                <TextBlock x:Uid="SystemRequirementsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,8" />
+                <TextBlock x:Name="RequirementsText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,0,0,4" />
+                <TextBlock x:Name="SupportedPlatformsText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,0,0,12" />
+
                 <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0" />
                 <TextBlock x:Uid="NoReviewsText" x:Name="NoReviewsText" Foreground="{ThemeResource MutedBrush}" />
                 <ItemsControl x:Name="ReviewList">
@@ -29,7 +68,7 @@
                                     <TextBlock Text="{Binding User.Username}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" Margin="0,0,8,0" />
                                     <TextBlock Text="{Binding Rating}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" />
                                 </StackPanel>
-                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding DisplayText}" TextWrapping="Wrap" />
                             </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

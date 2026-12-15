@@ -1,6 +1,7 @@
 using LunaStore.App.Services;
 using LunaStore.Core;
 using Windows.ApplicationModel.Activation;
+using Windows.ApplicationModel.Core;
 using Windows.Globalization;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
@@ -43,8 +44,27 @@ namespace LunaStore.App
             }
 
             SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
+            ThemeService.Apply();
             Tiles.Update();
             Window.Current.Activate();
+        }
+
+        public static async void Restart()
+        {
+            try
+            {
+                await CoreApplication.RequestRestartAsync(string.Empty);
+            }
+            catch
+            {
+                try
+                {
+                    Application.Current.Exit();
+                }
+                catch
+                {
+                }
+            }
         }
 
         void OnBackRequested(object sender, BackRequestedEventArgs e)
