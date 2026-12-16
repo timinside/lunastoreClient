@@ -178,15 +178,7 @@
             </PivotItem>
             <PivotItem x:Uid="CatalogTab">
                 <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="12,8">
-                        <TextBlock x:Uid="PlatformLabel" VerticalAlignment="Center" Margin="0,0,8,0" />
-                        <ComboBox x:Name="PlatformBox" MinWidth="200" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
-                    </StackPanel>
-                                        <ListView Grid.Row="1" x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
+                    <ListView x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -194,8 +186,8 @@
                             </Style>
                         </ListView.ItemContainerStyle>
                     </ListView>
-                    <TextBlock Grid.Row="1" x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-                    <ProgressRing Grid.Row="1" x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
+                    <TextBlock x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <ProgressRing x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
                 </Grid>
             </PivotItem>
 
@@ -363,6 +355,8 @@
                     <StackPanel Margin="12,8">
                         <TextBlock x:Uid="LanguageLabel" />
                         <ComboBox x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged" />
+                        <TextBlock x:Uid="PlatformLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="PlatformBox" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
                         <TextBlock x:Uid="ThemeLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="ThemeBox" SelectionChanged="ThemeBox_SelectionChanged" />
                         <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,16,0,0" />
@@ -532,7 +526,10 @@
                 <TextBlock Text="&#x2601;" FontSize="72" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
                 <TextBlock Text=";(" FontSize="28" HorizontalAlignment="Center" Margin="0,4,0,0" Foreground="{ThemeResource MutedBrush}" />
                 <TextBlock x:Name="HealthErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" Foreground="{ThemeResource MutedBrush}" />
-                <Button x:Name="HealthRetryButton" x:Uid="HealthRetryButton" Margin="0,20,0,0" HorizontalAlignment="Center" Click="HealthRetry_Click" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <Button x:Name="HealthRetryButton" x:Uid="HealthRetryButton" Click="HealthRetry_Click" Margin="0,0,8,0" />
+                    <Button x:Name="HealthExitButton" x:Uid="HealthExitButton" Click="HealthExit_Click" />
+                </StackPanel>
             </StackPanel>
         </Grid>
         <Grid x:Name="HealthCheckOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">

@@ -189,4 +189,7 @@
   <data name="HealthErrorText" xml:space="preserve"><value>Could not connect to LunaStore. Check your internet connection and try again.</value></data>
   <data name="HealthOkText" xml:space="preserve"><value>Connection is OK</value></data>
   <data name="LoadingText" xml:space="preserve"><value>Loading...</value></data>
+  <data name="PlatformAll" xml:space="preserve"><value>All platforms</value></data>
+  <data name="PlatformAll.Text" xml:space="preserve"><value>All platforms</value></data>
+  <data name="HealthExitButton.Content" xml:space="preserve"><value>Exit</value></data>
 </root>

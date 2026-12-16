@@ -84,7 +84,7 @@ namespace LunaStore.App
             {
                 _initialized = true;
                 SplashOverlay.Visibility = Visibility.Visible;
-                await EnsureLanguageChosenAsync();
+                if (await EnsureLanguageChosenAsync()) return;
                 SplashStatusText.Text = Strings.Get("HealthCheckingText");
                 var ok = await CheckHealthAsync();
                 if (!ok)
@@ -119,9 +119,9 @@ namespace LunaStore.App
             await RefreshStorageAsync();
         }
 
-        async Task EnsureLanguageChosenAsync()
+        async Task<bool> EnsureLanguageChosenAsync()
         {
-            if (Settings.LanguageChosen) return;
+            if (Settings.LanguageChosen) return false;
             var panel = new StackPanel();
             panel.Children.Add(new TextBlock { Text = "Choose language / Выберите язык", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
             var en = new RadioButton { Content = "English", Tag = "en-US", IsChecked = true };
@@ -135,6 +135,14 @@ namespace LunaStore.App
             Settings.LanguageChosen = true;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = lang;
             App.ApplyApiLanguage();
+            var frame = Window.Current.Content as Frame;
+            NavigationCacheMode = NavigationCacheMode.Disabled;
+            if (frame != null)
+            {
+                frame.Navigate(typeof(MainPage));
+                frame.BackStack.Clear();
+            }
+            return true;
         }
 
         async Task<bool> CheckHealthAsync()
@@ -154,6 +162,11 @@ namespace LunaStore.App
         {
             HealthErrorText.Text = text ?? string.Empty;
             HealthErrorOverlay.Visibility = Visibility.Visible;
+        }
+
+        void HealthExit_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Exit();
         }
 
         async void HealthRetry_Click(object sender, RoutedEventArgs e)
@@ -291,6 +304,13 @@ namespace LunaStore.App
             Settings.Language = (string)item.Tag;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Settings.Language ?? string.Empty;
             App.ApplyApiLanguage();
+            var frame = Window.Current.Content as Frame;
+            NavigationCacheMode = NavigationCacheMode.Disabled;
+            if (frame != null)
+            {
+                frame.Navigate(typeof(MainPage));
+                frame.BackStack.Clear();
+            }
         }
 
         void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -422,13 +442,15 @@ namespace LunaStore.App
             try
             {
                 var page = await App.Client.GetPlatformsAsync();
-                _platforms = page.Results;
+                _platforms = new List<V3Platform> { new V3Platform { Code = string.Empty, Name = Strings.Get("PlatformAll") } };
+                _platforms.AddRange(page.Results);
                 PlatformBox.ItemsSource = _platforms;
-                var current = _platforms.FirstOrDefault(p => p.Code == Settings.Platform) ?? _platforms.FirstOrDefault();
+                var saved = Settings.Platform ?? string.Empty;
+                var current = _platforms.FirstOrDefault(p => p.Code == saved) ?? _platforms.FirstOrDefault();
                 PlatformBox.SelectedItem = current;
                 if (current != null)
                 {
-                    Settings.Platform = current.Code;
+                    Settings.Platform = current.Code ?? string.Empty;
                 }
             }
             catch (Exception ex)
@@ -450,7 +472,7 @@ namespace LunaStore.App
                 return;
             }
 
-            Settings.Platform = platform.Code;
+            Settings.Platform = platform.Code ?? string.Empty;
             _loadingPlatforms = true;
             PlatformBox.SelectedItem = platform;
             _loadingPlatforms = false;
@@ -465,6 +487,7 @@ namespace LunaStore.App
 
             SyncPlatform(platform);
             await LoadCatalogAsync();
+            await LoadHomeAsync();
         }
 
         async Task LoadCatalogAsync()
