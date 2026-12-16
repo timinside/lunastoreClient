@@ -102,7 +102,7 @@ namespace LunaStore.App.Services
             var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
             if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
                 throw new Exception(Strings.Get("InstallUnsupportedFile"));
-            var baseUrl = (portalUrl ?? string.Empty).Trim().TrimEnd(''/'');
+            var baseUrl = (portalUrl ?? string.Empty).Trim().TrimEnd('/');
             if (string.IsNullOrWhiteSpace(baseUrl)) baseUrl = "http://127.0.0.1:10080";
             var filter = new HttpBaseProtocolFilter();
             filter.AllowUI = false;
