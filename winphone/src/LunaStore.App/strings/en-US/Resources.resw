@@ -53,6 +53,13 @@
   <data name="UpdateCheckNever" xml:space="preserve"><value>Never</value></data>
   <data name="UpdateCheckHour" xml:space="preserve"><value>{0} hour</value></data>
   <data name="UpdateCheckHours" xml:space="preserve"><value>{0} hours</value></data>
+  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Check notifications every</value></data>
+  <data name="NotificationCheckNever" xml:space="preserve"><value>Never</value></data>
+  <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="NotificationReadAction" xml:space="preserve"><value>Read</value></data>
+  <data name="InstallUnsupportedFile" xml:space="preserve"><value>Install failed: this file type cannot be installed on this device.</value></data>
+  <data name="DevicePortalUrlLabel" xml:space="preserve"><value>Device Portal URL</value></data>
+  <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Device Portal password</value></data>
   <data name="UpdateButton.Content" xml:space="preserve"><value>Update</value></data>
   <data name="DevTab.Header" xml:space="preserve"><value>Development</value></data>
   <data name="DevUnavailable.Text" xml:space="preserve"><value>This feature is not available at the moment when using the official LunaStore API.</value></data>
@@ -203,3 +210,4 @@
   <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Latest version: {0}</value></data>
   <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Latest version: not available</value></data>
 </root>
+

@@ -87,12 +87,59 @@ namespace LunaStore.App.Services
                 return await InstallLocalFileAsync(file);
             }
 
+            if (method == "4")
+            {
+                var file = await DownloadPackageAsync(url);
+                return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code);
+            }
+
             await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
+            return Strings.Get("SelfUpdateReady");
+        }
+
+        public static async Task<string> InstallViaDevicePortalAsync(StorageFile file, string portalUrl, string password)
+        {
+            var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
+            if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
+                throw new Exception(Strings.Get("InstallUnsupportedFile"));
+            var baseUrl = (portalUrl ?? string.Empty).Trim().TrimEnd(''/'');
+            if (string.IsNullOrWhiteSpace(baseUrl)) baseUrl = "http://127.0.0.1:10080";
+            var filter = new HttpBaseProtocolFilter();
+            filter.AllowUI = false;
+            filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.Expired);
+            filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.Untrusted);
+            filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.InvalidName);
+            var client = new Windows.Web.Http.HttpClient(filter);
+            if (!string.IsNullOrWhiteSpace(password))
+            {
+                var token = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("auto:" + password));
+                client.DefaultRequestHeaders.Authorization = new Windows.Web.Http.Headers.HttpCredentialsHeaderValue("Basic", token);
+            }
+            var buffer = await FileIO.ReadBufferAsync(file);
+            var content = new HttpMultipartFormDataContent();
+            content.Add(new HttpBufferContent(buffer), "package", file.Name);
+            var resp = await client.PostAsync(new Uri(baseUrl + "/api/app/packagemanager/package?package=" + Uri.EscapeDataString(file.Name)), content);
+            var body = await resp.Content.ReadAsStringAsync();
+            if (!resp.IsSuccessStatusCode) throw new Exception(string.IsNullOrWhiteSpace(body) ? ("Device Portal: " + (int)resp.StatusCode) : body);
+            return Strings.Get("SelfUpdateInstalled");
+        }
+
+        public static async Task<string> InstallDownloadedFileAsync(StorageFile file, string method, string code)
+        {
+            var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
+            if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
+                throw new Exception(Strings.Get("InstallUnsupportedFile"));
+            if (method == "3") return await InstallLocalFileAsync(file);
+            if (method == "4") return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code);
+            await Windows.System.Launcher.LaunchFileAsync(file);
             return Strings.Get("SelfUpdateReady");
         }
 
         public static async Task<string> InstallLocalFileAsync(StorageFile file)
         {
+            var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
+            if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
+                throw new Exception(Strings.Get("InstallUnsupportedFile"));
             var pm = new PackageManager();
             var op = pm.AddPackageAsync(new Uri(file.Path), null, DeploymentOptions.None);
             var result = await op;
@@ -158,3 +205,6 @@ namespace LunaStore.App.Services
         public string Url { get; }
     }
 }
+
+
+

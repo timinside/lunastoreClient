@@ -104,6 +104,8 @@ namespace LunaStore.App
                     _ = RunUpdateCheckAsync();
                 }
                 ScheduleUpdateCheck();
+                NotificationPoller.Start();
+                _ = NotificationPoller.CheckAsync();
                 App.Downloads.RefreshLiveTile();
                 _startupReady = true;
                 SplashOverlay.Visibility = Visibility.Collapsed;
@@ -115,6 +117,7 @@ namespace LunaStore.App
             if (App.Client.IsAuthenticated)
             {
                 await LoadProfileAsync();
+                NotificationPoller.Start();
             }
 
             RefreshDownloads();
@@ -303,6 +306,15 @@ namespace LunaStore.App
             var curH = Settings.UpdateCheckIntervalHours;
             UpdateCheckIntervalBox.SelectedItem = UpdateCheckIntervalBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curH.ToString()) ?? UpdateCheckIntervalBox.Items[0];
 
+            int[] notifMins = { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 120 };
+            foreach (var m in notifMins)
+            {
+                var label = m == 0 ? Strings.Get("NotificationCheckNever") : string.Format(Strings.Get("NotificationCheckMinutes"), m);
+                NotificationCheckIntervalBox.Items.Add(Item(m.ToString(), label));
+            }
+            var curN = Settings.NotificationCheckIntervalMinutes;
+            NotificationCheckIntervalBox.SelectedItem = NotificationCheckIntervalBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curN.ToString()) ?? NotificationCheckIntervalBox.Items[0];
+
             ForceUpdateMethodBox.Items.Add(Item("6", Strings.Get("InstallMethod6")));
             ForceUpdateMethodBox.Items.Add(Item("4", Strings.Get("InstallMethod4")));
             ForceUpdateMethodBox.Items.Add(Item("3", Strings.Get("InstallMethod3")));
@@ -408,6 +420,14 @@ namespace LunaStore.App
             int h;
             if (int.TryParse((string)item.Tag, out h)) Settings.UpdateCheckIntervalHours = h;
             ScheduleUpdateCheck();
+        }
+
+        void NotificationCheckIntervalBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(NotificationCheckIntervalBox.SelectedItem is ComboBoxItem item)) return;
+            int m;
+            if (int.TryParse((string)item.Tag, out m)) Settings.NotificationCheckIntervalMinutes = m;
+            NotificationPoller.Start();
         }
 
 
@@ -1056,6 +1076,8 @@ namespace LunaStore.App
                 LoginTotp.Text = string.Empty;
                 await LoadProfileAsync();
                 await LoadCollectionsAsync();
+                NotificationPoller.Start();
+                _ = NotificationPoller.CheckAsync();
                 await ShowRateDialogAsync();
             }
             catch (Exception ex)
@@ -1276,13 +1298,17 @@ namespace LunaStore.App
                 string code = null;
                 if (method == "4")
                 {
-                    var codeBox = new TextBox { PlaceholderText = Strings.Get("DevicePortalCodePlaceholder") };
-                    var codeDialog = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = codeBox, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
-                    if (await codeDialog.ShowAsync() != ContentDialogResult.Primary)
-                    {
-                        return;
-                    }
-                    code = (codeBox.Text ?? string.Empty).Trim();
+                    var panel = new StackPanel();
+                    var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                    var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                    passBox.Password = Settings.DevicePortalPassword;
+                    panel.Children.Add(urlBox);
+                    panel.Children.Add(passBox);
+                    var codeDialog = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
+                    if (await codeDialog.ShowAsync() != ContentDialogResult.Primary) return;
+                    code = passBox.Password ?? string.Empty;
+                    Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                    Settings.DevicePortalPassword = code;
                 }
                 try
                 {

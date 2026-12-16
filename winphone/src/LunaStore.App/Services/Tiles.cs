@@ -92,16 +92,7 @@ namespace LunaStore.App.Services
                     var exp = DateTimeOffset.Now.AddMinutes(30);
                     cards.Add(BuildCard(queueTitleLine(queueTitle, queueWaiting, lang), queueStatusLine(queueWaiting, lang), lang, exp));
                 }
-                if (catalogItems != null && cards.Count < 5)
-                {
-                    var list = catalogItems.Where(x => x != null && !string.IsNullOrWhiteSpace(x.Title)).ToList();
-                    for (var i = 0; cards.Count < 5 && i < 3; i++)
-                    {
-                        var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
-                        var line2 = lang ? "Open LunaStore" : "Открой LunaStore";
-                        cards.Add(BuildCard(line1, line2, lang, DateTimeOffset.Now.AddHours(12)));
-                    }
-                }
+
 
                 foreach (var xml in cards.Take(5))
                 {
@@ -136,28 +127,26 @@ namespace LunaStore.App.Services
             }
         }
 
-        static string BuildUpdatesCard(int updatesCount, IReadOnlyList<string> updateNames, DateTimeOffset? lastCheck, bool en)
+                static string BuildUpdatesCard(int updatesCount, IReadOnlyList<string> updateNames, DateTimeOffset? lastCheck, bool en)
         {
             string line1;
             string line2;
             if (updatesCount > 0)
             {
                 line1 = en ? ("Updates: " + updatesCount) : ("Обновления: " + updatesCount);
-                var names = (updateNames ?? new List<string>()).Where(x => !string.IsNullOrWhiteSpace(x)).Take(2).Select(Safe);
-                line2 = names.Any() ? string.Join(", ", names) : (en ? "Open LunaStore to update" : "Откройте LunaStore для обновления");
+                line2 = en ? "Open LunaStore" : "Открой LunaStore";
             }
             else
             {
                 line1 = en ? "Everything is up to date" : "Всё актуально";
-                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "Проверено: ") + FormatTime(lastCheck.Value)) : (en ? "Catalog checked" : "Каталог проверен");
+                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "Проверено: ") + FormatTime(lastCheck.Value)) : (en ? "Open LunaStore" : "Открой LunaStore");
             }
             return BuildCard(line1, line2, en, DateTimeOffset.Now.AddHours(6));
         }
 
         static string queueTitleLine(string queueTitle, int queueWaiting, bool en)
         {
-            if (!string.IsNullOrWhiteSpace(queueTitle)) return (en ? "Downloading: " : "Скачивается: ") + Safe(queueTitle);
-            return en ? "Downloads in queue" : "Есть загрузки в очереди";
+            return en ? "Downloading..." : "Загрузка...";
         }
 
         static string queueStatusLine(int queueWaiting, bool en)
@@ -234,3 +223,5 @@ namespace LunaStore.App.Services
         }
     }
 }
+
+

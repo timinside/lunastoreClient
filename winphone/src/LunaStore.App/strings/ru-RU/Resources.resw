@@ -203,3 +203,4 @@
   <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Последняя версия: {0}</value></data>
   <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Последняя версия: недоступна</value></data>
 </root>
+

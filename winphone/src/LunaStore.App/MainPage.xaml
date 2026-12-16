@@ -375,6 +375,8 @@
                         <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" Margin="0,16,0,0" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
                         <TextBlock x:Uid="UpdateCheckIntervalLabel" Margin="0,8,0,0" />
                         <ComboBox x:Name="UpdateCheckIntervalBox" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
+                        <TextBlock x:Uid="NotificationCheckIntervalLabel" Margin="0,8,0,0" />
+                        <ComboBox x:Name="NotificationCheckIntervalBox" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
 
                         <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" Visibility="Collapsed" />
                         <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />

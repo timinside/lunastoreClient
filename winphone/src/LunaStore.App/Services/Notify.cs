@@ -20,5 +20,22 @@ namespace LunaStore.App.Services
             {
             }
         }
+
+        public static void NotificationToast(long id, string title, string body, string readLabel)
+        {
+            try
+            {
+                var t = System.Net.WebUtility.HtmlEncode(title ?? string.Empty);
+                var b = System.Net.WebUtility.HtmlEncode(body ?? string.Empty);
+                var r = System.Net.WebUtility.HtmlEncode(readLabel ?? "Read");
+                var xml = new XmlDocument();
+                xml.LoadXml("<toast launch=\"notif:" + id + "\"><visual><binding template=\"ToastGeneric\"><text>" + t + "</text><text>" + b + "</text></binding></visual><actions><action activationType=\"foreground\" arguments=\"notif-read:" + id + "\" content=\"" + r + "\"/></actions></toast>");
+                var toast = new ToastNotification(xml) { Tag = "n" + id, Group = "lunastore" };
+                ToastNotificationManager.CreateToastNotifier().Show(toast);
+            }
+            catch
+            {
+            }
+        }
     }
 }

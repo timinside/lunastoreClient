@@ -195,16 +195,24 @@ namespace LunaStore.App
                 {
                     try
                     {
-                        if (Settings.ForceUpdateMethod == "3")
+                        var method = Settings.ForceUpdateMethod;
+                        string code = null;
+                        if (method == "4")
                         {
-                            Status.Text = Strings.Get("DownloadingText");
-                            await SelfUpdate.InstallLocalFileAsync(file);
-                            Status.Text = Strings.Get("SelfUpdateInstalled");
+                            var panel = new StackPanel();
+                            var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                            var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                            passBox.Password = Settings.DevicePortalPassword;
+                            panel.Children.Add(urlBox);
+                            panel.Children.Add(passBox);
+                            var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                            if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                            code = passBox.Password ?? string.Empty;
+                            Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                            Settings.DevicePortalPassword = code;
                         }
-                        else
-                        {
-                            await Launcher.LaunchFileAsync(file);
-                        }
+                        Status.Text = Strings.Get("SelfUpdateInstalling");
+                        Status.Text = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
                         return;
                     }
                     catch (Exception ex)
@@ -232,16 +240,24 @@ namespace LunaStore.App
                 {
                     try
                     {
-                        if (Settings.ForceUpdateMethod == "3")
+                        var method = Settings.ForceUpdateMethod;
+                        string code = null;
+                        if (method == "4")
                         {
-                            Status.Text = Strings.Get("DownloadingText");
-                            await SelfUpdate.InstallLocalFileAsync(file);
-                            Status.Text = Strings.Get("SelfUpdateInstalled");
+                            var panel = new StackPanel();
+                            var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                            var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                            passBox.Password = Settings.DevicePortalPassword;
+                            panel.Children.Add(urlBox);
+                            panel.Children.Add(passBox);
+                            var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                            if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                            code = passBox.Password ?? string.Empty;
+                            Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                            Settings.DevicePortalPassword = code;
                         }
-                        else
-                        {
-                            await Launcher.LaunchFileAsync(file);
-                        }
+                        Status.Text = Strings.Get("SelfUpdateInstalling");
+                        Status.Text = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
                     }
                     catch (Exception ex)
                     {

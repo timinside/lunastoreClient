@@ -1,4 +1,4 @@
-using Windows.Storage;
+﻿using Windows.Storage;
 
 namespace LunaStore.App.Services
 {
@@ -106,6 +106,30 @@ namespace LunaStore.App.Services
         {
             get => Store.Values.TryGetValue("upd_last", out var value) ? (string)value : string.Empty;
             set => Store.Values["upd_last"] = value;
+        }
+
+        public static int NotificationCheckIntervalMinutes
+        {
+            get => Store.Values.TryGetValue("notif_min", out var value) && value is int n ? n : 0;
+            set => Store.Values["notif_min"] = value;
+        }
+
+        public static string NotifiedIds
+        {
+            get => Store.Values.TryGetValue("notif_ids", out var value) ? (string)value : string.Empty;
+            set => Store.Values["notif_ids"] = value;
+        }
+
+        public static string DevicePortalUrl
+        {
+            get => Store.Values.TryGetValue("dp_url", out var value) ? (string)value : "http://127.0.0.1:10080";
+            set => Store.Values["dp_url"] = value;
+        }
+
+        public static string DevicePortalPassword
+        {
+            get => Store.Values.TryGetValue("dp_pass", out var value) ? (string)value : string.Empty;
+            set => Store.Values["dp_pass"] = value;
         }
     }
 }

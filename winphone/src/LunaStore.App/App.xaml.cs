@@ -2,6 +2,7 @@ using System;
 using LunaStore.App.Services;
 using LunaStore.Core;
 using Windows.ApplicationModel.Activation;
+using Windows.ApplicationModel.Background;
 using Windows.ApplicationModel.Core;
 using Windows.Globalization;
 using Windows.UI.Core;
@@ -54,6 +55,35 @@ namespace LunaStore.App
             Window.Current.Activate();
         }
 
+        protected override void OnActivated(IActivatedEventArgs args)
+        {
+            base.OnActivated(args);
+            var toast = args as ToastNotificationActivatedEventArgs;
+            if (toast != null)
+            {
+                var a = toast.Argument ?? string.Empty;
+                if (a.StartsWith("notif-read:"))
+                {
+                    long id;
+                    if (long.TryParse(a.Substring("notif-read:".Length), out id)) _ = NotificationPoller.MarkReadAsync(id);
+                }
+                else if (a.StartsWith("notif:"))
+                {
+                    long id;
+                    if (long.TryParse(a.Substring("notif:".Length), out id)) _ = NotificationPoller.MarkReadAsync(id);
+                }
+            }
+            RootFrame = Window.Current.Content as Frame;
+            if (RootFrame == null)
+            {
+                RootFrame = new Frame();
+                Window.Current.Content = RootFrame;
+                RootFrame.Navigate(typeof(MainPage));
+            }
+            ThemeService.Apply();
+            Window.Current.Activate();
+        }
+
         public static void Restart()
         {
             try
@@ -83,6 +113,15 @@ namespace LunaStore.App
         public static void ApplyApiLanguage()
         {
             if (Client != null) Client.Language = ResolveApiLanguage(Settings.Language);
+        }
+
+        protected override async void OnBackgroundActivated(BackgroundActivatedEventArgs args)
+        {
+            base.OnBackgroundActivated(args);
+            if (args.TaskInstance.Task.Name == "LunaStoreNotifications")
+            {
+                await NotificationPoller.RunBackgroundAsync(args.TaskInstance);
+            }
         }
 
         void OnBackRequested(object sender, BackRequestedEventArgs e)
