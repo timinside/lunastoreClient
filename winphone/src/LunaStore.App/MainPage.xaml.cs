@@ -137,7 +137,7 @@ namespace LunaStore.App
             Settings.LanguageChosen = true;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = lang;
             App.ApplyApiLanguage();
-            Application.Current.Exit();
+            App.Restart();
             return true;
         }
 
@@ -311,7 +311,7 @@ namespace LunaStore.App
             Settings.Language = (string)item.Tag;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Settings.Language ?? string.Empty;
             App.ApplyApiLanguage();
-            Application.Current.Exit();
+            App.Restart();
         }
 
         void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
