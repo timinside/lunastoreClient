@@ -137,18 +137,18 @@
   <data name="SendReviewButton.Content" xml:space="preserve"><value>Send</value></data>
   <data name="PublishedByText" xml:space="preserve"><value>Published by:</value></data>
   <data name="OfficialPublisherBadge" xml:space="preserve"><value>Official publisher</value></data>
-  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Update install method</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Update method</value></data>
   <data name="DebugButton.Content" xml:space="preserve"><value>Debug</value></data>
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>If an update fails, try another method. Reinstall works in most cases.</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>"Recommended" works for most devices. "In app" installs through the app and can show missing package names. "Device Portal" and "System (advanced)" are for special cases.</value></data>
   <data name="InstallMethod1" xml:space="preserve"><value>Rebuild with higher version (CI)</value></data>
-  <data name="InstallMethod2" xml:space="preserve"><value>Reinstall (recommended)</value></data>
-  <data name="InstallMethod3" xml:space="preserve"><value>Install in app</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Recommended</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>In app</value></data>
   <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
   <data name="InstallMethod5" xml:space="preserve"><value>Repack/sign with higher version</value></data>
-  <data name="InstallMethod6" xml:space="preserve"><value>System install (advanced)</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>System (advanced)</value></data>
   <data name="SelfUpdateReady" xml:space="preserve"><value>Update ready to install</value></data>
   <data name="SelfUpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
   <data name="SelfUpdateInstalling" xml:space="preserve"><value>Installing update...</value></data>
