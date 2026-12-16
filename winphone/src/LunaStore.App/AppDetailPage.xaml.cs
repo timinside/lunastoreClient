@@ -192,39 +192,36 @@ namespace LunaStore.App
                 var file = await App.Downloads.GetDownloadedFileAsync(_app.Id);
                 if (file != null)
                 {
+                    var method = Settings.ForceUpdateMethod;
+                    string code = null;
+                    if (method == "4")
+                    {
+                        var panel = new StackPanel();
+                        var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                        var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                        passBox.Password = Settings.DevicePortalPassword;
+                        panel.Children.Add(urlBox);
+                        panel.Children.Add(passBox);
+                        var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                        if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                        code = passBox.Password ?? string.Empty;
+                        Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                        Settings.DevicePortalPassword = code;
+                    }
+                    Status.Text = Strings.Get("SelfUpdateInstalling");
+                    App.Downloads.BeginInstall(_app.Id, _app.Title, _app.IconUrl, _record?.Version ?? _app.Version);
                     try
                     {
-                        var method = Settings.ForceUpdateMethod;
-                        string code = null;
-                        if (method == "4")
-                        {
-                            var panel = new StackPanel();
-                            var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
-                            var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
-                            passBox.Password = Settings.DevicePortalPassword;
-                            panel.Children.Add(urlBox);
-                            panel.Children.Add(passBox);
-                            var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
-                            if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
-                            code = passBox.Password ?? string.Empty;
-                            Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
-                            Settings.DevicePortalPassword = code;
-                        }
-                        Status.Text = Strings.Get("SelfUpdateInstalling");
-                        App.Downloads.BeginInstall(_app.Id, _app.Title, _app.IconUrl, _record?.Version ?? _app.Version);
-                        try
-                        {
-                            var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
-                            Status.Text = result;
-                            await App.Downloads.EndInstallAsync(_app.Id, method == "3" || method == "4", result);
-                            return;
-                        }
-                        catch (Exception ex)
-                        {
-                            Status.Text = ex.Message;
-                            await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
-                            return;
-                        }
+                        var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
+                        Status.Text = result;
+                        await App.Downloads.EndInstallAsync(_app.Id, method == "3" || method == "4", result);
+                    }
+                    catch (Exception ex)
+                    {
+                        Status.Text = ex.Message;
+                        await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
+                    }
+                    return;
                 }
             }
 
@@ -243,37 +240,35 @@ namespace LunaStore.App
                 _hasFile = true;
                 if (_canLaunch)
                 {
+                    var method = Settings.ForceUpdateMethod;
+                    string code = null;
+                    if (method == "4")
+                    {
+                        var panel = new StackPanel();
+                        var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                        var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                        passBox.Password = Settings.DevicePortalPassword;
+                        panel.Children.Add(urlBox);
+                        panel.Children.Add(passBox);
+                        var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                        if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                        code = passBox.Password ?? string.Empty;
+                        Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                        Settings.DevicePortalPassword = code;
+                    }
+                    Status.Text = Strings.Get("SelfUpdateInstalling");
+                    App.Downloads.BeginInstall(_app.Id, _app.Title, _app.IconUrl, _distribution.Version);
                     try
                     {
-                        var method = Settings.ForceUpdateMethod;
-                        string code = null;
-                        if (method == "4")
-                        {
-                            var panel = new StackPanel();
-                            var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
-                            var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
-                            passBox.Password = Settings.DevicePortalPassword;
-                            panel.Children.Add(urlBox);
-                            panel.Children.Add(passBox);
-                            var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
-                            if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
-                            code = passBox.Password ?? string.Empty;
-                            Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
-                            Settings.DevicePortalPassword = code;
-                        }
-                        Status.Text = Strings.Get("SelfUpdateInstalling");
-                        App.Downloads.BeginInstall(_app.Id, _app.Title, _app.IconUrl, _distribution.Version);
-                        try
-                        {
-                            var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
-                            Status.Text = result;
-                            await App.Downloads.EndInstallAsync(_app.Id, method == "3" || method == "4", result);
-                        }
-                        catch (Exception ex)
-                        {
-                            Status.Text = ex.Message;
-                            await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
-                        }
+                        var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
+                        Status.Text = result;
+                        await App.Downloads.EndInstallAsync(_app.Id, method == "3" || method == "4", result);
+                    }
+                    catch (Exception ex)
+                    {
+                        Status.Text = ex.Message;
+                        await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
+                    }
                 }
                 await LoadAsync(_app.Id);
             }
