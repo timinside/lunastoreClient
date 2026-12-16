@@ -50,6 +50,11 @@ namespace LunaStore.App
 
         async void RefreshTab_Click(object sender, RoutedEventArgs e)
         {
+            if (HealthErrorOverlay.Visibility == Visibility.Visible)
+            {
+                await RetryConnectionAsync();
+                return;
+            }
             if (Tabs.SelectedIndex == 0) await LoadHomeAsync();
             else if (Tabs.SelectedIndex == 1) await LoadCatalogAsync();
             else if (Tabs.SelectedIndex == 2) await SearchAsync();
@@ -58,12 +63,19 @@ namespace LunaStore.App
 
         async void ProfileHeader_Click(object sender, RoutedEventArgs e)
         {
+            if (HealthErrorOverlay.Visibility == Visibility.Visible) return;
             ProfileOverlay.Visibility = Visibility.Visible;
             await LoadProfileAsync();
         }
 
         async void SettingsHeader_Click(object sender, RoutedEventArgs e)
         {
+            if (HealthErrorOverlay.Visibility == Visibility.Visible)
+            {
+                SettingsOverlay.Visibility = Visibility.Visible;
+                await RefreshStorageAsync();
+                return;
+            }
             SettingsOverlay.Visibility = Visibility.Visible;
             await RefreshStorageAsync();
         }
@@ -234,14 +246,25 @@ namespace LunaStore.App
         {
             HealthErrorText.Text = text ?? string.Empty;
             HealthErrorOverlay.Visibility = Visibility.Visible;
+            ProfileHeaderButton.Visibility = Visibility.Collapsed;
+            NotificationsButton.Visibility = Visibility.Collapsed;
+            DownloadsButton.Visibility = Visibility.Collapsed;
+            RefreshTabButton.Visibility = Visibility.Visible;
+            SettingsHeaderButton.Visibility = Visibility.Visible;
         }
 
-        void HealthExit_Click(object sender, RoutedEventArgs e)
+        void HideHealthError()
         {
-            Application.Current.Exit();
+            HealthErrorOverlay.Visibility = Visibility.Collapsed;
+            ProfileHeaderButton.Visibility = Visibility.Visible;
+            DownloadsButton.Visibility = Visibility.Visible;
+            RefreshTabButton.Visibility = Visibility.Visible;
+            SettingsHeaderButton.Visibility = Visibility.Visible;
+            if (App.Client.IsAuthenticated) NotificationsButton.Visibility = Visibility.Visible;
         }
 
-        async void HealthRetry_Click(object sender, RoutedEventArgs e)
+
+        async Task RetryConnectionAsync()
         {
             var pick = HealthServerBox?.SelectedItem as ComboBoxItem;
             var server = pick?.Tag as string;
@@ -262,12 +285,16 @@ namespace LunaStore.App
                 SplashStatusText.Text = Strings.Get("LoadingText");
                 try
                 {
+                    Tiles.RestoreLastCheck();
                     SetupLanguages();
                     await LoadPlatformsAsync();
                     await LoadCategoriesAsync();
                     await LoadHomeAsync();
                     if (Settings.CheckUpdatesOnLaunch) _ = RunUpdateCheckAsync();
                     ScheduleUpdateCheck();
+                    NotificationPoller.Start();
+                    _ = NotificationPoller.CheckAsync();
+                    App.Downloads.RefreshLiveTile();
                     _startupReady = true;
                     ApplySettingsState();
                     await LoadCatalogAsync();
@@ -283,12 +310,23 @@ namespace LunaStore.App
                     return;
                 }
             }
+            else
+            {
+                try
+                {
+                    await LoadPlatformsAsync();
+                    await LoadCategoriesAsync();
+                    await LoadHomeAsync();
+                }
+                catch { }
+            }
             SplashOverlay.Visibility = Visibility.Collapsed;
-            HealthErrorOverlay.Visibility = Visibility.Collapsed;
+            HideHealthError();
         }
 
         async void Logo_Click(object sender, RoutedEventArgs e)
         {
+            if (HealthErrorOverlay.Visibility == Visibility.Visible) return;
             _logoTaps++;
             if (_logoTapTimer == null)
             {
@@ -478,6 +516,7 @@ namespace LunaStore.App
             Settings.ApiServer = server;
             App.RecreateClient();
             SyncServerPickers(server);
+            if (HealthErrorOverlay.Visibility == Visibility.Visible) return;
             try { await LoadPlatformsAsync(); await LoadCategoriesAsync(); await LoadHomeAsync(); } catch { }
         }
 
