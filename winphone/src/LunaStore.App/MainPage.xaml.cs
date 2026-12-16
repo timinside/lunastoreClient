@@ -89,11 +89,6 @@ namespace LunaStore.App
             await Launcher.LaunchUriAsync(new Uri("https://docs.lunastore.app/"));
         }
 
-        async void ApiDocs_Click(object sender, RoutedEventArgs e)
-        {
-            SettingsOverlay.Visibility = Visibility.Collapsed;
-            await Launcher.LaunchUriAsync(new Uri("https://github.com/DanielMTeam/lunastore/blob/main/docs/api-v3.md"));
-        }
 
         public void OpenDocsFromActivation()
         {

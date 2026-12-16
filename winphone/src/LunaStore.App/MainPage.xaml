@@ -418,9 +418,8 @@
                         <ComboBox x:Name="ForceUpdateMethodBox" Grid.Row="18" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
                         <TextBlock x:Name="ForceUpdateMethodHintText" Grid.Row="19" Grid.ColumnSpan="2" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
                         <TextBlock x:Uid="AboutText" Grid.Row="20" Grid.ColumnSpan="2" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,12,0,0" />
-                        <HyperlinkButton x:Uid="ApiDocsButton" Grid.Row="21" Grid.ColumnSpan="2" Margin="0,4,0,0" Click="ApiDocs_Click" />
-                        <HyperlinkButton Grid.Row="22" Grid.ColumnSpan="2" Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,6,0,0" />
-                        <HyperlinkButton Grid.Row="23" Grid.ColumnSpan="2" Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" Margin="0,4,0,0" />
+                        <HyperlinkButton Grid.Row="21" Grid.ColumnSpan="2" Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,4,0,0" Padding="0,6" />
+                        <HyperlinkButton Grid.Row="22" Grid.ColumnSpan="2" Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" Margin="0,0,0,0" Padding="0,6" />
                     </Grid>
                 </ScrollViewer>
             
