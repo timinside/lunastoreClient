@@ -137,18 +137,18 @@
   <data name="SendReviewButton.Content" xml:space="preserve"><value>Отправить</value></data>
   <data name="PublishedByText" xml:space="preserve"><value>Опубликовал:</value></data>
   <data name="OfficialPublisherBadge" xml:space="preserve"><value>Официальный издатель</value></data>
-  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Способ обновления</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Способ установки / обновления</value></data>
   <data name="DebugButton.Content" xml:space="preserve"><value>Отладка</value></data>
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Отменить</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Удалить из коллекции</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Удалено из коллекции</value></data>
   <data name="InstallMethodHint" xml:space="preserve"><value>«Рекомендуемый» подходит в большинстве случаев. «Через приложение» устанавливает через API и может показать, какого пакета не хватает. «Device Portal» и «Системный (сложно)» — для особых случаев.</value></data>
   <data name="InstallMethod1" xml:space="preserve"><value>Пересборка с большей версией (CI)</value></data>
-  <data name="InstallMethod2" xml:space="preserve"><value>Рекомендуемый</value></data>
-  <data name="InstallMethod3" xml:space="preserve"><value>Через приложение</value></data>
-  <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Рекомендуемый — переустановить обновление</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Через приложение — установка внутри LunaStore</value></data>
+  <data name="InstallMethod4" xml:space="preserve"><value>Device Portal — установка через Device Portal</value></data>
   <data name="InstallMethod5" xml:space="preserve"><value>Перепаковка/подпись с новой версией</value></data>
-  <data name="InstallMethod6" xml:space="preserve"><value>Системный (сложно)</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Системный — расширенный способ</value></data>
   <data name="SelfUpdateReady" xml:space="preserve"><value>Обновление готово к установке</value></data>
   <data name="SelfUpdateDownloading" xml:space="preserve"><value>Загрузка обновления...</value></data>
   <data name="SelfUpdateInstalling" xml:space="preserve"><value>Установка обновления...</value></data>
@@ -175,4 +175,8 @@
   <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Метод установки</value></data>
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Запуск установочного файла</value></data>
   <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Только скачать</value></data>
+  <data name="InstallMethod2Desc" xml:space="preserve"><value>Лучший вариант для большинства телефонов. Скачивает пакет и устанавливает его обычным способом.</value></data>
+  <data name="InstallMethod3Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его прямо в приложении. Если не хватает зависимого пакета, приложение покажет, какой пакет не установлен.</value></data>
+  <data name="InstallMethod4Desc" xml:space="preserve"><value>Для устройств с включённым Device Portal. Используйте только если знаете, как у вас настроен Device Portal.</value></data>
+  <data name="InstallMethod6Desc" xml:space="preserve"><value>Для особых или разблокированных устройств. Используйте только если другие способы не работают.</value></data>
 </root>

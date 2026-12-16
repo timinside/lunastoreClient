@@ -195,12 +195,22 @@ namespace LunaStore.App
                 {
                     try
                     {
-                        await Launcher.LaunchFileAsync(file);
+                        if (Settings.ForceUpdateMethod == "3")
+                        {
+                            Status.Text = Strings.Get("DownloadingText");
+                            await SelfUpdate.InstallLocalFileAsync(file);
+                            Status.Text = Strings.Get("SelfUpdateInstalled");
+                        }
+                        else
+                        {
+                            await Launcher.LaunchFileAsync(file);
+                        }
                         return;
                     }
                     catch (Exception ex)
                     {
-                        Status.Text = ex.Message + "\n" + Strings.Get("InstallErrorHint");
+                        Status.Text = ex.Message;
+                        return;
                     }
                 }
             }
@@ -222,11 +232,20 @@ namespace LunaStore.App
                 {
                     try
                     {
-                        await Launcher.LaunchFileAsync(file);
+                        if (Settings.ForceUpdateMethod == "3")
+                        {
+                            Status.Text = Strings.Get("DownloadingText");
+                            await SelfUpdate.InstallLocalFileAsync(file);
+                            Status.Text = Strings.Get("SelfUpdateInstalled");
+                        }
+                        else
+                        {
+                            await Launcher.LaunchFileAsync(file);
+                        }
                     }
                     catch (Exception ex)
                     {
-                        Status.Text = ex.Message + "\n" + Strings.Get("InstallErrorHint");
+                        Status.Text = ex.Message;
                     }
                 }
                 await LoadAsync(_app.Id);

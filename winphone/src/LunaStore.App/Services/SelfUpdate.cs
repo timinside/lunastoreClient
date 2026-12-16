@@ -47,16 +47,16 @@ namespace LunaStore.App.Services
 
             if (method == "3")
             {
-                return await InstallByPackageManagerAsync(url, status);
+                var file = await DownloadPackageAsync(url);
+                return await InstallLocalFileAsync(file);
             }
 
             await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
             return Strings.Get("SelfUpdateReady");
         }
 
-        static async Task<string> InstallByPackageManagerAsync(string url, Action<string> status)
+        public static async Task<string> InstallLocalFileAsync(StorageFile file)
         {
-            var file = await DownloadPackageAsync(url);
             var pm = new PackageManager();
             var op = pm.AddPackageAsync(new Uri(file.Path), null, DeploymentOptions.None);
             var result = await op;

@@ -139,7 +139,7 @@ namespace LunaStore.App
             ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
             var forceMethod = Settings.ForceUpdateMethod;
             ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == "2");
-            ForceUpdateMethodHintText.Text = Strings.Get("InstallMethodHint");
+            UpdateForceMethodHint();
             _languageReady = true;
         }
 
@@ -200,12 +200,23 @@ namespace LunaStore.App
 
         void ForceUpdateMethodBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (!_languageReady || !(ForceUpdateMethodBox.SelectedItem is ComboBoxItem item))
+            if (!(ForceUpdateMethodBox.SelectedItem is ComboBoxItem item))
             {
                 return;
             }
 
+            UpdateForceMethodHint();
+            if (!_languageReady) return;
             Settings.ForceUpdateMethod = (string)item.Tag;
+        }
+
+        void UpdateForceMethodHint()
+        {
+            var item = ForceUpdateMethodBox.SelectedItem as ComboBoxItem;
+            var tag = item == null ? Settings.ForceUpdateMethod : (string)item.Tag;
+            var key = "InstallMethod" + tag + "Desc";
+            var text = Strings.Get(key);
+            ForceUpdateMethodHintText.Text = string.IsNullOrEmpty(text) || text == key ? Strings.Get("InstallMethodHint") : text;
         }
 
         void CheckUpdatesOnLaunchToggle_Toggled(object sender, RoutedEventArgs e)
@@ -1044,23 +1055,7 @@ namespace LunaStore.App
                     return;
                 }
 
-                var methodBox = new ComboBox { MinWidth = 260 };
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod6"), Tag = "6" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod4"), Tag = "4" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod3"), Tag = "3" });
-                methodBox.Items.Add(new ComboBoxItem { Content = Strings.Get("InstallMethod2"), Tag = "2" });
-                var saved = Settings.ForceUpdateMethod;
-                methodBox.SelectedItem = methodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == saved) ?? methodBox.Items[2];
-                var panel = new StackPanel();
-                panel.Children.Add(new TextBlock { Text = Strings.Get("ForceUpdateMethodLabel.Text"), Margin = new Thickness(0, 0, 0, 8), TextWrapping = TextWrapping.Wrap });
-                panel.Children.Add(methodBox);
-                var pick = new ContentDialog { Title = Strings.Get("SelfUpdateItemTitle"), Content = panel, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
-                if (await pick.ShowAsync() != ContentDialogResult.Primary)
-                {
-                    return;
-                }
-
-                var method = (methodBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "3";
+                var method = Settings.ForceUpdateMethod;
                 string code = null;
                 if (method == "4")
                 {
