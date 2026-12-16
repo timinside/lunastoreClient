@@ -159,6 +159,7 @@ namespace LunaStore.App
             }
 
             Settings.Language = (string)item.Tag;
+            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Settings.Language ?? string.Empty;
             App.ApplyApiLanguage();
         }
 
