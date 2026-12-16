@@ -461,6 +461,21 @@
                 </ListView.ItemTemplate>
             </ListView>
         </Grid>
+        <Grid Visibility="Collapsed">
+            <StackPanel x:Name="SignedOut" />
+            <StackPanel x:Name="SignedIn" />
+            <TextBlock x:Name="ProfileStatus" />
+            <TextBlock x:Name="ProfileName" />
+            <TextBlock x:Name="ProfileBadge" />
+            <TextBlock x:Name="ProfileDescription" />
+            <TextBlock x:Name="ProfileContact" />
+            <TextBox x:Name="LoginUser" />
+            <PasswordBox x:Name="LoginPassword" />
+            <TextBox x:Name="LoginTotp" />
+            <ListView x:Name="ProfileAppsList" />
+            <ListView x:Name="ProfileReviewsList" />
+            <Ellipse Width="1" Height="1"><Ellipse.Fill><ImageBrush x:Name="ProfileAvatarBrush" /></Ellipse.Fill></Ellipse>
+        </Grid>
         <Grid x:Name="HealthErrorOverlay" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
                 <TextBlock Text="&#x2601;" FontSize="72" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
