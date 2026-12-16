@@ -152,7 +152,7 @@ namespace LunaStore.App.Services
             else
             {
                 line1 = en ? "Everything is up to date" : "Всё актуально";
-                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "Проверено: ") + lastCheck.Value.ToLocalTime().ToString("g")) : (en ? "Catalog checked" : "Каталог проверен");
+                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "Проверено: ") + FormatTime(lastCheck.Value)) : (en ? "Catalog checked" : "Каталог проверен");
             }
             return BuildCard(line1, line2, en, DateTimeOffset.Now.AddHours(6));
         }
@@ -176,7 +176,7 @@ namespace LunaStore.App.Services
                 {
                     "your phone still has power =3",
                     catalogCount > 0 ? ("In catalog now: " + catalogCount + " apps") : "LunaStore is here =3",
-                    lastCheck.HasValue ? ("Last check: " + lastCheck.Value.ToLocalTime().ToString("g")) : "the store is still with you =3",
+                    lastCheck.HasValue ? ("Last check: " + FormatTime(lastCheck.Value)) : "the store is still with you =3",
                     updatesCount > 0 ? ("Updates waiting: " + updatesCount) : "everything is up to date",
                     "your phone is not trash =1",
                     "boring collection? fix it =1"
@@ -185,7 +185,7 @@ namespace LunaStore.App.Services
                 {
                     "твой телефон ещё жив =3",
                     catalogCount > 0 ? ("Сейчас в каталоге: " + catalogCount) : "LunaStore на связи =3",
-                    lastCheck.HasValue ? ("Проверка: " + lastCheck.Value.ToLocalTime().ToString("g")) : "магазин всё ещё с тобой =3",
+                    lastCheck.HasValue ? ("Проверка: " + FormatTime(lastCheck.Value)) : "магазин всё ещё с тобой =3",
                     updatesCount > 0 ? ("Ждут обновления: " + updatesCount) : "всё актуально =3",
                     "твой телефон — не мусорка =1",
                     "скучная коллекция? исправь =1"
@@ -212,6 +212,15 @@ namespace LunaStore.App.Services
                 + "<text hint-style=\"captionSubtle\" hint-wrap=\"true\">" + l2 + "</text>"
                 + "</binding>"
                 + "</visual></tile>";
+        }
+
+        static string FormatTime(DateTimeOffset value)
+        {
+            var dt = value.ToLocalTime();
+            var f = Settings.TimeFormat ?? "system";
+            if (f == "24") return dt.ToString("dd.MM.yyyy HH:mm");
+            if (f == "12") return dt.ToString("dd.MM.yyyy h:mm tt", System.Globalization.CultureInfo.InvariantCulture);
+            return dt.ToString("g");
         }
 
         static string Safe(string value)

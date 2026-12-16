@@ -361,6 +361,8 @@
                         <ComboBox x:Name="ThemeBox" SelectionChanged="ThemeBox_SelectionChanged" />
                         <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="ProfileDisplayBox" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
+                        <TextBlock x:Uid="TimeFormatLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="TimeFormatBox" SelectionChanged="TimeFormatBox_SelectionChanged" />
                         <TextBlock x:Uid="RestartHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
                         <Button x:Uid="RestartButton" Margin="0,8,0,0" Click="Restart_Click" />
                         <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Toggled="AllowIncompatibleToggle_Toggled" Margin="0,16,0,0" />

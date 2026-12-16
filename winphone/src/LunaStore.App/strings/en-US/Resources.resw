@@ -191,4 +191,8 @@
   <data name="LoadingText" xml:space="preserve"><value>Loading...</value></data>
   <data name="PlatformAll" xml:space="preserve"><value>All platforms</value></data>
   <data name="HealthExitButton.Content" xml:space="preserve"><value>Exit</value></data>
+  <data name="TimeFormatLabel.Text" xml:space="preserve"><value>Time format</value></data>
+  <data name="TimeFormatSystem" xml:space="preserve"><value>System</value></data>
+  <data name="TimeFormat24" xml:space="preserve"><value>24-hour</value></data>
+  <data name="TimeFormat12" xml:space="preserve"><value>12-hour</value></data>
 </root>

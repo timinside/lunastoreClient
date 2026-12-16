@@ -191,4 +191,8 @@
   <data name="LoadingText" xml:space="preserve"><value>Загрузка...</value></data>
   <data name="PlatformAll" xml:space="preserve"><value>Все платформы</value></data>
   <data name="HealthExitButton.Content" xml:space="preserve"><value>Выйти</value></data>
+  <data name="TimeFormatLabel.Text" xml:space="preserve"><value>Формат времени</value></data>
+  <data name="TimeFormatSystem" xml:space="preserve"><value>Системный</value></data>
+  <data name="TimeFormat24" xml:space="preserve"><value>24-часовой</value></data>
+  <data name="TimeFormat12" xml:space="preserve"><value>12-часовой</value></data>
 </root>

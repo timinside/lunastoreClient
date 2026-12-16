@@ -265,6 +265,10 @@ namespace LunaStore.App
             ProfileDisplayBox.Items.Add(Item("name", Strings.Get("ProfileDisplayNameOnly")));
             var pd = Settings.ProfileDisplayMode;
             ProfileDisplayBox.SelectedItem = ProfileDisplayBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == pd) ?? ProfileDisplayBox.Items[0];
+            TimeFormatBox.Items.Add(Item("system", Strings.Get("TimeFormatSystem")));
+            TimeFormatBox.Items.Add(Item("24", Strings.Get("TimeFormat24")));
+            TimeFormatBox.Items.Add(Item("12", Strings.Get("TimeFormat12")));
+            TimeFormatBox.SelectedItem = TimeFormatBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == (Settings.TimeFormat ?? "system")) ?? TimeFormatBox.Items[0];
             InstallMethodBox.Items.Add(Item(Strings.Get("InstallMethodLaunch"), "launch"));
             InstallMethodBox.SelectedItem = InstallMethodBox.Items[0];
             Settings.InstallMethod = "launch";
@@ -331,6 +335,13 @@ namespace LunaStore.App
             if (!_languageReady || !(ProfileDisplayBox.SelectedItem is ComboBoxItem item)) return;
             Settings.ProfileDisplayMode = (string)item.Tag;
             ApplyProfileDisplayMode();
+        }
+
+        void TimeFormatBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(TimeFormatBox.SelectedItem is ComboBoxItem item)) return;
+            Settings.TimeFormat = (string)item.Tag;
+            App.Downloads.RefreshLiveTile();
         }
 
         void Restart_Click(object sender, RoutedEventArgs e)

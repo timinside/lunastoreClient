@@ -30,6 +30,12 @@ namespace LunaStore.App.Services
             set => Store.Values["last_catalog_check"] = value;
         }
 
+        public static string TimeFormat
+        {
+            get => Store.Values.TryGetValue("time_format", out var value) ? (string)value : "system";
+            set => Store.Values["time_format"] = value;
+        }
+
         public static string Theme
         {
             get => Store.Values.TryGetValue("theme", out var value) ? (string)value : "system";
