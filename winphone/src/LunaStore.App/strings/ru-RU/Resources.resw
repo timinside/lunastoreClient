@@ -206,5 +206,12 @@
   <data name="InstallWrongArchitecture" xml:space="preserve"><value>Установка не удалась: пакет предназначен для другой архитектуры процессора (ARM/x86) и не может быть установлен на этом устройстве.</value></data>
   <data name="X86WarningTitle" xml:space="preserve"><value>Клиент x86</value></data>
   <data name="X86WarningText" xml:space="preserve"><value>Большинство приложений LunaStore рассчитаны на ARM и могут не устанавливаться на устройстве с процессором x86.</value></data>
+  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Проверять уведомления каждые</value></data>
+  <data name="NotificationCheckNever" xml:space="preserve"><value>Никогда</value></data>
+  <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="NotificationReadAction" xml:space="preserve"><value>Прочитано</value></data>
+  <data name="InstallUnsupportedFile" xml:space="preserve"><value>Установка не удалась: этот тип файла нельзя установить на этом устройстве.</value></data>
+  <data name="DevicePortalUrlLabel" xml:space="preserve"><value>URL Device Portal</value></data>
+  <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Пароль Device Portal</value></data>
 </root>
 
