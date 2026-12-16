@@ -216,7 +216,8 @@ namespace LunaStore.App.Services
                     }
 
                     name = string.Join("_", name.Split(Path.GetInvalidFileNameChars()));
-                    var file = await CreateFileAsync(name, countInStorage);
+                    var managed = countInStorage && IsPackageFile(name);
+                    var file = await CreateFileAsync(name, managed);
                     lock (_gate) { _files[appId] = file; }
                     var total = response.Content.Headers.ContentLength ?? -1;
                     using (var source = await response.Content.ReadAsStreamAsync())
@@ -248,7 +249,7 @@ namespace LunaStore.App.Services
                         DistributionId = distributionId,
                         FileName = file.Name,
                         DownloadedAt = DateTimeOffset.UtcNow,
-                        CountInStorage = countInStorage
+                        CountInStorage = managed
                     });
                     await RunOnUi(() =>
                     {
@@ -681,6 +682,23 @@ namespace LunaStore.App.Services
                 {
                     return await ApplicationData.Current.LocalFolder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
                 }
+            }
+        }
+
+        public static bool IsPackageFile(string name)
+        {
+            var ext = System.IO.Path.GetExtension(name ?? string.Empty).ToLowerInvariant();
+            return ext == ".appx" || ext == ".appxbundle" || ext == ".msix" || ext == ".msixbundle";
+        }
+
+        public async Task ShowInFolderAsync(long appId)
+        {
+            var file = await GetDownloadedFileAsync(appId);
+            if (file == null) return;
+            var folder = await file.GetParentAsync();
+            if (folder != null)
+            {
+                await Windows.System.Launcher.LaunchFolderAsync(folder);
             }
         }
 

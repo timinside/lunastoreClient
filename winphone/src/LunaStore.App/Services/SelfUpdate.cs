@@ -32,18 +32,26 @@ namespace LunaStore.App.Services
             var want = arch.Contains("arm") ? "arm" : "x86";
             var assets = release["assets"] as Newtonsoft.Json.Linq.JArray;
             string url = null;
+            string bundleUrl = null;
             if (assets != null)
             {
                 foreach (var a in assets)
                 {
                     var n = (string)a["name"] ?? string.Empty;
-                    if (n.EndsWith(".appx", StringComparison.OrdinalIgnoreCase) && n.ToLowerInvariant().Contains(want))
+                    var lower = n.ToLowerInvariant();
+                    if (lower.EndsWith(".appxbundle"))
+                    {
+                        if (lower.Contains(want)) { url = (string)a["browser_download_url"]; break; }
+                        if (bundleUrl == null) bundleUrl = (string)a["browser_download_url"];
+                    }
+                    else if (lower.EndsWith(".appx") && lower.Contains(want))
                     {
                         url = (string)a["browser_download_url"];
                         break;
                     }
                 }
             }
+            if (string.IsNullOrWhiteSpace(url)) url = bundleUrl;
             if (string.IsNullOrWhiteSpace(url)) url = (string)release["html_url"] ?? "https://github.com/timinside/lunastoreClient/releases/latest";
             return new SelfUpdateInfo(version, url);
         }
@@ -93,7 +101,8 @@ namespace LunaStore.App.Services
                 return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code);
             }
 
-            await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
+            var pkg = await DownloadPackageAsync(url);
+            await Windows.System.Launcher.LaunchFileAsync(pkg);
             return Strings.Get("SelfUpdateReady");
         }
 
@@ -160,7 +169,7 @@ namespace LunaStore.App.Services
             client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/1.0");
             var bytes = await client.GetByteArrayAsync(url);
             var name = Path.GetFileName(new Uri(url).LocalPath);
-            if (string.IsNullOrWhiteSpace(name) || !name.Contains(".")) name = "update.appx";
+            if (string.IsNullOrWhiteSpace(name) || !name.Contains(".")) name = "update.appxbundle";
             var folder = ApplicationData.Current.TemporaryFolder;
             var file = await folder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
             await FileIO.WriteBytesAsync(file, bytes);

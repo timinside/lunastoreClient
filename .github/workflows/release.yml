@@ -49,15 +49,15 @@ jobs:
       - name: Package assets
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/ARM,dist/x86,dist/Dependencies | Out-Null
-          Copy-Item out/ARM/**/*.appx dist/ARM/
-          Copy-Item out/x86/**/*.appx dist/x86/
+          $version = "${{ inputs.version }}".Trim()
+          New-Item -ItemType Directory -Force -Path dist/bundle,dist/Dependencies | Out-Null
+          Get-ChildItem out/ARM -Recurse -Filter *.appx | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
+          Get-ChildItem out/x86 -Recurse -Filter *.appx | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
           Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
-          $arm = Get-ChildItem dist/ARM/*.appx | Select-Object -First 1
-          $x86 = Get-ChildItem dist/x86/*.appx | Select-Object -First 1
-          if (-not $arm -or -not $x86) { throw "appx not found" }
-          Copy-Item $arm.FullName "LunaStore_ARM.appx"
-          Copy-Item $x86.FullName "LunaStore_x86.appx"
+          $makeappx = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe | Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          if (-not $makeappx) { throw "makeappx.exe not found" }
+          & $makeappx bundle /d dist/bundle /p "LunaStore.appxbundle" /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
           Compress-Archive -Path dist/Dependencies/* -DestinationPath dependencies.zip -Force
 
       - name: Create GitHub Release
@@ -71,4 +71,4 @@ jobs:
             --repo "$env:GITHUB_REPOSITORY" `
             --title "$version" `
             --generate-notes `
-            LunaStore_ARM.appx LunaStore_x86.appx dependencies.zip lunastore.cer
+            LunaStore.appxbundle dependencies.zip lunastore.cer

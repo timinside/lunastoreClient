@@ -87,6 +87,7 @@
   <data name="InstallText" xml:space="preserve"><value>Установить</value></data>
   <data name="LaunchText" xml:space="preserve"><value>Запустить</value></data>
   <data name="UninstallText" xml:space="preserve"><value>Удалить</value></data>
+  <data name="ShowInFolderButton.Content" xml:space="preserve"><value>Показать в проводнике</value></data>
   <data name="ClearContentButton.Content" xml:space="preserve"><value>Очистить контент</value></data>
   <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Другой контент разработчика</value></data>
   <data name="ReportButton.Content" xml:space="preserve"><value>Жалоба</value></data>

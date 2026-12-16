@@ -23,6 +23,7 @@ namespace LunaStore.App
         List<V3Distribution> _distributions = new List<V3Distribution>();
         bool _canLaunch;
         bool _hasFile;
+        string _fileName;
         int _rating = 5;
 
         public AppDetailPage()
@@ -88,12 +89,15 @@ namespace LunaStore.App
                 var anyDistribution = _distributions.FirstOrDefault();
                 _record = App.Downloads.GetRecordForApp(id);
                 _hasFile = _record != null && await App.Downloads.HasDownloadedFileAsync(id);
+                _fileName = _record?.FileName ?? string.Empty;
+                var isPackage = Downloads.IsPackageFile(_fileName);
 
                 Compatibility.Text = string.Empty;
                 Compatibility.Visibility = Visibility.Collapsed;
                 Install.Visibility = Visibility.Collapsed;
                 AlreadyDownloaded.Visibility = Visibility.Collapsed;
                 ClearContentButton.Visibility = Visibility.Collapsed;
+                ShowInFolderButton.Visibility = Visibility.Collapsed;
                 _canLaunch = false;
                 _distribution = null;
 
@@ -105,8 +109,16 @@ namespace LunaStore.App
                     {
                         AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
                         AlreadyDownloaded.Visibility = Visibility.Visible;
-                        Install.Content = Strings.Get("InstallText");
-                        Install.Visibility = Visibility.Visible;
+                        if (isPackage)
+                        {
+                            Install.Content = Strings.Get("InstallText");
+                            Install.Visibility = Visibility.Visible;
+                        }
+                        else
+                        {
+                            ShowInFolderButton.Content = Strings.Get("ShowInFolderButton.Content");
+                            ShowInFolderButton.Visibility = Visibility.Visible;
+                        }
                         ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
                         ClearContentButton.Visibility = Visibility.Visible;
                     }
@@ -129,6 +141,8 @@ namespace LunaStore.App
                     {
                         AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
                         AlreadyDownloaded.Visibility = Visibility.Visible;
+                        ShowInFolderButton.Content = Strings.Get("ShowInFolderButton.Content");
+                        ShowInFolderButton.Visibility = Visibility.Visible;
                         ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
                         ClearContentButton.Visibility = Visibility.Visible;
                     }
@@ -137,7 +151,7 @@ namespace LunaStore.App
                         _distribution = anyDistribution;
                         _canLaunch = false;
                         Install.Content = Strings.Get("DownloadOnlyText");
-                        Install.Visibility = Visibility.Visible;
+                        Install.Visibility = _hasFile ? Visibility.Collapsed : Visibility.Visible;
                     }
                 }
 
@@ -190,7 +204,7 @@ namespace LunaStore.App
             if (_hasFile && _canLaunch)
             {
                 var file = await App.Downloads.GetDownloadedFileAsync(_app.Id);
-                if (file != null)
+                if (file != null && Downloads.IsPackageFile(file.Name))
                 {
                     var method = Settings.ForceUpdateMethod;
                     string code = null;
@@ -238,7 +252,7 @@ namespace LunaStore.App
                 var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id, _canLaunch);
                 Status.Text = Strings.Get("SavedText") + " " + file.Path;
                 _hasFile = true;
-                if (_canLaunch)
+                if (_canLaunch && Downloads.IsPackageFile(file.Name))
                 {
                     var method = Settings.ForceUpdateMethod;
                     string code = null;
@@ -295,6 +309,12 @@ namespace LunaStore.App
             _hasFile = false;
             Status.Text = Strings.Get("CacheClearedText");
             await LoadAsync(_app.Id);
+        }
+
+        async void ShowInFolder_Click(object sender, RoutedEventArgs e)
+        {
+            if (_app == null) return;
+            await App.Downloads.ShowInFolderAsync(_app.Id);
         }
 
         void Author_Click(object sender, RoutedEventArgs e)

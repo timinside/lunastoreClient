@@ -96,6 +96,7 @@
   <data name="InstallText" xml:space="preserve"><value>Install</value></data>
   <data name="LaunchText" xml:space="preserve"><value>Launch</value></data>
   <data name="UninstallText" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="ShowInFolderButton.Content" xml:space="preserve"><value>Show in folder</value></data>
   <data name="ClearContentButton.Content" xml:space="preserve"><value>Clear content</value></data>
   <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Other content from developer</value></data>
   <data name="ReportButton.Content" xml:space="preserve"><value>Report</value></data>
