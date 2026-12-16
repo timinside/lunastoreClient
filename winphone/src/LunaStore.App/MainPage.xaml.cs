@@ -137,13 +137,7 @@ namespace LunaStore.App
             Settings.LanguageChosen = true;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = lang;
             App.ApplyApiLanguage();
-            var frame = Window.Current.Content as Frame;
-            NavigationCacheMode = NavigationCacheMode.Disabled;
-            if (frame != null)
-            {
-                frame.Navigate(typeof(MainPage));
-                frame.BackStack.Clear();
-            }
+            Application.Current.Exit();
             return true;
         }
 
@@ -317,13 +311,7 @@ namespace LunaStore.App
             Settings.Language = (string)item.Tag;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Settings.Language ?? string.Empty;
             App.ApplyApiLanguage();
-            var frame = Window.Current.Content as Frame;
-            NavigationCacheMode = NavigationCacheMode.Disabled;
-            if (frame != null)
-            {
-                frame.Navigate(typeof(MainPage));
-                frame.BackStack.Clear();
-            }
+            Application.Current.Exit();
         }
 
         void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
