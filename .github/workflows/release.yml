@@ -53,12 +53,11 @@ jobs:
           Copy-Item out/ARM/**/*.appx dist/ARM/
           Copy-Item out/x86/**/*.appx dist/x86/
           Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
-          $version = "${{ inputs.version }}".Trim()
           $arm = Get-ChildItem dist/ARM/*.appx | Select-Object -First 1
           $x86 = Get-ChildItem dist/x86/*.appx | Select-Object -First 1
           if (-not $arm -or -not $x86) { throw "appx not found" }
-          Copy-Item $arm.FullName "LunaStore_${version}_ARM.appx"
-          Copy-Item $x86.FullName "LunaStore_${version}_x86.appx"
+          Copy-Item $arm.FullName "LunaStore_ARM.appx"
+          Copy-Item $x86.FullName "LunaStore_x86.appx"
           Compress-Archive -Path dist/Dependencies/* -DestinationPath dependencies.zip -Force
 
       - name: Create GitHub Release
@@ -72,4 +71,4 @@ jobs:
             --repo "$env:GITHUB_REPOSITORY" `
             --title "$version" `
             --generate-notes `
-            "LunaStore_${version}_ARM.appx" "LunaStore_${version}_x86.appx" dependencies.zip lunastore.cer
+            LunaStore_ARM.appx LunaStore_x86.appx dependencies.zip lunastore.cer
