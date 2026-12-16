@@ -354,35 +354,34 @@
                 <ScrollViewer>
                     <StackPanel Margin="12,8">
                         <TextBlock x:Uid="LanguageLabel" />
-                        <ComboBox x:Name="LanguageBox" SelectionChanged="LanguageBox_SelectionChanged" />
+                        <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" SelectionChanged="LanguageBox_SelectionChanged" />
                         <TextBlock x:Uid="PlatformLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="PlatformBox" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
-                        <TextBlock x:Uid="ServerLabel" Margin="0,16,0,0" />
-                        <TextBox x:Name="SettingsServerBox" MinWidth="220" Text="api.lunastore.app" />
-                        <TextBlock x:Uid="ThemeLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="ThemeBox" SelectionChanged="ThemeBox_SelectionChanged" />
-                        <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="ProfileDisplayBox" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
-                        <TextBlock x:Uid="TimeFormatLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="TimeFormatBox" SelectionChanged="TimeFormatBox_SelectionChanged" />
-                        <TextBlock x:Uid="RestartHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
-                        <Button x:Uid="RestartButton" Margin="0,8,0,0" Click="Restart_Click" />
-                        <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Toggled="AllowIncompatibleToggle_Toggled" Margin="0,16,0,0" />
+                        <ComboBox x:Name="PlatformBox" HorizontalAlignment="Stretch" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
+                        <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" HorizontalAlignment="Stretch" Toggled="AllowIncompatibleToggle_Toggled" Margin="0,12,0,0" />
                         <TextBlock x:Uid="AllowIncompatibleHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="ServerLabel" Margin="0,16,0,0" />
+                        <TextBox x:Name="SettingsServerBox" HorizontalAlignment="Stretch" MinWidth="220" Text="api.lunastore.app" />
+                        <TextBlock x:Uid="ThemeLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="ThemeBox" HorizontalAlignment="Stretch" SelectionChanged="ThemeBox_SelectionChanged" />
+                        <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="ProfileDisplayBox" HorizontalAlignment="Stretch" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
+                        <TextBlock x:Uid="TimeFormatLabel" Margin="0,16,0,0" />
+                        <ComboBox x:Name="TimeFormatBox" HorizontalAlignment="Stretch" SelectionChanged="TimeFormatBox_SelectionChanged" />
+                        <Button x:Uid="RestartButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="Restart_Click" />
                         <TextBlock x:Uid="StorageLabel" Margin="0,16,0,0" Style="{StaticResource BodyTextBlockStyle}" />
                         <TextBlock x:Name="StorageUsageText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
-                        <Button x:Uid="ClearCacheButton" Margin="0,8,0,0" Click="ClearCache_Click" />
-                        <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" Margin="0,16,0,0" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
+                        <Button x:Uid="ClearCacheButton" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="ClearCache_Click" />
+                        <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" HorizontalAlignment="Stretch" Margin="0,16,0,0" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
                         <TextBlock x:Uid="UpdateCheckIntervalLabel" Margin="0,8,0,0" />
-                        <ComboBox x:Name="UpdateCheckIntervalBox" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
+                        <ComboBox x:Name="UpdateCheckIntervalBox" HorizontalAlignment="Stretch" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
                         <TextBlock x:Uid="NotificationCheckIntervalLabel" Margin="0,8,0,0" />
-                        <ComboBox x:Name="NotificationCheckIntervalBox" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
-                        <Button x:Uid="DocumentationButton" Margin="0,16,0,0" Click="Documentation_Click" />
+                        <ComboBox x:Name="NotificationCheckIntervalBox" HorizontalAlignment="Stretch" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
+                        <Button x:Uid="DocumentationButton" HorizontalAlignment="Stretch" Margin="0,16,0,0" Click="Documentation_Click" />
 
                         <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" Visibility="Collapsed" />
-                        <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
+                        <ComboBox x:Name="InstallMethodBox" HorizontalAlignment="Stretch" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
                         <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="ForceUpdateMethodBox" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
+                        <ComboBox x:Name="ForceUpdateMethodBox" HorizontalAlignment="Stretch" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
                         <TextBlock x:Name="ForceUpdateMethodHintText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
                         <TextBlock x:Uid="AboutText" Margin="0,24,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
                         <TextBlock Text="LunaStore API: v3 (https://api.lunastore.app)" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
