@@ -397,7 +397,7 @@ namespace LunaStore.App
             ForceUpdateMethodBox.Items.Add(Item("3", Strings.Get("InstallMethod3")));
             ForceUpdateMethodBox.Items.Add(Item("2", Strings.Get("InstallMethod2")));
             var forceMethod = Settings.ForceUpdateMethod;
-            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == "2");
+            ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == "3");
             UpdateForceMethodHint();
             _languageReady = true;
         }

@@ -142,10 +142,10 @@
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Отменить</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Удалить из коллекции</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Удалено из коллекции</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>«Установка, если установлен» подходит в большинстве случаев. «Установка через LunaStore» устанавливает через API и может показать, какого пакета не хватает. «Device Portal» и «Расширенный» - для особых случаев.</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>«Обычный (рекомендуется)» устанавливает через приложение и может показать, какого пакета не хватает. «Обычный, с разрешением переустановки» подходит для переустановки. «Device Portal» и «Расширенный» - для особых случаев.</value></data>
   <data name="InstallMethod1" xml:space="preserve"><value>Пересборка с большей версией (CI)</value></data>
-  <data name="InstallMethod2" xml:space="preserve"><value>Установка, если установлен - переустановить</value></data>
-  <data name="InstallMethod3" xml:space="preserve"><value>Установка через LunaStore</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Обычный, с разрешением переустановки</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Обычный (рекомендуется)</value></data>
   <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
   <data name="InstallMethod5" xml:space="preserve"><value>Перепаковка/подпись с новой версией</value></data>
   <data name="InstallMethod6" xml:space="preserve"><value>Расширенный</value></data>

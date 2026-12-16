@@ -152,11 +152,11 @@
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>"Install if present" works for most devices. "Install via LunaStore" installs through the app and can show missing package names. "Device Portal" and "Advanced" are for special cases.</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>"Normal (recommended)" installs through the app and can show missing package names. "Normal, with reinstall allowed" is for reinstalling. "Device Portal" and "Advanced" are for special cases.</value></data>
   <data name="InstallMethod1" xml:space="preserve"><value>Rebuild with higher version (CI)</value></data>
-  <data name="InstallMethod2" xml:space="preserve"><value>Install if present - reinstall</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Normal, with reinstall allowed</value></data>
   <data name="InstallMethod2Desc" xml:space="preserve"><value>Best choice for most phones. Downloads the package and installs it the normal way.</value></data>
-  <data name="InstallMethod3" xml:space="preserve"><value>Install via LunaStore</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Normal (recommended)</value></data>
   <data name="InstallMethod3Desc" xml:space="preserve"><value>Downloads the package and installs it inside the app. If a required package is missing, the app shows which one is not installed.</value></data>
   <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
   <data name="InstallMethod4Desc" xml:space="preserve"><value>For devices with Device Portal enabled. Use only if you know your Device Portal setup.</value></data>

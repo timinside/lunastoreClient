@@ -80,7 +80,7 @@ namespace LunaStore.App.Services
 
         public static string ForceUpdateMethod
         {
-            get => Store.Values.TryGetValue("force_update_method", out var value) ? (string)value : "2";
+            get => Store.Values.TryGetValue("force_update_method", out var value) ? (string)value : "3";
             set => Store.Values["force_update_method"] = value;
         }
 
