@@ -169,6 +169,21 @@ namespace LunaStore.App.Services
         public DownloadManager()
         {
             _records = Load();
+            Active.CollectionChanged += (s, e) => RefreshLiveTile();
+        }
+
+        public void RefreshLiveTile()
+        {
+            try
+            {
+                var active = Active.ToList();
+                var current = active.FirstOrDefault(x => x.IsDownloading) ?? active.FirstOrDefault();
+                var waiting = current == null ? 0 : Math.Max(0, active.Count - 1);
+                Tiles.Refresh(active.Count > 0, current == null ? null : current.Title, waiting);
+            }
+            catch
+            {
+            }
         }
 
         public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId, bool countInStorage)
@@ -372,9 +387,12 @@ namespace LunaStore.App.Services
                     Updates.Add(item);
                 }
             });
+            var checkTime = DateTimeOffset.Now;
+            Settings.LastCatalogCheck = checkTime.ToString("o");
+            Tiles.RememberCheck(found.Count, found.Select(x => x.Title).Where(x => !string.IsNullOrWhiteSpace(x)).Take(2).ToList(), checkTime);
+            RefreshLiveTile();
             if (found.Any(x => x.AppId >= 0))
             {
-                Tiles.Update(Strings.Get("TileUpdatesAvailable"));
                 Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count(x => x.AppId >= 0).ToString());
             }
         }
@@ -586,6 +604,7 @@ namespace LunaStore.App.Services
                 r.Installed = true;
                 Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
             }
+            RefreshLiveTile();
         }
 
         static List<DownloadRecord> Load()

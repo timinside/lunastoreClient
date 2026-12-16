@@ -94,6 +94,7 @@ namespace LunaStore.App
                     return;
                 }
                 SplashStatusText.Text = Strings.Get("LoadingText");
+                Tiles.RestoreLastCheck();
                 SetupLanguages();
                 await LoadPlatformsAsync();
                 await LoadCategoriesAsync();
@@ -103,6 +104,7 @@ namespace LunaStore.App
                     _ = RunUpdateCheckAsync();
                 }
                 ScheduleUpdateCheck();
+                App.Downloads.RefreshLiveTile();
                 _startupReady = true;
                 SplashOverlay.Visibility = Visibility.Collapsed;
             }
@@ -500,6 +502,10 @@ namespace LunaStore.App
                 LocalizeApps(items);
                 CatalogList.ItemsSource = items;
                 ShowEmpty(CatalogEmpty, items.Count == 0, Strings.Get("CatalogEmpty.Text"));
+                Settings.LastCatalogCheck = DateTimeOffset.Now.ToString("o");
+                Tiles.RememberCatalogChecked(DateTimeOffset.Now);
+                Tiles.SetCatalog(items.Select(x => new AppTileItem { Title = x.Title, Version = x.Version }).ToList());
+                App.Downloads.RefreshLiveTile();
             }
             catch (Exception ex)
             {

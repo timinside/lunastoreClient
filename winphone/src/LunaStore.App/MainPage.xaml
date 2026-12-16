@@ -553,11 +553,11 @@
                 <Button x:Name="HealthCheckRunButton" x:Uid="HealthRetryButton" Margin="0,20,0,0" HorizontalAlignment="Center" Click="HealthCheckRun_Click" />
             </StackPanel>
         </Grid>
-        <Grid x:Name="SplashOverlay" Grid.RowSpan="2" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Visibility="Visible">
+        <Grid x:Name="SplashOverlay" Grid.RowSpan="2" Background="#4A4A9A" Visibility="Visible">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Image Width="96" Height="96" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" />
-                <ProgressRing IsActive="True" Width="48" Height="48" Margin="0,24,0,0" />
-                <TextBlock x:Name="SplashStatusText" Margin="0,12,0,0" Foreground="{ThemeResource MutedBrush}" HorizontalAlignment="Center" TextAlignment="Center" />
+                <ProgressRing IsActive="True" Width="48" Height="48" Margin="0,24,0,0" Foreground="White" />
+                <TextBlock x:Name="SplashStatusText" Margin="0,12,0,0" Foreground="#CCFFFFFF" HorizontalAlignment="Center" TextAlignment="Center" />
             </StackPanel>
         </Grid>
     </Grid>

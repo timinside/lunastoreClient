@@ -24,6 +24,12 @@ namespace LunaStore.App.Services
             set => Store.Values["language_chosen"] = value;
         }
 
+        public static string LastCatalogCheck
+        {
+            get => Store.Values.TryGetValue("last_catalog_check", out var value) ? (string)value : string.Empty;
+            set => Store.Values["last_catalog_check"] = value;
+        }
+
         public static string Theme
         {
             get => Store.Values.TryGetValue("theme", out var value) ? (string)value : "system";
