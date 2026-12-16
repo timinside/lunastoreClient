@@ -46,30 +46,22 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/ARM,dist/x86,dist/Dependencies | Out-Null
-          Copy-Item out/ARM/**/*.appx dist/ARM/
-          Copy-Item out/x86/**/*.appx dist/x86/
-          Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
-          Copy-Item LunaStore.cer dist/
-          New-Item -ItemType Directory -Force -Path dist_arm,dist_x86 | Out-Null
-          Copy-Item dist/ARM/* dist_arm/
-          Copy-Item dist/Dependencies dist_arm/Dependencies -Recurse -Force
-          Copy-Item dist/LunaStore.cer dist_arm/
-          Copy-Item dist/x86/* dist_x86/
-          Copy-Item dist/Dependencies dist_x86/Dependencies -Recurse -Force
-          Copy-Item dist/LunaStore.cer dist_x86/
+          New-Item -ItemType Directory -Force -Path dist/bundle,dist/archive/Dependencies | Out-Null
+          Get-ChildItem out/ARM -Recurse -Filter *.appx | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
+          Get-ChildItem out/x86 -Recurse -Filter *.appx | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
+          Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/archive/Dependencies -Recurse -Force }
+          Copy-Item "$env:GITHUB_WORKSPACE\LunaStore.cer" dist/archive/
+          $makeappx = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe | Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          if (-not $makeappx) { throw "makeappx.exe not found" }
+          & $makeappx bundle /d dist/bundle /p dist/LunaStore.appxbundle /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LunaStore-ARM
-          path: dist_arm
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LunaStore-x86
-          path: dist_x86
+          name: LunaStore-appxbundle
+          path: dist/LunaStore.appxbundle
 
       - uses: actions/upload-artifact@v4
         with:
           name: LunaStore-archive
-          path: dist
+          path: dist/archive
