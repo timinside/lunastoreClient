@@ -38,7 +38,7 @@
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="CategoryAppTemplate">
-            <Grid Style="{StaticResource CardStyle}" Width="152" MinHeight="180">
+            <Grid Style="{StaticResource CardStyle}" MinHeight="180" HorizontalAlignment="Stretch">
                 <StackPanel>
                     <Image Width="64" Height="64" Source="{Binding IconUrl}" Stretch="Uniform" HorizontalAlignment="Center" />
                     <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxLines="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
@@ -465,10 +465,10 @@
                 </Button>
                 <TextBlock Grid.Column="1" x:Name="CategoryTitleText" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
             </Grid>
-            <ListView Grid.Row="1" x:Name="CategoryAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource CategoryAppTemplate}" SelectionMode="None">
+            <ListView Grid.Row="1" x:Name="CategoryAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource CategoryAppTemplate}" SelectionMode="None" Padding="4,0,4,0" SizeChanged="CategoryAppsList_SizeChanged">
                 <ListView.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <ItemsWrapGrid Orientation="Horizontal" ItemWidth="170" ItemHeight="220" />
+                        <ItemsWrapGrid x:Name="CategoryAppsPanel" Orientation="Horizontal" ItemHeight="220" />
                     </ItemsPanelTemplate>
                 </ListView.ItemsPanel>
                 <ListView.ItemContainerStyle>

@@ -468,6 +468,7 @@ namespace LunaStore.App
                 var items = Visible(page.Results);
                 LocalizeApps(items);
                 CategoryAppsList.ItemsSource = items;
+                UpdateCategoryItemWidth();
             }
             catch (Exception ex)
             {
@@ -478,6 +479,19 @@ namespace LunaStore.App
         void CategoryClose_Click(object sender, RoutedEventArgs e)
         {
             CategoryOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        void CategoryAppsList_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            UpdateCategoryItemWidth();
+        }
+
+        void UpdateCategoryItemWidth()
+        {
+            var panel = CategoryAppsList.ItemsPanelRoot as ItemsWrapGrid;
+            if (panel == null) return;
+            var w = CategoryAppsList.ActualWidth - CategoryAppsList.Padding.Left - CategoryAppsList.Padding.Right;
+            if (w > 0) panel.ItemWidth = Math.Floor(w / 2);
         }
 
         void SearchInput_TextChanged(object sender, TextChangedEventArgs e)
