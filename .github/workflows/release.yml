@@ -72,3 +72,17 @@ jobs:
             --title "$version" `
             --generate-notes `
             LunaStore.appxbundle dependencies.zip lunastore.cer
+          $body = gh release view "$version" --repo "$env:GITHUB_REPOSITORY" --json body -q .body
+          $footer = @"
+
+          ---
+          ## Install (Windows 10 Mobile)
+          **Current LunaStore version:** $version
+
+          1. Download `lunastore.cer`, `dependencies.zip`, and `LunaStore.appxbundle`.
+          2. Install `lunastore.cer` (Local Machine > Trusted People).
+          3. Extract `dependencies.zip` and install the dependency packages for your device architecture (ARM or x86).
+          4. Install `LunaStore.appxbundle`.
+          "@
+          Set-Content -Path notes.md -Value ($body + $footer) -Encoding UTF8
+          gh release edit "$version" --repo "$env:GITHUB_REPOSITORY" --notes-file notes.md
