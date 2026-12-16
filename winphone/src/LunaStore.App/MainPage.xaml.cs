@@ -36,7 +36,7 @@ namespace LunaStore.App
         public MainPage()
         {
             InitializeComponent();
-            VersionText.Text = "v0.8 Beta";
+            VersionText.Text = "v1.0";
             UpdateHeaderUser(null, null);
             SizeChanged += MainPage_SizeChanged;
             _downloadsTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };

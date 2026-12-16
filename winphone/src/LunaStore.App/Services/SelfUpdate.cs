@@ -19,7 +19,7 @@ namespace LunaStore.App.Services
         public static async Task<SelfUpdateInfo> CheckAsync()
         {
             var client = new System.Net.Http.HttpClient();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/0.8");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/1.0");
             var json = await client.GetStringAsync("https://api.github.com/repos/timinside/lunastoreClient/releases/latest");
             var release = Newtonsoft.Json.Linq.JObject.Parse(json);
             var name = (string)release["name"] ?? string.Empty;
@@ -97,7 +97,7 @@ namespace LunaStore.App.Services
         static async Task<StorageFile> DownloadPackageAsync(string url)
         {
             var client = new System.Net.Http.HttpClient();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/0.8");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/1.0");
             var bytes = await client.GetByteArrayAsync(url);
             var name = Path.GetFileName(new Uri(url).LocalPath);
             if (string.IsNullOrWhiteSpace(name) || !name.Contains(".")) name = "update.appx";

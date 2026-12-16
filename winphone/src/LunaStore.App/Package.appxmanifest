@@ -3,7 +3,7 @@
          xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          IgnorableNamespaces="uap mp">
-  <Identity Name="LunaStore" Publisher="CN=LunaStore" Version="0.8.0.0" />
+  <Identity Name="LunaStore" Publisher="CN=LunaStore" Version="1.0.0.0" />
   <mp:PhoneIdentity PhoneProductId="8a1c8e0a-5c3e-4e0e-9a4c-1f5d2b7f6a10" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
     <DisplayName>LunaStore</DisplayName>
