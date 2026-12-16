@@ -1,0 +1,71 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (tag and release name, e.g. 1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        shell: pwsh
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/$env:GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin $env:GITHUB_REF_NAME
+          git checkout FETCH_HEAD
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Test
+        run: dotnet test winphone/LunaStore.WinPhone.sln -c Release
+
+      - name: Create signing certificate
+        shell: pwsh
+        run: |
+          $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=LunaStore" -KeyUsage DigitalSignature -FriendlyName "LunaStore" -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $password = ConvertTo-SecureString -String "lunastore" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\LunaStore.pfx" -Password $password | Out-Null
+          Export-Certificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\lunastore.cer" | Out-Null
+
+      - name: Build ARM
+        shell: pwsh
+        run: |
+          msbuild winphone/src/LunaStore.App/LunaStore.App.csproj /restore /p:Configuration=Release /p:Platform=ARM /p:AppxPackageSigningEnabled=true /p:PackageCertificateKeyFile="$env:GITHUB_WORKSPACE\LunaStore.pfx" /p:PackageCertificatePassword=lunastore /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$env:GITHUB_WORKSPACE\out\ARM\"
+
+      - name: Build x86
+        shell: pwsh
+        run: |
+          msbuild winphone/src/LunaStore.App/LunaStore.App.csproj /p:Configuration=Release /p:Platform=x86 /p:AppxPackageSigningEnabled=true /p:PackageCertificateKeyFile="$env:GITHUB_WORKSPACE\LunaStore.pfx" /p:PackageCertificatePassword=lunastore /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageDir="$env:GITHUB_WORKSPACE\out\x86\"
+
+      - name: Package assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/ARM,dist/x86,dist/Dependencies | Out-Null
+          Copy-Item out/ARM/**/*.appx dist/ARM/
+          Copy-Item out/x86/**/*.appx dist/x86/
+          Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
+          Compress-Archive -Path dist/ARM/* -DestinationPath arm.zip -Force
+          Compress-Archive -Path dist/x86/* -DestinationPath x86.zip -Force
+          Compress-Archive -Path dist/Dependencies/* -DestinationPath dependencies.zip -Force
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = "${{ inputs.version }}".Trim()
+          if ([string]::IsNullOrWhiteSpace($version)) { throw "version is required" }
+          gh release create "$version" `
+            --repo "$env:GITHUB_REPOSITORY" `
+            --title "$version" `
+            --generate-notes `
+            arm.zip x86.zip dependencies.zip lunastore.cer
