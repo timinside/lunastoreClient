@@ -1358,6 +1358,23 @@ namespace LunaStore.App
             RefreshDownloads();
         }
 
+        void DownloadsList_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var row = e.ClickedItem as PendingRow;
+            if (row == null || row.AppId <= 0) return;
+            DownloadsOverlay.Visibility = Visibility.Collapsed;
+            _downloadsTimer?.Stop();
+            Frame.Navigate(typeof(AppDetailPage), row.AppId);
+        }
+
+        void DismissDownloadItem_Click(object sender, RoutedEventArgs e)
+        {
+            var row = (sender as FrameworkElement)?.Tag as PendingRow;
+            if (row == null) return;
+            App.Downloads.Dismiss(row.AppId);
+            RefreshDownloads();
+        }
+
         async void Update_Click(object sender, RoutedEventArgs e)
         {
             var tag = (sender as FrameworkElement)?.Tag;
@@ -1419,7 +1436,7 @@ namespace LunaStore.App
                 catch (Exception ex)
                 {
                     RecordDebug("update-launch", ex);
-                    await App.Downloads.EndInstallAsync(update.AppId, false, ex.Message);
+                    App.Downloads.FailInstall(update.AppId, update.Title, update.IconUrl, update.NewVersion, ex.Message);
                 }
             }
             catch (Exception ex)
@@ -1503,7 +1520,9 @@ namespace LunaStore.App
                     IsPending = item.IsPending,
                     IsDownloading = item.IsDownloading,
                     IsInstalling = item.IsInstalling,
+                    IsError = item.IsError,
                     CanCancel = item.CanCancel,
+                    CanDismiss = item.CanDismiss,
                     CanUpdate = false,
                     ActionLabel = string.Empty,
                     Tag = item
@@ -1567,13 +1586,16 @@ namespace LunaStore.App
             public bool IsPending { get; set; }
             public bool IsDownloading { get; set; }
             public bool IsInstalling { get; set; }
+            public bool IsError { get; set; }
             public bool CanCancel { get; set; }
+            public bool CanDismiss { get; set; }
             public bool CanUpdate { get; set; }
             public string ActionLabel { get; set; }
             public object Tag { get; set; }
             public UpdateItem Update { get; set; }
             public Windows.UI.Xaml.Visibility RingVisibility => (IsPending || IsDownloading) ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
             public Windows.UI.Xaml.Visibility CancelVisibility => CanCancel ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
+            public Windows.UI.Xaml.Visibility DismissVisibility => CanDismiss ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
             public Windows.UI.Xaml.Visibility UpdateVisibility => CanUpdate ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
         }
 

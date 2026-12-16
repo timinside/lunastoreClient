@@ -472,7 +472,7 @@
                 <Button Grid.Column="1" x:Name="DownloadsActionButton" Click="DownloadsAction_Click" />
             </Grid>
             <Grid Grid.Row="2">
-                <ListView x:Name="DownloadsList" SelectionMode="None" IsItemClickEnabled="False">
+                <ListView x:Name="DownloadsList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="DownloadsList_ItemClick">
                     <ListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem">
                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -498,6 +498,9 @@
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                     <Button Visibility="{Binding CancelVisibility}" Tag="{Binding}" Click="CancelDownloadItem_Click" Background="Transparent" BorderThickness="0">
                                         <SymbolIcon Symbol="Cancel" />
+                                    </Button>
+                                    <Button Visibility="{Binding DismissVisibility}" Tag="{Binding}" Click="DismissDownloadItem_Click" Background="Transparent" BorderThickness="0">
+                                        <SymbolIcon Symbol="Clear" />
                                     </Button>
                                     <Button Visibility="{Binding UpdateVisibility}" Tag="{Binding}" Click="Update_Click" Content="{Binding ActionLabel}" />
                                 </StackPanel>

@@ -85,8 +85,10 @@ namespace LunaStore.App
                 var compatible = _app.Platforms.Any(p => p.Code == PhonePlatform);
                 var distributions = await App.Client.GetAppDistributionsAsync(id, 100);
                 _distributions = distributions.Results == null ? new List<V3Distribution>() : distributions.Results.Where(d => d.HasDownload).ToList();
-                var compatibleDistribution = _distributions.FirstOrDefault(d => d.Platform != null && d.Platform.Code == PhonePlatform);
-                var anyDistribution = _distributions.FirstOrDefault();
+                var arch = Windows.ApplicationModel.Package.Current.Id.Architecture.ToString().ToLowerInvariant();
+                var want = arch.Contains("arm") ? "arm" : "x86";
+                var compatibleDistribution = _distributions.FirstOrDefault(d => d.Platform != null && d.Platform.Code == PhonePlatform && DownloadManager.MatchesArch(d, want)) ?? _distributions.FirstOrDefault(d => d.Platform != null && d.Platform.Code == PhonePlatform);
+                var anyDistribution = _distributions.FirstOrDefault(d => DownloadManager.MatchesArch(d, want)) ?? _distributions.FirstOrDefault();
                 _record = App.Downloads.GetRecordForApp(id);
                 _hasFile = _record != null && await App.Downloads.HasDownloadedFileAsync(id);
                 _fileName = _record?.FileName ?? string.Empty;
@@ -168,9 +170,11 @@ namespace LunaStore.App
 
         async Task<V3Distribution> PickDistributionAsync(bool compatibleOnly)
         {
-            var list = compatibleOnly
-                ? _distributions.Where(d => d.Platform != null && d.Platform.Code == PhonePlatform).ToList()
-                : _distributions.ToList();
+            var arch = Windows.ApplicationModel.Package.Current.Id.Architecture.ToString().ToLowerInvariant();
+            var want = arch.Contains("arm") ? "arm" : "x86";
+            var list = (compatibleOnly
+                ? _distributions.Where(d => d.Platform != null && d.Platform.Code == PhonePlatform)
+                : _distributions).OrderByDescending(d => DownloadManager.MatchesArch(d, want)).ToList();
             if (list.Count == 0) return null;
 
             var lv = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 320 };
@@ -233,7 +237,7 @@ namespace LunaStore.App
                     catch (Exception ex)
                     {
                         Status.Text = ex.Message;
-                        await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
+                        App.Downloads.FailInstall(_app.Id, _app.Title, _app.IconUrl, _record?.Version ?? _app.Version, ex.Message);
                     }
                     return;
                 }
@@ -281,7 +285,7 @@ namespace LunaStore.App
                     catch (Exception ex)
                     {
                         Status.Text = ex.Message;
-                        await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
+                        App.Downloads.FailInstall(_app.Id, _app.Title, _app.IconUrl, _distribution?.Version ?? _app.Version, ex.Message);
                     }
                 }
                 await LoadAsync(_app.Id);

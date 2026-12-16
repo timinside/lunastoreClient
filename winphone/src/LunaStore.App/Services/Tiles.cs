@@ -92,7 +92,16 @@ namespace LunaStore.App.Services
                     var exp = DateTimeOffset.Now.AddMinutes(30);
                     cards.Add(BuildCard(queueTitleLine(queueTitle, queueWaiting, lang), queueStatusLine(queueWaiting, lang), lang, exp));
                 }
-
+                if (catalogItems != null && cards.Count < 5)
+                {
+                    var list = catalogItems.Where(x => x != null && !string.IsNullOrWhiteSpace(x.Title)).ToList();
+                    for (var i = 0; cards.Count < 5 && i < 3; i++)
+                    {
+                        var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
+                        var line2 = lang ? "Open LunaStore" : "Открой LunaStore";
+                        cards.Add(BuildCard(line1, line2, lang, DateTimeOffset.Now.AddHours(12)));
+                    }
+                }
 
                 foreach (var xml in cards.Take(5))
                 {
@@ -127,7 +136,7 @@ namespace LunaStore.App.Services
             }
         }
 
-                static string BuildUpdatesCard(int updatesCount, IReadOnlyList<string> updateNames, DateTimeOffset? lastCheck, bool en)
+                        static string BuildUpdatesCard(int updatesCount, IReadOnlyList<string> updateNames, DateTimeOffset? lastCheck, bool en)
         {
             string line1;
             string line2;
@@ -156,6 +165,29 @@ namespace LunaStore.App.Services
         }
 
         static string PickHeading(bool en, int index, int catalogCount, DateTimeOffset? lastCheck, int updatesCount)
+        {
+            var pool = en
+                ? new[]
+                {
+                    "your phone still has power =3",
+                    catalogCount > 0 ? ("In catalog now: " + catalogCount + " apps") : "LunaStore is here =3",
+                    lastCheck.HasValue ? ("Last check: " + FormatTime(lastCheck.Value)) : "the store is still with you =3",
+                    updatesCount > 0 ? ("Updates waiting: " + updatesCount) : "everything is up to date",
+                    "your phone is not trash =1",
+                    "boring collection? fix it =1"
+                }
+                : new[]
+                {
+                    "твой телефон ещё жив =3",
+                    catalogCount > 0 ? ("Сейчас в каталоге: " + catalogCount) : "LunaStore на связи =3",
+                    lastCheck.HasValue ? ("Проверка: " + FormatTime(lastCheck.Value)) : "магазин всё ещё с тобой =3",
+                    updatesCount > 0 ? ("Ждут обновления: " + updatesCount) : "всё актуально =3",
+                    "твой телефон - не мусорка =1",
+                    "скучная коллекция? исправь =1"
+                };
+            return pool[Math.Abs(index) % pool.Length];
+        }
+static string PickHeading(bool en, int index, int catalogCount, DateTimeOffset? lastCheck, int updatesCount)
         {
             var pool = en
                 ? new[]

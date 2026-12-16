@@ -19,6 +19,7 @@ namespace LunaStore.App.Services
         string _status;
         bool _isActive;
         bool _isInstalling;
+        bool _isError;
         long _bytesReceived;
         long _totalBytes;
 
@@ -86,9 +87,21 @@ namespace LunaStore.App.Services
                 Changed(nameof(IsDownloading));
             }
         }
+        public bool IsError
+        {
+            get => _isError;
+            set
+            {
+                _isError = value;
+                Changed(nameof(IsError));
+                Changed(nameof(StatusLine));
+                Changed(nameof(CanDismiss));
+            }
+        }
         public bool IsPending => IsActive && !IsInstalling && Progress <= 0;
         public bool IsDownloading => IsActive && !IsInstalling && Progress > 0;
         public bool CanCancel => IsActive && !IsInstalling;
+        public bool CanDismiss => IsError && !IsActive && !IsInstalling;
         public Windows.UI.Xaml.Visibility RingVisibility => (IsPending || IsDownloading) ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
         public Windows.UI.Xaml.Visibility ProgressRingVisibility => IsDownloading ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
         public string ProgressText => IsActive ? ((int)(Progress * 100)) + "%" : Status;
@@ -96,6 +109,7 @@ namespace LunaStore.App.Services
         {
             get
             {
+                if (IsError) return Status ?? string.Empty;
                 if (IsInstalling) return TotalBytes > 0 ? FormatSize(TotalBytes) + " \u2022 " + Strings.Get("InstallingText") : Strings.Get("InstallingText");
                 if (IsDownloading)
                 {
@@ -103,7 +117,7 @@ namespace LunaStore.App.Services
                     if (TotalBytes > 0) return percent + "% of " + FormatSize(TotalBytes);
                     return percent + "%";
                 }
-                if (IsPending) return (TotalBytes > 0 ? FormatSize(TotalBytes) + " вЂў " : string.Empty) + Strings.Get("PendingText");
+                if (IsPending) return (TotalBytes > 0 ? FormatSize(TotalBytes) + " \u2022 " : string.Empty) + Strings.Get("PendingText");
                 return Status ?? string.Empty;
             }
         }
@@ -177,7 +191,7 @@ namespace LunaStore.App.Services
         {
             try
             {
-                var active = Active.ToList();
+                var active = Active.Where(x => x.IsActive || x.IsInstalling).ToList();
                 var current = active.FirstOrDefault(x => x.IsDownloading) ?? active.FirstOrDefault();
                 var waiting = current == null ? 0 : Math.Max(0, active.Count - 1);
                 Tiles.Refresh(active.Count > 0, current == null ? null : current.Title, waiting);
@@ -201,7 +215,7 @@ namespace LunaStore.App.Services
             };
             var cts = new System.Threading.CancellationTokenSource();
             lock (_gate) { _cancel[appId] = cts; }
-            await RunOnUi(() => Active.Insert(0, item));
+            await RunOnUi(() => { ClearError(appId); Active.Insert(0, item); });
             Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " " + title);
             try
             {
@@ -267,8 +281,8 @@ namespace LunaStore.App.Services
                 await RunOnUi(() =>
                 {
                     item.IsActive = false;
+                    item.IsError = true;
                     item.Status = ex.Message;
-                    Active.Remove(item);
                 });
                 throw;
             }
@@ -319,10 +333,13 @@ namespace LunaStore.App.Services
                 try
                 {
                     var distributions = await App.Client.GetAppDistributionsAsync(record.AppId, 100);
-                    var latest = distributions.Results
-                        .Where(d => d.HasDownload)
+                    var candidates = distributions.Results.Where(d => d.HasDownload).ToList();
+                    var arch = Windows.ApplicationModel.Package.Current.Id.Architecture.ToString().ToLowerInvariant();
+                    var want = arch.Contains("arm") ? "arm" : "x86";
+                    var latest = candidates
+                        .Where(d => MatchesArch(d, want))
                         .OrderByDescending(d => d.Id)
-                        .FirstOrDefault();
+                        .FirstOrDefault() ?? candidates.OrderByDescending(d => d.Id).FirstOrDefault();
                     if (latest == null || latest.Id == record.DistributionId)
                     {
                         continue;
@@ -609,6 +626,7 @@ namespace LunaStore.App.Services
 
         public void BeginInstall(long appId, string title, string iconUrl, string version)
         {
+            ClearError(appId);
             var item = Active.FirstOrDefault(x => x.AppId == appId && x.IsActive);
             if (item == null)
             {
@@ -623,6 +641,7 @@ namespace LunaStore.App.Services
                 };
                 Active.Insert(0, item);
             }
+            item.IsError = false;
             item.IsInstalling = true;
         }
 
@@ -639,6 +658,35 @@ namespace LunaStore.App.Services
             if (!installed) return;
             MarkInstalled(appId);
             if (Settings.AutoClearCache) await RemoveRecordForAppAsync(appId);
+        }
+
+        public void FailInstall(long appId, string title, string iconUrl, string version, string error)
+        {
+            ClearError(appId);
+            var item = Active.FirstOrDefault(x => x.AppId == appId && (x.IsInstalling || x.IsActive));
+            if (item == null)
+            {
+                item = new DownloadItem { AppId = appId, Title = title, IconUrl = iconUrl, Version = version };
+                Active.Insert(0, item);
+            }
+            item.IsInstalling = false;
+            item.IsActive = false;
+            item.IsError = true;
+            item.Status = error ?? string.Empty;
+        }
+
+        public void Dismiss(long appId)
+        {
+            var item = Active.FirstOrDefault(x => x.AppId == appId && x.IsError);
+            if (item != null) Active.Remove(item);
+        }
+
+        void ClearError(long appId)
+        {
+            foreach (var item in Active.Where(x => x.AppId == appId && x.IsError).ToList())
+            {
+                Active.Remove(item);
+            }
         }
 
         static List<DownloadRecord> Load()
@@ -689,6 +737,17 @@ namespace LunaStore.App.Services
         {
             var ext = System.IO.Path.GetExtension(name ?? string.Empty).ToLowerInvariant();
             return ext == ".appx" || ext == ".appxbundle" || ext == ".msix" || ext == ".msixbundle";
+        }
+
+        public static bool MatchesArch(LunaStore.Core.Models.V3Distribution d, string want)
+        {
+            var hay = ((d == null ? string.Empty : d.Version) ?? string.Empty) + " " + ((d == null ? string.Empty : d.DownloadUrl) ?? string.Empty);
+            hay = hay.ToLowerInvariant();
+            var hasArm = hay.Contains("arm");
+            var hasX86 = hay.Contains("x86") || hay.Contains("x64") || hay.Contains("amd64");
+            if (!hasArm && !hasX86) return true;
+            if (want == "arm") return hasArm;
+            return hasX86 && !hasArm;
         }
 
         public async Task ShowInFolderAsync(long appId)
