@@ -13,29 +13,58 @@ using Windows.Security.Cryptography.Certificates;
 
 namespace LunaStore.App.Services
 {
-    sealed class SelfUpdateInfo
-    {
-        public string Version { get; set; }
-        public string Url { get; set; }
-        public string Name { get; set; }
-    }
-
-    static class SelfUpdate
+    public static class SelfUpdate
     {
         public const long AppId = 958;
-
         public static async Task<SelfUpdateInfo> CheckAsync()
         {
-            var dists = await App.Client.GetAppDistributionsAsync(AppId, 100);
-            var dist = dists.Results.Where(d => d.HasDownload).OrderByDescending(d => d.Id).FirstOrDefault();
-            if (dist == null) return null;
+            var client = new System.Net.Http.HttpClient();
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/0.8");
+            var json = await client.GetStringAsync("https://api.github.com/repos/timinside/lunastoreClient/releases/tags/win10m-latest");
+            var release = Newtonsoft.Json.Linq.JObject.Parse(json);
+            var name = (string)release["name"] ?? string.Empty;
+            var m = Regex.Match(name, @"(\d+\.\d+\.\d+(?:\.\d+)?)");
+            var version = m.Success ? m.Groups[1].Value : string.Empty;
+            if (string.IsNullOrWhiteSpace(version)) return null;
+
             var current = Package.Current.Id.Version;
-            var cur = current.Major + "." + current.Minor + "." + current.Build;
-            var ver = (dist.Version ?? string.Empty).Trim().TrimStart('v', 'V');
-            if (ver.Length > 0 && string.Equals(ver, cur, StringComparison.OrdinalIgnoreCase)) return null;
-            var url = dist.DownloadUrl;
-            if (string.IsNullOrWhiteSpace(url)) url = "https://lunastore.app/app.php?id=" + AppId;
-            return new SelfUpdateInfo { Version = ver.Length > 0 ? ver : dist.Id.ToString(), Url = url, Name = "LunaStore" };
+            var currentVersion = current.Major + "." + current.Minor + "." + current.Build + "." + current.Revision;
+            if (!IsNewer(version, currentVersion)) return null;
+
+            var arch = Package.Current.Id.Architecture.ToString().ToLowerInvariant();
+            var want = arch.Contains("arm") ? "LunaStore-ARM.appx" : "LunaStore-x86.appx";
+            var assets = release["assets"] as Newtonsoft.Json.Linq.JArray;
+            string url = null;
+            if (assets != null)
+            {
+                foreach (var a in assets)
+                {
+                    var n = (string)a["name"] ?? string.Empty;
+                    if (string.Equals(n, want, StringComparison.OrdinalIgnoreCase))
+                    {
+                        url = (string)a["browser_download_url"];
+                        break;
+                    }
+                }
+            }
+            if (string.IsNullOrWhiteSpace(url)) url = "https://github.com/timinside/lunastoreClient/releases/tag/win10m-latest";
+            return new SelfUpdateInfo(version, url);
+        }
+
+        static bool IsNewer(string remote, string local)
+        {
+            Version rv;
+            Version lv;
+            if (!Version.TryParse(Normalize(remote), out rv)) return false;
+            if (!Version.TryParse(Normalize(local), out lv)) return !string.Equals(remote, local, StringComparison.OrdinalIgnoreCase);
+            return rv > lv;
+        }
+
+        static string Normalize(string v)
+        {
+            var parts = (v ?? string.Empty).Trim().Split('.');
+            if (parts.Length == 3) return v + ".0";
+            return v;
         }
 
         public static async Task<string> DownloadAndInstallAsync(string url, string method, string code, Action<string> status)
@@ -67,6 +96,7 @@ namespace LunaStore.App.Services
         static async Task<StorageFile> DownloadPackageAsync(string url)
         {
             var client = new System.Net.Http.HttpClient();
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/0.8");
             var bytes = await client.GetByteArrayAsync(url);
             var name = Path.GetFileName(new Uri(url).LocalPath);
             if (string.IsNullOrWhiteSpace(name) || !name.Contains(".")) name = "update.appx";
@@ -107,24 +137,17 @@ namespace LunaStore.App.Services
             if (text.Length == 0 && extended != null) text = extended.Message;
             return text.Length > 0 ? text : "Install failed.";
         }
-        static async Task InstallByDevicePortalAsync(StorageFile file, string code)
+    }
+
+    public sealed class SelfUpdateInfo
+    {
+        public SelfUpdateInfo(string version, string url)
         {
-            var filter = new HttpBaseProtocolFilter();
-            filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.Expired);
-            filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.Untrusted);
-            filter.IgnorableServerCertificateErrors.Add(ChainValidationResult.InvalidName);
-            var client = new HttpClient(filter);
-            var token = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes((code ?? string.Empty) + ":" + (code ?? string.Empty)));
-            client.DefaultRequestHeaders.Authorization = new Windows.Web.Http.Headers.HttpCredentialsHeaderValue("Basic", token);
-            var content = new HttpMultipartFormDataContent();
-            var stream = await file.OpenReadAsync();
-            content.Add(new HttpStreamContent(stream), "package", file.Name);
-            var response = await client.PostAsync(new Uri("https://127.0.0.1/api/app/packagemanager/package"), content);
-            var body = await response.Content.ReadAsStringAsync();
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new Exception(string.IsNullOrWhiteSpace(body) ? response.StatusCode.ToString() : body);
-            }
+            Version = version;
+            Url = url;
         }
+
+        public string Version { get; }
+        public string Url { get; }
     }
 }
