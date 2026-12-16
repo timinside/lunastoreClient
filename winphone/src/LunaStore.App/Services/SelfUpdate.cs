@@ -1,7 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.ApplicationModel;
+using Windows.Management.Deployment;
 using Windows.Storage;
 using Windows.Web.Http;
 using Windows.Web.Http.Filters;
@@ -41,8 +45,67 @@ namespace LunaStore.App.Services
                 throw new InvalidOperationException(Strings.Get("SelfUpdateNoAsset"));
             }
 
+            if (method == "3")
+            {
+                return await InstallByPackageManagerAsync(url, status);
+            }
+
             await Windows.System.Launcher.LaunchUriAsync(new Uri(url));
             return Strings.Get("SelfUpdateReady");
+        }
+
+        static async Task<string> InstallByPackageManagerAsync(string url, Action<string> status)
+        {
+            var file = await DownloadPackageAsync(url);
+            var pm = new PackageManager();
+            var op = pm.AddPackageAsync(new Uri(file.Path), null, DeploymentOptions.None);
+            var result = await op;
+            if (string.IsNullOrEmpty(result.ErrorText)) return Strings.Get("SelfUpdateInstalled");
+            throw new Exception(FormatInstallError(result.ErrorText, result.ExtendedErrorCode));
+        }
+
+        static async Task<StorageFile> DownloadPackageAsync(string url)
+        {
+            var client = new System.Net.Http.HttpClient();
+            var bytes = await client.GetByteArrayAsync(url);
+            var name = Path.GetFileName(new Uri(url).LocalPath);
+            if (string.IsNullOrWhiteSpace(name) || !name.Contains(".")) name = "update.appx";
+            var folder = ApplicationData.Current.TemporaryFolder;
+            var file = await folder.CreateFileAsync(name, CreationCollisionOption.GenerateUniqueName);
+            await FileIO.WriteBytesAsync(file, bytes);
+            return file;
+        }
+
+        static string FormatInstallError(string errorText, Exception extended)
+        {
+            var text = (errorText ?? string.Empty).Trim();
+            var names = new List<string>();
+            foreach (Match m in Regex.Matches(text, "\"([^\"]+)\""))
+            {
+                var v = m.Groups[1].Value;
+                if (v.IndexOf("VCLibs", StringComparison.OrdinalIgnoreCase) >= 0 || v.IndexOf(".NET", StringComparison.OrdinalIgnoreCase) >= 0 || v.IndexOf("Framework", StringComparison.OrdinalIgnoreCase) >= 0 || v.EndsWith(".appx", StringComparison.OrdinalIgnoreCase) || v.EndsWith(".appxbundle", StringComparison.OrdinalIgnoreCase))
+                    names.Add(v);
+            }
+            if (names.Count > 0)
+            {
+                var missing = new List<string>();
+                var pm = new PackageManager();
+                foreach (var n in names.Distinct())
+                {
+                    bool installed = false;
+                    try
+                    {
+                        var found = pm.FindPackagesForUser(string.Empty, n);
+                        installed = found != null && found.Any();
+                    }
+                    catch { }
+                    if (!installed) missing.Add(n);
+                }
+                if (missing.Count > 0)
+                    return "Install failed: " + string.Join(", ", missing) + (missing.Count == 1 ? " is not installed in system." : " are not installed in system.");
+            }
+            if (text.Length == 0 && extended != null) text = extended.Message;
+            return text.Length > 0 ? text : "Install failed.";
         }
         static async Task InstallByDevicePortalAsync(StorageFile file, string code)
         {
