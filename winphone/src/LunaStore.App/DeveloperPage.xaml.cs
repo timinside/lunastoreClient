@@ -32,6 +32,9 @@ namespace LunaStore.App
                 var user = await App.Client.GetUserAsync(id);
                 NameText.Text = user.Username;
                 DescText.Text = user.Description ?? string.Empty;
+                var status = user.IsDeveloper ? Strings.Get("DeveloperStatusText") : (string.IsNullOrWhiteSpace(user.Status) ? null : user.Status);
+                DevStatusText.Text = status ?? string.Empty;
+                DevStatusText.Visibility = string.IsNullOrWhiteSpace(status) ? Windows.UI.Xaml.Visibility.Collapsed : Windows.UI.Xaml.Visibility.Visible;
                 if (!string.IsNullOrEmpty(user.AvatarUrl))
                 {
                     AvatarBrush.ImageSource = new BitmapImage(new Uri(user.AvatarUrl));
@@ -47,7 +50,7 @@ namespace LunaStore.App
                 var page = await App.Client.GetAppsAsync(new LunaStore.Core.AppQuery { Author = id, Limit = 100 });
                 var items = page.Results.Where(a => a.Id != SelfUpdate.AppId).ToList();
                 if (((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase)) { foreach (var a in items) { if (!string.IsNullOrWhiteSpace(a.SloganEn)) a.Slogan = a.SloganEn; if (!string.IsNullOrWhiteSpace(a.DescriptionEn)) a.Description = a.DescriptionEn; } }
-                AppsList.ItemsSource = items;
+                AppsList.ItemsSource = items.Select(a => new { App = a, a.Id, a.Title, a.Slogan, a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed }).ToList();
                 EmptyText.Visibility = items.Count == 0 ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
 
                 try
@@ -77,6 +80,12 @@ namespace LunaStore.App
 
         void AppsList_ItemClick(object sender, ItemClickEventArgs e)
         {
+            var p = e.ClickedItem?.GetType().GetProperty("Id");
+            if (p != null)
+            {
+                var id = p.GetValue(e.ClickedItem);
+                if (id is long) { Frame.Navigate(typeof(AppDetailPage), (long)id); return; }
+            }
             if (e.ClickedItem is V3Application app)
             {
                 Frame.Navigate(typeof(AppDetailPage), app.Id);

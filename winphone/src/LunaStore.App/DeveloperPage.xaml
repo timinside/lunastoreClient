@@ -14,6 +14,7 @@
                     </Ellipse>
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <TextBlock x:Name="NameText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="DevStatusText" Foreground="{ThemeResource MutedBrush}" Visibility="Collapsed" />
                         <TextBlock x:Name="DescText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
                     </StackPanel>
                 </StackPanel>
@@ -34,12 +35,16 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <Image Width="48" Height="48" Source="{Binding IconUrl}" Stretch="Uniform" />
                                 <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
                                 </StackPanel>
+                                <Border Grid.Column="2" Visibility="{Binding PrivateVisibility}" Background="{ThemeResource SystemControlBackgroundBaseLowBrush}" Padding="8,2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding PrivateLabel}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                </Border>
                             </Grid>
                         </DataTemplate>
                     </ListView.ItemTemplate>

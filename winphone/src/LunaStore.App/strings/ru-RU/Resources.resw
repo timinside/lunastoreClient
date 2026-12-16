@@ -179,4 +179,6 @@
   <data name="InstallMethod3Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его прямо в приложении. Если не хватает зависимого пакета, приложение покажет, какой пакет не установлен.</value></data>
   <data name="InstallMethod4Desc" xml:space="preserve"><value>Для устройств с включённым Device Portal. Используйте только если знаете, как у вас настроен Device Portal.</value></data>
   <data name="InstallMethod6Desc" xml:space="preserve"><value>Для особых или разблокированных устройств. Используйте только если другие способы не работают.</value></data>
+  <data name="DeveloperStatusText" xml:space="preserve"><value>Разработчик</value></data>
+  <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
 </root>

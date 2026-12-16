@@ -67,6 +67,8 @@
   <data name="DownloadAndInstallText" xml:space="preserve"><value>Download and install</value></data>
   <data name="DownloadOnlyText" xml:space="preserve"><value>Download</value></data>
   <data name="DeveloperBadge" xml:space="preserve"><value>Developer</value></data>
+  <data name="DeveloperStatusText" xml:space="preserve"><value>Developer</value></data>
+  <data name="PrivateBadgeText" xml:space="preserve"><value>Private</value></data>
   <data name="ThemeLabel.Text" xml:space="preserve"><value>App theme</value></data>
   <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>

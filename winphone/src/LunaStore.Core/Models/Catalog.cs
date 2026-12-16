@@ -65,12 +65,21 @@ namespace LunaStore.Core.Models
 
         [JsonProperty("avatar_url")]
         public string AvatarUrl { get; set; }
+
+        [JsonProperty("is_developer")]
+        public bool IsDeveloper { get; set; }
+
+        [JsonProperty("status")]
+        public string Status { get; set; }
     }
 
     public sealed class V3Application
     {
         [JsonProperty("id")]
         public long Id { get; set; }
+
+        [JsonProperty("is_private")]
+        public bool IsPrivate { get; set; }
 
         [JsonProperty("title")]
         public string Title { get; set; }
