@@ -190,6 +190,5 @@
   <data name="HealthOkText" xml:space="preserve"><value>Подключение в порядке</value></data>
   <data name="LoadingText" xml:space="preserve"><value>Загрузка...</value></data>
   <data name="PlatformAll" xml:space="preserve"><value>Все платформы</value></data>
-  <data name="PlatformAll.Text" xml:space="preserve"><value>Все платформы</value></data>
   <data name="HealthExitButton.Content" xml:space="preserve"><value>Выйти</value></data>
 </root>
