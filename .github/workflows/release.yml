@@ -77,12 +77,11 @@ jobs:
 
           ---
           ## Install (Windows 10 Mobile)
-          **Current LunaStore version:** $version
 
           1. Download `lunastore.cer`, `dependencies.zip`, and `LunaStore.appxbundle`.
-          2. Install `lunastore.cer` (Local Machine > Trusted People).
-          3. Extract `dependencies.zip` and install the dependency packages for your device architecture (ARM or x86).
-          4. Install `LunaStore.appxbundle`.
+          2. Open `lunastore.cer` and tap Install.
+          3. Unpack `dependencies.zip` on a PC and copy the dependency packages for your device architecture (ARM or x86) to your phone.
+          4. Install the dependency packages, then install `LunaStore.appxbundle`.
           "@
           Set-Content -Path notes.md -Value ($body + $footer) -Encoding UTF8
           gh release edit "$version" --repo "$env:GITHUB_REPOSITORY" --notes-file notes.md
