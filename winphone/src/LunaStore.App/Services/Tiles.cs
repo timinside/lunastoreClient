@@ -98,7 +98,7 @@ namespace LunaStore.App.Services
                     for (var i = 0; cards.Count < 5 && i < 3; i++)
                     {
                         var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
-                        var line2 = en ? "Open LunaStore" : "Открой LunaStore";
+                        var line2 = lang ? "Open LunaStore" : "Открой LunaStore";
                         cards.Add(BuildCard(line1, line2, lang, DateTimeOffset.Now.AddHours(12)));
                     }
                 }
