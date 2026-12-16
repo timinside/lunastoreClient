@@ -198,7 +198,7 @@ namespace LunaStore.App.Services
             var l1 = Safe(line1);
             var l2 = Safe(line2);
             var exp = expiration.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ");
-            return "<tile><visual branding=\"nameAndLogo\" displayName=\"LunaStore\">"
+            return "<tile><visual branding=\"nameAndLogo\" displayName=\"LunaStore&#174;\">"
                 + "<binding template=\"TileMedium\">"
                 + "<text hint-wrap=\"true\">" + l1 + "</text>"
                 + "<text hint-style=\"captionSubtle\" hint-wrap=\"true\">" + l2 + "</text>"
