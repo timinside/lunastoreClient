@@ -92,17 +92,14 @@ namespace LunaStore.App.Services
                     var exp = DateTimeOffset.Now.AddMinutes(30);
                     cards.Add(BuildCard(queueTitleLine(queueTitle, queueWaiting, lang), queueStatusLine(queueWaiting, lang), lang, exp));
                 }
-                if (catalogItems != null)
+                if (catalogItems != null && cards.Count < 5)
                 {
                     var list = catalogItems.Where(x => x != null && !string.IsNullOrWhiteSpace(x.Title)).ToList();
-                    var i = 0;
-                    foreach (var item in list)
+                    for (var i = 0; cards.Count < 5 && i < 3; i++)
                     {
-                        if (cards.Count >= 5) break;
                         var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
-                        var line2 = Safe(item.Title) + (string.IsNullOrWhiteSpace(item.Version) ? string.Empty : " " + Safe(item.Version));
+                        var line2 = en ? "Open LunaStore" : "Открой LunaStore";
                         cards.Add(BuildCard(line1, line2, lang, DateTimeOffset.Now.AddHours(12)));
-                        i++;
                     }
                 }
 
