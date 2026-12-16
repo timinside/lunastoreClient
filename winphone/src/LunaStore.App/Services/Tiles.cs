@@ -94,13 +94,15 @@ namespace LunaStore.App.Services
                 }
                 if (catalogItems != null)
                 {
-                    foreach (var item in catalogItems)
+                    var list = catalogItems.Where(x => x != null && !string.IsNullOrWhiteSpace(x.Title)).ToList();
+                    var i = 0;
+                    foreach (var item in list)
                     {
                         if (cards.Count >= 5) break;
-                        if (item == null || string.IsNullOrWhiteSpace(item.Title)) continue;
-                        var line1 = (lang ? "New in catalog" : "Новое в каталоге");
+                        var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
                         var line2 = Safe(item.Title) + (string.IsNullOrWhiteSpace(item.Version) ? string.Empty : " " + Safe(item.Version));
                         cards.Add(BuildCard(line1, line2, lang, DateTimeOffset.Now.AddHours(12)));
+                        i++;
                     }
                 }
 
@@ -165,6 +167,30 @@ namespace LunaStore.App.Services
         {
             if (queueWaiting > 0) return en ? (queueWaiting + " more waiting") : ("Ещё в очереди: " + queueWaiting);
             return en ? "Current download is active" : "Идёт текущая загрузка";
+        }
+
+        static string PickHeading(bool en, int index, int catalogCount, DateTimeOffset? lastCheck, int updatesCount)
+        {
+            var pool = en
+                ? new[]
+                {
+                    "your phone still has power =3",
+                    catalogCount > 0 ? ("In catalog now: " + catalogCount + " apps") : "LunaStore is here =3",
+                    lastCheck.HasValue ? ("Last check: " + lastCheck.Value.ToLocalTime().ToString("g")) : "the store is still with you =3",
+                    updatesCount > 0 ? ("Updates waiting: " + updatesCount) : "everything is up to date",
+                    "your phone is not trash =1",
+                    "boring collection? fix it =1"
+                }
+                : new[]
+                {
+                    "твой телефон ещё жив =3",
+                    catalogCount > 0 ? ("Сейчас в каталоге: " + catalogCount) : "LunaStore на связи =3",
+                    lastCheck.HasValue ? ("Проверка: " + lastCheck.Value.ToLocalTime().ToString("g")) : "магазин всё ещё с тобой =3",
+                    updatesCount > 0 ? ("Ждут обновления: " + updatesCount) : "всё актуально =3",
+                    "твой телефон — не мусорка =1",
+                    "скучная коллекция? исправь =1"
+                };
+            return pool[Math.Abs(index) % pool.Length];
         }
 
         static string BuildCard(string line1, string line2, bool en, DateTimeOffset expiration)
