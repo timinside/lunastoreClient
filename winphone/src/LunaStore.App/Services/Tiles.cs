@@ -159,11 +159,10 @@ namespace LunaStore.App.Services
         }
 
         static string queueStatusLine(int queueWaiting, bool en)
+        {
             if (queueWaiting > 0) return en ? (queueWaiting + " more waiting") : ("\u0415\u0449\u0451 \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u0438: " + queueWaiting);
             return en ? "Current download is active" : "\u0418\u0434\u0451\u0442 \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430";
-            return en ? "Current download is active" : "Идёт текущая загрузка";
         }
-
         static string PickHeading(bool en, int index, int catalogCount, DateTimeOffset? lastCheck, int updatesCount)
         {
             var pool = en
