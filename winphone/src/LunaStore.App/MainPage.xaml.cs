@@ -357,7 +357,6 @@ namespace LunaStore.App
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
             ThemeBox.SelectedItem = ThemeBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == theme) ?? ThemeBox.Items[0];
-            ProfileDisplayBox.Items.Add(Item("dynamic", Strings.Get("ProfileDisplayDynamic")));
             ProfileDisplayBox.Items.Add(Item("avatar_name", Strings.Get("ProfileDisplayAvatarName")));
             ProfileDisplayBox.Items.Add(Item("avatar", Strings.Get("ProfileDisplayAvatarOnly")));
             ProfileDisplayBox.Items.Add(Item("name", Strings.Get("ProfileDisplayNameOnly")));

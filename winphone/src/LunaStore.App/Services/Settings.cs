@@ -1,4 +1,4 @@
-﻿using Windows.Storage;
+using Windows.Storage;
 
 namespace LunaStore.App.Services
 {
@@ -50,13 +50,13 @@ namespace LunaStore.App.Services
 
         public static bool AllowIncompatibleDownloads
         {
-            get => Store.Values.TryGetValue("allow_incompatible", out var value) && value is bool b && b;
+            get => !Store.Values.TryGetValue("allow_incompatible", out var value) || !(value is bool b) || b;
             set => Store.Values["allow_incompatible"] = value;
         }
 
         public static bool AutoClearCache
         {
-            get => Store.Values.TryGetValue("auto_clear_cache", out var value) && value is bool b && b;
+            get => !Store.Values.TryGetValue("auto_clear_cache", out var value) || !(value is bool b) || b;
             set => Store.Values["auto_clear_cache"] = value;
         }
 
@@ -92,7 +92,7 @@ namespace LunaStore.App.Services
 
         public static string ProfileDisplayMode
         {
-            get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "dynamic";
+            get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "avatar_name";
             set => Store.Values["profile_display"] = value;
         }
 
@@ -104,7 +104,7 @@ namespace LunaStore.App.Services
 
         public static int UpdateCheckIntervalHours
         {
-            get => Store.Values.TryGetValue("upd_hours", out var value) && value is int n ? n : 0;
+            get => Store.Values.TryGetValue("upd_hours", out var value) && value is int n ? n : 12;
             set => Store.Values["upd_hours"] = value;
         }
 
@@ -116,7 +116,7 @@ namespace LunaStore.App.Services
 
         public static int NotificationCheckIntervalMinutes
         {
-            get => Store.Values.TryGetValue("notif_min", out var value) && value is int n ? n : 0;
+            get => Store.Values.TryGetValue("notif_min", out var value) && value is int n ? n : 30;
             set => Store.Values["notif_min"] = value;
         }
 

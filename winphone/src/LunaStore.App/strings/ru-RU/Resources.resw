@@ -143,7 +143,7 @@
   <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Отменить</value></data>
   <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Удалить из коллекции</value></data>
   <data name="RemovedFromCollectionText" xml:space="preserve"><value>Удалено из коллекции</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>«Обычный (рекомендуется)» устанавливает через приложение и может показать, какого пакета не хватает. «Обычный, с разрешением переустановки» подходит для переустановки. «Device Portal» и «Расширенный» - для особых случаев.</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>«Обычный (рекомендуется)» ставит пакет через приложение и показывает, какого пакета не хватает. «Обычный, с разрешением переустановки» подходит, если пакет уже установлен. «Device Portal» и «Расширенный» нужны только в особых случаях.</value></data>
   <data name="InstallMethod1" xml:space="preserve"><value>Пересборка с большей версией (CI)</value></data>
   <data name="InstallMethod2" xml:space="preserve"><value>Обычный, с разрешением переустановки</value></data>
   <data name="InstallMethod3" xml:space="preserve"><value>Обычный (рекомендуется)</value></data>
@@ -176,10 +176,10 @@
   <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Метод установки</value></data>
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Запуск установочного файла</value></data>
   <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Только скачать</value></data>
-  <data name="InstallMethod2Desc" xml:space="preserve"><value>Лучший вариант для большинства телефонов. Скачивает пакет и устанавливает его обычным способом.</value></data>
-  <data name="InstallMethod3Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его прямо в приложении. Если не хватает зависимого пакета, приложение покажет, какой пакет не установлен.</value></data>
-  <data name="InstallMethod4Desc" xml:space="preserve"><value>Для устройств с включённым Device Portal. Используйте только если знаете, как у вас настроен Device Portal.</value></data>
-  <data name="InstallMethod6Desc" xml:space="preserve"><value>Для особых или разблокированных устройств. Используйте только если другие способы не работают.</value></data>
+  <data name="InstallMethod2Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его обычным способом. Подходит, если приложение уже установлено и нужно переустановить его.</value></data>
+  <data name="InstallMethod3Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его внутри LunaStore. Если не хватает зависимости, приложение покажет, какой пакет не установлен.</value></data>
+  <data name="InstallMethod4Desc" xml:space="preserve"><value>Отправляет скачанный пакет на установку через Device Portal. Нужен включённый Device Portal и его адрес с паролем.</value></data>
+  <data name="InstallMethod6Desc" xml:space="preserve"><value>Открывает пакет системным установщиком. Используйте, если обычные способы не сработали.</value></data>
   <data name="DeveloperStatusText" xml:space="preserve"><value>Разработчик</value></data>
   <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
   <data name="MyAppsHeader.Text" xml:space="preserve"><value>Мои приложения</value></data>
