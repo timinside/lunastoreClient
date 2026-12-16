@@ -259,170 +259,54 @@
             </Grid.RowDefinitions>
             <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Margin="12,8" Click="CloseProfileOverlay_Click" />
             <Grid Grid.Row="1">
-
                 <ScrollViewer>
-                    <StackPanel Margin="12,8">
-                        <StackPanel x:Name="SignedOut">
-                            <TextBlock x:Uid="ProfileGuest" TextWrapping="Wrap" Margin="0,0,0,8" />
-                            <TextBox x:Uid="UsernameBox" x:Name="LoginUser" Margin="0,0,0,8" />
-                            <PasswordBox x:Uid="PasswordBox" x:Name="LoginPassword" Margin="0,0,0,8" />
-                            <TextBox x:Uid="TotpBox" x:Name="LoginTotp" Margin="0,0,0,8" />
-                            <Button x:Uid="LoginButton" HorizontalAlignment="Left" Click="Login_Click" />
-                        </StackPanel>
-                        <StackPanel x:Name="SignedIn" Visibility="Collapsed">
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                                <Ellipse Width="64" Height="64">
-                                    <Ellipse.Fill>
-                                        <ImageBrush x:Name="ProfileAvatarBrush" Stretch="UniformToFill" />
-                                    </Ellipse.Fill>
-                                </Ellipse>
-                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" />
-                                    <TextBlock x:Name="ProfileBadge" Foreground="{ThemeResource MutedBrush}" Visibility="Collapsed" />
-                                </StackPanel>
-                            </StackPanel>
-                            <TextBlock x:Name="ProfileDescription" TextWrapping="Wrap" Margin="0,0,0,8" />
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                                <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" Margin="0,0,8,0" />
-                                <Button x:Uid="LogoutButton" Click="Logout_Click" />
-                            </StackPanel>
-                            <TextBlock x:Uid="ContactInfoHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,4" />
-                            <TextBlock x:Name="ProfileContact" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                            <TextBlock x:Uid="MyAppsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
-                            <ListView x:Name="ProfileAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" SelectionMode="None">
-                                <ListView.ItemContainerStyle>
-                                    <Style TargetType="ListViewItem">
-                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                    </Style>
-                                </ListView.ItemContainerStyle>
-                                <ListView.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid Style="{StaticResource CardStyle}">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <Image Width="40" Height="40" Source="{Binding IconUrl}" Stretch="Uniform" />
-                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-                                                <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                                            </StackPanel>
-                                            <Border Grid.Column="2" Visibility="{Binding PrivateVisibility}" Background="{ThemeResource SystemControlBackgroundBaseLowBrush}" Padding="8,2" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding PrivateLabel}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                                            </Border>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ListView.ItemTemplate>
-                            </ListView>
-                            <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
-                            <ItemsControl x:Name="ProfileReviewsList">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Margin="0,0,0,8">
-                                            <TextBlock Text="{Binding AppTitle}" Style="{StaticResource CaptionTextBlockStyle}" />
-                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                        <TextBlock x:Name="ProfileStatus" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <StackPanel Margin="12,8,16,24">
+                        <TextBlock x:Uid="SettingsGroupAppearance" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
+                        <TextBlock x:Uid="LanguageLabel" Margin="0,0,0,6" />
+                        <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" SelectionChanged="LanguageBox_SelectionChanged" />
+                        <TextBlock x:Uid="ThemeLabel" Margin="0,12,0,6" />
+                        <ComboBox x:Name="ThemeBox" HorizontalAlignment="Stretch" SelectionChanged="ThemeBox_SelectionChanged" />
+                        <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,12,0,6" />
+                        <ComboBox x:Name="ProfileDisplayBox" HorizontalAlignment="Stretch" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
+                        <TextBlock x:Uid="TimeFormatLabel" Margin="0,12,0,6" />
+                        <ComboBox x:Name="TimeFormatBox" HorizontalAlignment="Stretch" SelectionChanged="TimeFormatBox_SelectionChanged" />
+
+                        <TextBlock x:Uid="SettingsGroupPlatform" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,28,0,12" />
+                        <TextBlock x:Uid="PlatformLabel" Margin="0,0,0,6" />
+                        <ComboBox x:Name="PlatformBox" HorizontalAlignment="Stretch" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
+                        <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Margin="0,12,0,0" Toggled="AllowIncompatibleToggle_Toggled" />
+                        <TextBlock x:Uid="AllowIncompatibleHint" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Opacity="0.8" Margin="0,2,0,0" />
+
+                        <TextBlock x:Uid="SettingsGroupConnection" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,28,0,12" />
+                        <TextBlock x:Uid="ServerLabel" Margin="0,0,0,6" />
+                        <TextBox x:Name="SettingsServerBox" HorizontalAlignment="Stretch" Text="api.lunastore.app" TextChanged="SettingsServerBox_TextChanged" />
+                        <TextBlock x:Name="ServerValidationText" Foreground="{ThemeResource MutedBrush}" FontSize="12" Opacity="0.8" Margin="0,4,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+                        <Button x:Name="ServerResetButton" x:Uid="ServerResetButton" Margin="0,8,0,0" Click="ServerReset_Click" />
+
+                        <TextBlock x:Uid="SettingsGroupStorage" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,28,0,12" />
+                        <TextBlock x:Name="StorageUsageText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                        <ToggleSwitch x:Name="AutoClearCacheToggle" x:Uid="AutoClearCacheToggle" Margin="0,12,0,0" Toggled="AutoClearCacheToggle_Toggled" />
+                        <Button x:Name="ClearCacheButton" x:Uid="ClearCacheButton" Margin="0,8,0,0" Click="ClearCache_Click" />
+
+                        <TextBlock x:Uid="SettingsGroupUpdates" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,28,0,12" />
+                        <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
+                        <TextBlock x:Uid="UpdateCheckIntervalLabel" Margin="0,12,0,6" />
+                        <ComboBox x:Name="UpdateCheckIntervalBox" HorizontalAlignment="Stretch" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
+                        <TextBlock x:Uid="NotificationCheckIntervalLabel" Margin="0,12,0,6" />
+                        <ComboBox x:Name="NotificationCheckIntervalBox" HorizontalAlignment="Stretch" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
+                        <Button x:Uid="DocumentationButton" Margin="0,12,0,0" Click="Documentation_Click" />
+
+                        <TextBlock x:Uid="InstallMethodLabel" Margin="0,12,0,6" Visibility="Collapsed" />
+                        <ComboBox x:Name="InstallMethodBox" HorizontalAlignment="Stretch" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
+                        <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,6" />
+                        <ComboBox x:Name="ForceUpdateMethodBox" HorizontalAlignment="Stretch" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
+                        <TextBlock x:Name="ForceUpdateMethodHintText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Opacity="0.8" Margin="0,4,0,0" />
+
+                        <TextBlock x:Uid="AboutText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,28,0,0" />
+                        <HyperlinkButton Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,8,0,0" Padding="0,6" />
+                        <HyperlinkButton Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" Margin="0,0,0,0" Padding="0,6" />
                     </StackPanel>
                 </ScrollViewer>
-            
-            </Grid>
-        </Grid>
-
-        <Grid x:Name="SettingsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid Padding="12,8">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Button Click="CloseSettingsOverlay_Click" Background="Transparent" BorderThickness="0">
-                    <SymbolIcon Symbol="Back" />
-                </Button>
-                <TextBlock Grid.Column="1" x:Uid="SettingsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
-            </Grid>
-            <Grid Grid.Row="1">
-
-                <ScrollViewer>
-                    <Grid Margin="12,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" MaxWidth="170" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-
-                        <TextBlock x:Uid="LanguageLabel" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0" />
-                        <ComboBox x:Name="LanguageBox" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="LanguageBox_SelectionChanged" />
-
-                        <TextBlock x:Uid="PlatformLabel" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="PlatformBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
-                        <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,6,0,0" Toggled="AllowIncompatibleToggle_Toggled" />
-                        <TextBlock x:Uid="AllowIncompatibleHint" Grid.Row="3" Grid.ColumnSpan="2" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
-
-                        <TextBlock x:Uid="ServerLabel" Grid.Row="4" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <TextBox x:Name="SettingsServerBox" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" Text="api.lunastore.app" />
-                        <TextBlock x:Uid="ThemeLabel" Grid.Row="5" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="ThemeBox" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ThemeBox_SelectionChanged" />
-                        <TextBlock x:Uid="ProfileDisplayLabel" Grid.Row="6" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="ProfileDisplayBox" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
-                        <TextBlock x:Uid="TimeFormatLabel" Grid.Row="7" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="TimeFormatBox" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="TimeFormatBox_SelectionChanged" />
-                        <Button x:Uid="RestartButton" Grid.Row="8" Grid.ColumnSpan="2" Margin="0,6,0,0" Click="Restart_Click" />
-
-                        <TextBlock x:Uid="StorageLabel" Grid.Row="9" Grid.ColumnSpan="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,8,0,0" />
-                        <TextBlock x:Name="StorageUsageText" Grid.Row="10" Grid.ColumnSpan="2" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
-                        <ToggleSwitch x:Name="AutoClearCacheToggle" x:Uid="AutoClearCacheToggle" Grid.Row="11" Grid.ColumnSpan="2" Margin="0,6,0,0" Toggled="AutoClearCacheToggle_Toggled" />
-                        <Button x:Uid="ClearCacheButton" Grid.Row="12" Grid.ColumnSpan="2" Margin="0,6,0,0" Click="ClearCache_Click" />
-                        <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" Grid.Row="13" Grid.ColumnSpan="2" Margin="0,6,0,0" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
-                        <TextBlock x:Uid="UpdateCheckIntervalLabel" Grid.Row="14" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="UpdateCheckIntervalBox" Grid.Row="14" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
-                        <TextBlock x:Uid="NotificationCheckIntervalLabel" Grid.Row="15" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="NotificationCheckIntervalBox" Grid.Row="15" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
-                        <Button x:Uid="DocumentationButton" Grid.Row="16" Grid.ColumnSpan="2" Margin="0,6,0,0" Click="Documentation_Click" />
-
-                        <TextBlock x:Uid="InstallMethodLabel" Grid.Row="17" VerticalAlignment="Center" Margin="0,6,8,0" Visibility="Collapsed" />
-                        <ComboBox x:Name="InstallMethodBox" Grid.Row="17" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
-                        <TextBlock x:Uid="ForceUpdateMethodLabel" Grid.Row="18" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="ForceUpdateMethodBox" Grid.Row="18" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
-                        <TextBlock x:Name="ForceUpdateMethodHintText" Grid.Row="19" Grid.ColumnSpan="2" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
-                        <TextBlock x:Uid="AboutText" Grid.Row="20" Grid.ColumnSpan="2" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,12,0,0" />
-                        <HyperlinkButton Grid.Row="21" Grid.ColumnSpan="2" Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,4,0,0" Padding="0,6" />
-                        <HyperlinkButton Grid.Row="22" Grid.ColumnSpan="2" Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" Margin="0,0,0,0" Padding="0,6" />
-                    </Grid>
-                </ScrollViewer>
-            
             </Grid>
         </Grid>
         <Grid x:Name="DocsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">

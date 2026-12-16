@@ -125,8 +125,8 @@ namespace LunaStore.App.Services
         {
             if (bytes >= 1024 * 1024) return (bytes / 1024d / 1024d).ToString("0.#") + " MB";
             if (bytes >= 1024) return (bytes / 1024d).ToString("0.#") + " KB";
-            if (bytes > 0) return bytes + " B";
-            return "0 B";
+            if (bytes > 0) return bytes + " Б";
+            return "0 Б";
         }
         public event PropertyChangedEventHandler PropertyChanged;
         void Changed(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

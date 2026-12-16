@@ -49,7 +49,7 @@
   <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Обновлений нет</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Проверить обновления</value></data>
   <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Проверять наличие обновлений при запуске</value></data>
-  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Проверять наличие обновлений каждые</value></data>
+  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Фоновая проверка обновлений</value></data>
   <data name="UpdateCheckNever" xml:space="preserve"><value>Никогда</value></data>
   <data name="UpdateCheckHour" xml:space="preserve"><value>{0} ч.</value></data>
   <data name="UpdateCheckHours" xml:space="preserve"><value>{0} ч.</value></data>
@@ -207,7 +207,7 @@
   <data name="InstallWrongArchitecture" xml:space="preserve"><value>Установка не удалась: пакет предназначен для другой архитектуры процессора (ARM/x86) и не может быть установлен на этом устройстве.</value></data>
   <data name="X86WarningTitle" xml:space="preserve"><value>Клиент x86</value></data>
   <data name="X86WarningText" xml:space="preserve"><value>Большинство приложений LunaStore рассчитаны на ARM и могут не устанавливаться на устройстве с процессором x86.</value></data>
-  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Проверять уведомления каждые</value></data>
+  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Интервал проверки уведомлений</value></data>
   <data name="NotificationCheckNever" xml:space="preserve"><value>Никогда</value></data>
   <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} мин</value></data>
   <data name="NotificationReadAction" xml:space="preserve"><value>Прочитано</value></data>
@@ -218,5 +218,12 @@
   <data name="DocsTitle.Text" xml:space="preserve"><value>Документация LunaStore</value></data>
   <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 Документация</value></data>
   <data name="AutoClearCacheToggle.Header" xml:space="preserve"><value>Авто-очистка кэша</value></data>
+  <data name="SettingsGroupAppearance.Text" xml:space="preserve"><value>Внешний вид и язык</value></data>
+  <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Платформа и загрузки</value></data>
+  <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Подключение</value></data>
+  <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Хранилище</value></data>
+  <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Обновления и уведомления</value></data>
+  <data name="ServerResetButton.Content" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="ServerInvalidText" xml:space="preserve"><value>Неверный адрес сервера</value></data>
 </root>
 

@@ -444,9 +444,17 @@ namespace LunaStore.App
             App.Downloads.RefreshLiveTile();
         }
 
-        void Restart_Click(object sender, RoutedEventArgs e)
+        void ServerReset_Click(object sender, RoutedEventArgs e)
         {
-            App.Restart();
+            SettingsServerBox.Text = "api.lunastore.app";
+        }
+
+        void SettingsServerBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            var s = (SettingsServerBox.Text ?? string.Empty).Trim();
+            var ok = string.IsNullOrEmpty(s) || System.Text.RegularExpressions.Regex.IsMatch(s, @"^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$");
+            ServerValidationText.Text = ok ? string.Empty : Strings.Get("ServerInvalidText");
+            ServerValidationText.Visibility = ok ? Visibility.Collapsed : Visibility.Visible;
         }
 
 
@@ -1643,6 +1651,7 @@ namespace LunaStore.App
         {
             var bytes = await App.Downloads.GetManagedStorageBytesAsync();
             StorageUsageText.Text = Strings.Get("StorageUsedText") + ": " + FormatSize(bytes);
+            ClearCacheButton.IsEnabled = bytes > 0;
         }
 
         async void ClearCache_Click(object sender, RoutedEventArgs e)
@@ -1672,7 +1681,8 @@ namespace LunaStore.App
                 return (bytes / 1024d).ToString("0.0") + " KB";
             }
 
-            return bytes + " B";
+            var b = (Settings.Language ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "B" : "Б";
+            return bytes + " " + b;
         }
 
         static void ShowEmpty(TextBlock block, bool empty, string message)
