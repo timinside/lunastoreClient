@@ -243,6 +243,10 @@ namespace LunaStore.App
 
         async void HealthRetry_Click(object sender, RoutedEventArgs e)
         {
+            var pick = HealthServerBox?.SelectedItem as ComboBoxItem;
+            var server = pick?.Tag as string;
+            if (!string.IsNullOrWhiteSpace(server) && !string.Equals(server, Settings.ApiServer, StringComparison.OrdinalIgnoreCase))
+                await ApplyServerAsync(server);
             HealthErrorOverlay.Visibility = Visibility.Collapsed;
             SplashOverlay.Visibility = Visibility.Visible;
             SplashStatusText.Text = Strings.Get("HealthCheckingText");
@@ -362,9 +366,12 @@ namespace LunaStore.App
             TimeFormatBox.Items.Add(Item("24", Strings.Get("TimeFormat24")));
             TimeFormatBox.Items.Add(Item("12", Strings.Get("TimeFormat12")));
             TimeFormatBox.SelectedItem = TimeFormatBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == (Settings.TimeFormat ?? "system")) ?? TimeFormatBox.Items[0];
-            if (string.IsNullOrWhiteSpace(SettingsServerBox.Text)) SettingsServerBox.Text = "api.lunastore.app";
-            HealthServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "https://api.lunastore.app" });
-            HealthServerBox.SelectedIndex = 0;
+            SettingsServerBox.Text = Settings.ApiServer;
+            HealthServerBox.Items.Clear();
+            HealthServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "api.lunastore.app" });
+            if (!string.Equals(Settings.ApiServer, "api.lunastore.app", StringComparison.OrdinalIgnoreCase))
+                HealthServerBox.Items.Add(new ComboBoxItem { Content = Settings.ApiServer, Tag = Settings.ApiServer });
+            HealthServerBox.SelectedItem = HealthServerBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => string.Equals((string)i.Tag, Settings.ApiServer, StringComparison.OrdinalIgnoreCase)) ?? HealthServerBox.Items[0];
             InstallMethodBox.Items.Add(Item(Strings.Get("InstallMethodLaunch"), "launch"));
             InstallMethodBox.SelectedItem = InstallMethodBox.Items[0];
             Settings.InstallMethod = "launch";
@@ -444,9 +451,10 @@ namespace LunaStore.App
             App.Downloads.RefreshLiveTile();
         }
 
-        void ServerReset_Click(object sender, RoutedEventArgs e)
+        async void ServerReset_Click(object sender, RoutedEventArgs e)
         {
             SettingsServerBox.Text = "api.lunastore.app";
+            await ApplyServerAsync("api.lunastore.app");
         }
 
         void SettingsServerBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -455,6 +463,44 @@ namespace LunaStore.App
             var ok = string.IsNullOrEmpty(s) || System.Text.RegularExpressions.Regex.IsMatch(s, @"^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$");
             ServerValidationText.Text = ok ? string.Empty : Strings.Get("ServerInvalidText");
             ServerValidationText.Visibility = ok ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        async void SettingsServerBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            var s = (SettingsServerBox.Text ?? string.Empty).Trim();
+            var ok = !string.IsNullOrEmpty(s) && System.Text.RegularExpressions.Regex.IsMatch(s, @"^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$");
+            if (!ok || string.Equals(s, Settings.ApiServer, StringComparison.OrdinalIgnoreCase)) return;
+            await ApplyServerAsync(s);
+        }
+
+        async Task ApplyServerAsync(string server)
+        {
+            Settings.ApiServer = server;
+            App.RecreateClient();
+            SyncServerPickers(server);
+            try { await LoadPlatformsAsync(); await LoadCategoriesAsync(); await LoadHomeAsync(); } catch { }
+        }
+
+        void SyncServerPickers(string server)
+        {
+            if (HealthServerBox != null)
+            {
+                HealthServerBox.Items.Clear();
+                HealthServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "api.lunastore.app" });
+                if (!string.Equals(server, "api.lunastore.app", StringComparison.OrdinalIgnoreCase))
+                    HealthServerBox.Items.Add(new ComboBoxItem { Content = server, Tag = server });
+                HealthServerBox.SelectedItem = HealthServerBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => string.Equals((string)i.Tag, server, StringComparison.OrdinalIgnoreCase)) ?? HealthServerBox.Items[0];
+            }
+            if (SettingsServerBox != null && !string.Equals(SettingsServerBox.Text?.Trim(), server, StringComparison.OrdinalIgnoreCase))
+                SettingsServerBox.Text = server;
+        }
+
+        async void HealthServerBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!(HealthServerBox.SelectedItem is ComboBoxItem item)) return;
+            var server = item.Tag as string;
+            if (string.IsNullOrWhiteSpace(server) || string.Equals(server, Settings.ApiServer, StringComparison.OrdinalIgnoreCase)) return;
+            await ApplyServerAsync(server);
         }
 
 

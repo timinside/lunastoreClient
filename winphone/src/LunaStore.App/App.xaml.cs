@@ -31,9 +31,16 @@ namespace LunaStore.App
             }
 
             InitializeComponent();
-            Client = new LunaStoreClient(new VaultTokenStore());
+            Client = new LunaStoreClient(new VaultTokenStore(), baseUrl: Settings.ApiBaseUrl);
             Client.Language = ResolveApiLanguage(Settings.Language);
             Downloads = new DownloadManager();
+        }
+
+        public static void RecreateClient()
+        {
+            Client?.Dispose();
+            Client = new LunaStoreClient(new VaultTokenStore(), baseUrl: Settings.ApiBaseUrl);
+            ApplyApiLanguage();
         }
 
         protected override void OnLaunched(LaunchActivatedEventArgs e)

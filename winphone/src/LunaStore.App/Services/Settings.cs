@@ -137,5 +137,17 @@ namespace LunaStore.App.Services
             get => Store.Values.TryGetValue("dp_pass", out var value) ? (string)value : string.Empty;
             set => Store.Values["dp_pass"] = value;
         }
+
+        public static string ApiServer
+        {
+            get
+            {
+                var v = Store.Values.TryGetValue("api_server", out var value) ? (string)value : "api.lunastore.app";
+                return string.IsNullOrWhiteSpace(v) ? "api.lunastore.app" : v.Trim();
+            }
+            set => Store.Values["api_server"] = string.IsNullOrWhiteSpace(value) ? "api.lunastore.app" : value.Trim();
+        }
+
+        public static string ApiBaseUrl => "https://" + ApiServer.TrimEnd('/');
     }
 }

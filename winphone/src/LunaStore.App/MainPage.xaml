@@ -279,7 +279,7 @@
 
                         <TextBlock x:Uid="SettingsGroupConnection" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,28,0,12" />
                         <TextBlock x:Uid="ServerLabel" Margin="0,0,0,6" />
-                        <TextBox x:Name="SettingsServerBox" HorizontalAlignment="Stretch" Text="api.lunastore.app" TextChanged="SettingsServerBox_TextChanged" />
+                        <TextBox x:Name="SettingsServerBox" HorizontalAlignment="Stretch" Text="api.lunastore.app" TextChanged="SettingsServerBox_TextChanged" LostFocus="SettingsServerBox_LostFocus" />
                         <TextBlock x:Name="ServerValidationText" Foreground="{ThemeResource MutedBrush}" FontSize="12" Opacity="0.8" Margin="0,4,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
                         <Button x:Name="ServerResetButton" x:Uid="ServerResetButton" Margin="0,8,0,0" Click="ServerReset_Click" />
 
@@ -474,7 +474,7 @@
                 <TextBlock Text=";(" FontSize="28" HorizontalAlignment="Center" Margin="0,4,0,0" Foreground="{ThemeResource MutedBrush}" />
                 <TextBlock x:Name="HealthErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" Foreground="{ThemeResource MutedBrush}" />
                 <TextBlock x:Uid="ServerLabel" Margin="0,16,0,4" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
-                <ComboBox x:Name="HealthServerBox" MinWidth="220" HorizontalAlignment="Center" />
+                <ComboBox x:Name="HealthServerBox" MinWidth="220" HorizontalAlignment="Center" SelectionChanged="HealthServerBox_SelectionChanged" />
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                     <Button x:Name="HealthRetryButton" x:Uid="HealthRetryButton" Click="HealthRetry_Click" Margin="0,0,8,0" />
                     <Button x:Name="HealthExitButton" x:Uid="HealthExitButton" Click="HealthExit_Click" />
