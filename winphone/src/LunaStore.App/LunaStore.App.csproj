@@ -74,6 +74,7 @@
     <Compile Include="Services\Notify.cs" />
     <Compile Include="Services\Tiles.cs" />
     <Compile Include="Services\SelfUpdate.cs" />
+    <Compile Include="Services\NotificationPoller.cs" />
     <Compile Include="Services\WrapPanel.cs" />
     <Compile Include="Services\ThemeService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

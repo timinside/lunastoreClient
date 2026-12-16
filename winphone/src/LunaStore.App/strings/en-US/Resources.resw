@@ -209,5 +209,9 @@
   <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Current version: {0}</value></data>
   <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Latest version: {0}</value></data>
   <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Latest version: not available</value></data>
+  <data name="InstallAccessDenied" xml:space="preserve"><value>Install failed: access denied. Allow app installation on this device or choose another install method.</value></data>
+  <data name="InstallWrongArchitecture" xml:space="preserve"><value>Install failed: this package targets a different processor architecture (ARM/x86) and cannot be installed on this device.</value></data>
+  <data name="X86WarningTitle" xml:space="preserve"><value>x86 client</value></data>
+  <data name="X86WarningText" xml:space="preserve"><value>Most LunaStore apps are built for ARM and may not install on an x86 device.</value></data>
 </root>
 

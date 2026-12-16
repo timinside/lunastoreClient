@@ -407,11 +407,6 @@ namespace LunaStore.Core
             return SendAsync(HttpMethod.Post, "/v3/me/notifications/mark-all-read/", null, true, cancellationToken);
         }
 
-        public Task MarkNotificationReadAsync(long id, CancellationToken cancellationToken = default)
-        {
-            return SendAsync(HttpMethod.Post, IdPath("/v3/me/notifications/", id) + "read/", null, true, cancellationToken);
-        }
-
         public Task<V3User> UpdateMeAsync(string username, string description, string website, string telegram, string discord, string openVk, CancellationToken cancellationToken = default)
         {
             var request = new ProfileWrite

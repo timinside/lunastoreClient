@@ -158,7 +158,6 @@ namespace LunaStore.App
                 ? _distributions.Where(d => d.Platform != null && d.Platform.Code == PhonePlatform).ToList()
                 : _distributions.ToList();
             if (list.Count == 0) return null;
-            if (list.Count == 1) return list[0];
 
             var lv = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 320 };
             foreach (var d in list)

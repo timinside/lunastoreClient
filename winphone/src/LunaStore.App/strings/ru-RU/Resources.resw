@@ -202,5 +202,9 @@
   <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Текущая версия: {0}</value></data>
   <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Последняя версия: {0}</value></data>
   <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Последняя версия: недоступна</value></data>
+  <data name="InstallAccessDenied" xml:space="preserve"><value>Установка не удалась: доступ запрещён. Разрешите установку приложений на устройстве или выберите другой способ установки.</value></data>
+  <data name="InstallWrongArchitecture" xml:space="preserve"><value>Установка не удалась: пакет предназначен для другой архитектуры процессора (ARM/x86) и не может быть установлен на этом устройстве.</value></data>
+  <data name="X86WarningTitle" xml:space="preserve"><value>Клиент x86</value></data>
+  <data name="X86WarningText" xml:space="preserve"><value>Большинство приложений LunaStore рассчитаны на ARM и могут не устанавливаться на устройстве с процессором x86.</value></data>
 </root>
 

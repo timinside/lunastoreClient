@@ -140,11 +140,18 @@ namespace LunaStore.App.Services
             var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
             if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
                 throw new Exception(Strings.Get("InstallUnsupportedFile"));
-            var pm = new PackageManager();
-            var op = pm.AddPackageAsync(new Uri(file.Path), null, DeploymentOptions.None);
-            var result = await op;
-            if (string.IsNullOrEmpty(result.ErrorText)) return Strings.Get("SelfUpdateInstalled");
-            throw new Exception(FormatInstallError(result.ErrorText, result.ExtendedErrorCode));
+            try
+            {
+                var pm = new PackageManager();
+                var op = pm.AddPackageAsync(new Uri(file.Path), null, DeploymentOptions.None);
+                var result = await op;
+                if (string.IsNullOrEmpty(result.ErrorText)) return Strings.Get("SelfUpdateInstalled");
+                throw new Exception(FormatInstallError(result.ErrorText, result.ExtendedErrorCode));
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                throw new Exception(FormatInstallError(ex.Message, ex));
+            }
         }
 
         static async Task<StorageFile> DownloadPackageAsync(string url)
@@ -163,6 +170,11 @@ namespace LunaStore.App.Services
         static string FormatInstallError(string errorText, Exception extended)
         {
             var text = (errorText ?? string.Empty).Trim();
+            var code = extended == null ? string.Empty : extended.HResult.ToString("X8");
+            if (text.IndexOf("80070005", StringComparison.OrdinalIgnoreCase) >= 0 || code.IndexOf("80070005", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("access is denied", StringComparison.OrdinalIgnoreCase) >= 0)
+                return Strings.Get("InstallAccessDenied");
+            if (text.IndexOf("80073D10", StringComparison.OrdinalIgnoreCase) >= 0 || code.IndexOf("80073D10", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("processor architecture", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("requires architecture", StringComparison.OrdinalIgnoreCase) >= 0)
+                return Strings.Get("InstallWrongArchitecture");
             var names = new List<string>();
             foreach (Match m in Regex.Matches(text, "\"([^\"]+)\""))
             {

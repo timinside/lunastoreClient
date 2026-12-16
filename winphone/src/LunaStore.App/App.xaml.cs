@@ -65,12 +65,12 @@ namespace LunaStore.App
                 if (a.StartsWith("notif-read:"))
                 {
                     long id;
-                    if (long.TryParse(a.Substring("notif-read:".Length), out id)) _ = NotificationPoller.MarkReadAsync(id);
+                    if (long.TryParse(a.Substring("notif-read:".Length), out id)) NotificationPoller.MarkSeen(id);
                 }
                 else if (a.StartsWith("notif:"))
                 {
                     long id;
-                    if (long.TryParse(a.Substring("notif:".Length), out id)) _ = NotificationPoller.MarkReadAsync(id);
+                    if (long.TryParse(a.Substring("notif:".Length), out id)) NotificationPoller.MarkSeen(id);
                 }
             }
             RootFrame = Window.Current.Content as Frame;

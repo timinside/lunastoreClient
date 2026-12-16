@@ -109,6 +109,15 @@ namespace LunaStore.App
                 App.Downloads.RefreshLiveTile();
                 _startupReady = true;
                 SplashOverlay.Visibility = Visibility.Collapsed;
+                if (Windows.ApplicationModel.Package.Current.Id.Architecture == ProcessorArchitecture.X86)
+                {
+                    await new ContentDialog
+                    {
+                        Title = Strings.Get("X86WarningTitle"),
+                        Content = new TextBlock { Text = Strings.Get("X86WarningText"), TextWrapping = TextWrapping.Wrap },
+                        CloseButtonText = "OK"
+                    }.ShowAsync();
+                }
             }
 
             if (!_startupReady) return;

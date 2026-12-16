@@ -98,18 +98,6 @@ namespace LunaStore.App.Services
             }
         }
 
-        public static async Task MarkReadAsync(long id)
-        {
-            MarkSeen(id);
-            try
-            {
-                await App.Client.MarkNotificationReadAsync(id);
-            }
-            catch
-            {
-            }
-        }
-
         static List<string> LoadSeen()
         {
             var raw = Settings.NotifiedIds ?? string.Empty;
