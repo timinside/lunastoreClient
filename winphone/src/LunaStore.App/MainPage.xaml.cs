@@ -6,6 +6,7 @@ using LunaStore.App.Services;
 using LunaStore.Core;
 using LunaStore.Core.Models;
 using Windows.System;
+using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
