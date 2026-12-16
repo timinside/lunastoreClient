@@ -88,6 +88,12 @@ namespace LunaStore.App
             await OpenDocsAsync("https://docs.lunastore.app/");
         }
 
+        async void ApiDocs_Click(object sender, RoutedEventArgs e)
+        {
+            SettingsOverlay.Visibility = Visibility.Collapsed;
+            await OpenDocsAsync("https://raw.githubusercontent.com/DanielMTeam/lunastore/main/docs/api-v3.md", true);
+        }
+
         public void OpenDocsFromActivation()
         {
             var url = App.PendingDocsUrl;
@@ -97,24 +103,28 @@ namespace LunaStore.App
             _ = OpenDocsAsync(url);
         }
 
-        async Task OpenDocsAsync(string url)
+        async Task OpenDocsAsync(string url, bool raw = false)
         {
             DocsOverlay.Visibility = Visibility.Visible;
+            DocsPageBox.Visibility = raw ? Visibility.Collapsed : Visibility.Visible;
             _docsUrl = url;
             _docsReady = false;
             try
             {
                 using (var client = new System.Net.Http.HttpClient())
                 {
-                    var html = await client.GetStringAsync(url);
-                    Markdown.Render(DocsContent, Markdown.FromHtml(html));
+                    var text = await client.GetStringAsync(url);
+                    Markdown.Render(DocsContent, raw ? text : Markdown.FromHtml(text));
                     DocsPageBox.Items.Clear();
-                    foreach (var link in Markdown.DocsLinks(html))
+                    if (!raw)
                     {
-                        DocsPageBox.Items.Add(new ComboBoxItem { Content = link, Tag = link });
+                        foreach (var link in Markdown.DocsLinks(text))
+                        {
+                            DocsPageBox.Items.Add(new ComboBoxItem { Content = link, Tag = link });
+                        }
+                        var path = new Uri(url).AbsolutePath;
+                        DocsPageBox.SelectedItem = DocsPageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == path);
                     }
-                    var path = new Uri(url).AbsolutePath;
-                    DocsPageBox.SelectedItem = DocsPageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == path);
                 }
             }
             catch (Exception ex)

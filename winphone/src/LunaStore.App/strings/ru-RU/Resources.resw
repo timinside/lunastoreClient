@@ -215,5 +215,6 @@
   <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Пароль Device Portal</value></data>
   <data name="DocumentationButton.Content" xml:space="preserve"><value>Документация LunaStore</value></data>
   <data name="DocsTitle.Text" xml:space="preserve"><value>Документация LunaStore</value></data>
+  <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 Документация</value></data>
 </root>
 
