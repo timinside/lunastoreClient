@@ -96,7 +96,7 @@ namespace LunaStore.App.Services
         {
             get
             {
-                if (IsInstalling) return FormatSize(TotalBytes > 0 ? TotalBytes : BytesReceived) + " вЂў " + Strings.Get("InstallingText");
+                if (IsInstalling) return TotalBytes > 0 ? FormatSize(TotalBytes) + " \u2022 " + Strings.Get("InstallingText") : Strings.Get("InstallingText");
                 if (IsDownloading)
                 {
                     var percent = (int)(Progress * 100);
@@ -162,6 +162,7 @@ namespace LunaStore.App.Services
         readonly List<DownloadRecord> _records;
         readonly object _gate = new object();
         readonly System.Collections.Generic.Dictionary<long, System.Threading.CancellationTokenSource> _cancel = new System.Collections.Generic.Dictionary<long, System.Threading.CancellationTokenSource>();
+        readonly System.Collections.Generic.Dictionary<long, StorageFile> _files = new System.Collections.Generic.Dictionary<long, StorageFile>();
 
         public ObservableCollection<DownloadItem> Active { get; } = new ObservableCollection<DownloadItem>();
         public ObservableCollection<UpdateItem> Updates { get; } = new ObservableCollection<UpdateItem>();
@@ -216,6 +217,7 @@ namespace LunaStore.App.Services
 
                     name = string.Join("_", name.Split(Path.GetInvalidFileNameChars()));
                     var file = await CreateFileAsync(name, countInStorage);
+                    lock (_gate) { _files[appId] = file; }
                     var total = response.Content.Headers.ContentLength ?? -1;
                     using (var source = await response.Content.ReadAsStreamAsync())
                     using (var target = await file.OpenStreamForWriteAsync())
@@ -443,7 +445,12 @@ namespace LunaStore.App.Services
                 return;
             }
 
-            var file = await TryGetDownloadedFileAsync(record.FileName);
+            StorageFile file;
+            lock (_gate)
+            {
+                _files.TryGetValue(appId, out file);
+            }
+            if (file == null) file = await TryGetDownloadedFileAsync(record.FileName);
             if (file != null)
             {
                 try
@@ -457,6 +464,7 @@ namespace LunaStore.App.Services
 
             lock (_gate)
             {
+                _files.Remove(appId);
                 _records.RemoveAll(r => r.AppId == appId);
                 Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
             }
@@ -596,6 +604,40 @@ namespace LunaStore.App.Services
                 Settings.DownloadHistory = JsonConvert.SerializeObject(_records);
             }
             RefreshLiveTile();
+        }
+
+        public void BeginInstall(long appId, string title, string iconUrl, string version)
+        {
+            var item = Active.FirstOrDefault(x => x.AppId == appId && x.IsActive);
+            if (item == null)
+            {
+                item = new DownloadItem
+                {
+                    AppId = appId,
+                    Title = title,
+                    IconUrl = iconUrl,
+                    Version = version,
+                    IsActive = true,
+                    Progress = 1
+                };
+                Active.Insert(0, item);
+            }
+            item.IsInstalling = true;
+        }
+
+        public async Task EndInstallAsync(long appId, bool installed, string status)
+        {
+            var item = Active.FirstOrDefault(x => x.AppId == appId && x.IsInstalling);
+            if (item != null)
+            {
+                item.IsInstalling = false;
+                item.IsActive = false;
+                item.Status = status ?? string.Empty;
+                Active.Remove(item);
+            }
+            if (!installed) return;
+            MarkInstalled(appId);
+            if (Settings.AutoClearCache) await RemoveRecordForAppAsync(appId);
         }
 
         static List<DownloadRecord> Load()

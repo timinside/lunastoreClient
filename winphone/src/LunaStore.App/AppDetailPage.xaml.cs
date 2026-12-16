@@ -211,14 +211,20 @@ namespace LunaStore.App
                             Settings.DevicePortalPassword = code;
                         }
                         Status.Text = Strings.Get("SelfUpdateInstalling");
-                        Status.Text = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
-                        return;
-                    }
-                    catch (Exception ex)
-                    {
-                        Status.Text = ex.Message;
-                        return;
-                    }
+                        App.Downloads.BeginInstall(_app.Id, _app.Title, _app.IconUrl, _record?.Version ?? _app.Version);
+                        try
+                        {
+                            var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
+                            Status.Text = result;
+                            await App.Downloads.EndInstallAsync(_app.Id, method == "3" || method == "4", result);
+                            return;
+                        }
+                        catch (Exception ex)
+                        {
+                            Status.Text = ex.Message;
+                            await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
+                            return;
+                        }
                 }
             }
 
@@ -256,12 +262,18 @@ namespace LunaStore.App
                             Settings.DevicePortalPassword = code;
                         }
                         Status.Text = Strings.Get("SelfUpdateInstalling");
-                        Status.Text = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
-                    }
-                    catch (Exception ex)
-                    {
-                        Status.Text = ex.Message;
-                    }
+                        App.Downloads.BeginInstall(_app.Id, _app.Title, _app.IconUrl, _distribution.Version);
+                        try
+                        {
+                            var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code);
+                            Status.Text = result;
+                            await App.Downloads.EndInstallAsync(_app.Id, method == "3" || method == "4", result);
+                        }
+                        catch (Exception ex)
+                        {
+                            Status.Text = ex.Message;
+                            await App.Downloads.EndInstallAsync(_app.Id, false, ex.Message);
+                        }
                 }
                 await LoadAsync(_app.Id);
             }

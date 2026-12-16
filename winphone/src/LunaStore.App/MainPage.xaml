@@ -420,6 +420,7 @@
                         <HyperlinkButton x:Uid="ApiDocsButton" Grid.Row="20" Grid.ColumnSpan="2" Margin="0,4,0,0" Click="ApiDocs_Click" />
                         <HyperlinkButton Grid.Row="21" Grid.ColumnSpan="2" Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,6,0,0" />
                         <HyperlinkButton Grid.Row="22" Grid.ColumnSpan="2" Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" Margin="0,4,0,0" />
+                        <ToggleSwitch x:Name="AutoClearCacheToggle" x:Uid="AutoClearCacheToggle" Grid.Row="23" Grid.ColumnSpan="2" Margin="0,12,0,0" Toggled="AutoClearCacheToggle_Toggled" />
                     </Grid>
                 </ScrollViewer>
             

@@ -54,6 +54,12 @@ namespace LunaStore.App.Services
             set => Store.Values["allow_incompatible"] = value;
         }
 
+        public static bool AutoClearCache
+        {
+            get => Store.Values.TryGetValue("auto_clear_cache", out var value) && value is bool b && b;
+            set => Store.Values["auto_clear_cache"] = value;
+        }
+
         public static bool DebugEnabled
         {
             get => Store.Values.TryGetValue("debug", out var value) && value is bool b && b;

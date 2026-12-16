@@ -405,6 +405,7 @@ namespace LunaStore.App
         void ApplySettingsState()
         {
             AllowIncompatibleToggle.IsOn = Settings.AllowIncompatibleDownloads;
+            AutoClearCacheToggle.IsOn = Settings.AutoClearCache;
             CheckUpdatesOnLaunchToggle.IsOn = Settings.CheckUpdatesOnLaunch;
         }
 
@@ -1410,13 +1411,16 @@ namespace LunaStore.App
             {
                 var file = await App.Downloads.DownloadAsync(update.AppId, update.Title, update.IconUrl, update.NewVersion, update.DistributionId, true);
                 RefreshDownloads();
+                App.Downloads.BeginInstall(update.AppId, update.Title, update.IconUrl, update.NewVersion);
                 try
                 {
                     await Launcher.LaunchFileAsync(file);
+                    await App.Downloads.EndInstallAsync(update.AppId, false, Strings.Get("SelfUpdateReady"));
                 }
                 catch (Exception ex)
                 {
                     RecordDebug("update-launch", ex);
+                    await App.Downloads.EndInstallAsync(update.AppId, false, ex.Message);
                 }
             }
             catch (Exception ex)
@@ -1577,6 +1581,11 @@ namespace LunaStore.App
         void AllowIncompatibleToggle_Toggled(object sender, RoutedEventArgs e)
         {
             Settings.AllowIncompatibleDownloads = AllowIncompatibleToggle.IsOn;
+        }
+
+        void AutoClearCacheToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            Settings.AutoClearCache = AutoClearCacheToggle.IsOn;
         }
 
 

@@ -216,5 +216,6 @@
   <data name="DocumentationButton.Content" xml:space="preserve"><value>Документация LunaStore</value></data>
   <data name="DocsTitle.Text" xml:space="preserve"><value>Документация LunaStore</value></data>
   <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 Документация</value></data>
+  <data name="AutoClearCacheToggle.Header" xml:space="preserve"><value>Авто-очистка кэша</value></data>
 </root>
 
