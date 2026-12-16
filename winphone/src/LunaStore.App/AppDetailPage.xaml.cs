@@ -205,7 +205,7 @@ namespace LunaStore.App
                 return;
             }
 
-            if (_hasFile && _canLaunch)
+            if (_hasFile && _canLaunch && _app.Id != SelfUpdate.AppId)
             {
                 var file = await App.Downloads.GetDownloadedFileAsync(_app.Id);
                 if (file != null && DownloadManager.IsPackageFile(file.Name))

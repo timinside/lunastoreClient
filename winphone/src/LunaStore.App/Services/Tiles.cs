@@ -142,25 +142,25 @@ namespace LunaStore.App.Services
             string line2;
             if (updatesCount > 0)
             {
-                line1 = en ? ("Updates: " + updatesCount) : ("Обновления: " + updatesCount);
-                line2 = en ? "Open LunaStore" : "Открой LunaStore";
+                line1 = en ? ("Updates: " + updatesCount) : ("\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F: " + updatesCount);
+                line2 = en ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore";
             }
             else
             {
-                line1 = en ? "Everything is up to date" : "Всё актуально";
-                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "Проверено: ") + FormatTime(lastCheck.Value)) : (en ? "Open LunaStore" : "Открой LunaStore");
+                line1 = en ? "Everything is up to date" : "\u0412\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E";
+                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "\u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E: ") + FormatTime(lastCheck.Value)) : (en ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore");
             }
             return BuildCard(line1, line2, en, DateTimeOffset.Now.AddHours(6));
         }
 
         static string queueTitleLine(string queueTitle, int queueWaiting, bool en)
         {
-            return en ? "Downloading..." : "Загрузка...";
+            return en ? "Downloading..." : "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430...";
         }
 
         static string queueStatusLine(int queueWaiting, bool en)
-        {
-            if (queueWaiting > 0) return en ? (queueWaiting + " more waiting") : ("Ещё в очереди: " + queueWaiting);
+            if (queueWaiting > 0) return en ? (queueWaiting + " more waiting") : ("\u0415\u0449\u0451 \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u0438: " + queueWaiting);
+            return en ? "Current download is active" : "\u0418\u0434\u0451\u0442 \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430";
             return en ? "Current download is active" : "Идёт текущая загрузка";
         }
 
@@ -178,35 +178,12 @@ namespace LunaStore.App.Services
                 }
                 : new[]
                 {
-                    "твой телефон ещё жив =3",
-                    catalogCount > 0 ? ("Сейчас в каталоге: " + catalogCount) : "LunaStore на связи =3",
-                    lastCheck.HasValue ? ("Проверка: " + FormatTime(lastCheck.Value)) : "магазин всё ещё с тобой =3",
-                    updatesCount > 0 ? ("Ждут обновления: " + updatesCount) : "всё актуально =3",
-                    "твой телефон - не мусорка =1",
-                    "скучная коллекция? исправь =1"
-                };
-            return pool[Math.Abs(index) % pool.Length];
-        }
-static string PickHeading(bool en, int index, int catalogCount, DateTimeOffset? lastCheck, int updatesCount)
-        {
-            var pool = en
-                ? new[]
-                {
-                    "your phone still has power =3",
-                    catalogCount > 0 ? ("In catalog now: " + catalogCount + " apps") : "LunaStore is here =3",
-                    lastCheck.HasValue ? ("Last check: " + FormatTime(lastCheck.Value)) : "the store is still with you =3",
-                    updatesCount > 0 ? ("Updates waiting: " + updatesCount) : "everything is up to date",
-                    "your phone is not trash =1",
-                    "boring collection? fix it =1"
-                }
-                : new[]
-                {
-                    "твой телефон ещё жив =3",
-                    catalogCount > 0 ? ("Сейчас в каталоге: " + catalogCount) : "LunaStore на связи =3",
-                    lastCheck.HasValue ? ("Проверка: " + FormatTime(lastCheck.Value)) : "магазин всё ещё с тобой =3",
-                    updatesCount > 0 ? ("Ждут обновления: " + updatesCount) : "всё актуально =3",
-                    "твой телефон — не мусорка =1",
-                    "скучная коллекция? исправь =1"
+                    "\u0442\u0432\u043E\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0435\u0449\u0451 \u0436\u0438\u0432 =3",
+                    catalogCount > 0 ? ("\u0421\u0435\u0439\u0447\u0430\u0441 \u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435: " + catalogCount) : "LunaStore \u043D\u0430 \u0441\u0432\u044F\u0437\u0438 =3",
+                    lastCheck.HasValue ? ("\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430: " + FormatTime(lastCheck.Value)) : "\u043C\u0430\u0433\u0430\u0437\u0438\u043D \u0432\u0441\u0451 \u0435\u0449\u0451 \u0441 \u0442\u043E\u0431\u043E\u0439 =3",
+                    updatesCount > 0 ? ("\u0416\u0434\u0443\u0442 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F: " + updatesCount) : "\u0432\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E =3",
+                    "\u0442\u0432\u043E\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D - \u043D\u0435 \u043C\u0443\u0441\u043E\u0440\u043A\u0430 =1",
+                    "\u0441\u043A\u0443\u0447\u043D\u0430\u044F \u043A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u044F? \u0438\u0441\u043F\u0440\u0430\u0432\u044C =1"
                 };
             return pool[Math.Abs(index) % pool.Length];
         }

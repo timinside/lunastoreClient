@@ -59,11 +59,7 @@ jobs:
           if (-not $signtool) { throw "signtool.exe not found" }
           & $signtool sign /fd SHA256 /a /f "$env:GITHUB_WORKSPACE\LunaStore.pfx" /p lunastore dist/LunaStore.appxbundle
           if ($LASTEXITCODE -ne 0) { throw "signtool sign failed" }
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LunaStore-appxbundle
-          path: dist/LunaStore.appxbundle
+          Copy-Item dist/LunaStore.appxbundle dist/archive/
 
       - uses: actions/upload-artifact@v4
         with:

@@ -1326,10 +1326,10 @@ namespace LunaStore.App
             try
             {
                 await App.Downloads.CheckUpdatesAsync();
-                var updates = App.Downloads.Updates.Where(u => !(u.AppId < 0 && string.IsNullOrWhiteSpace(u.ActionUrl))).ToList();
+                var updates = App.Downloads.Updates.Where(u => !(u.AppId == SelfUpdate.AppId && string.IsNullOrWhiteSpace(u.ActionUrl))).ToList();
                 foreach (var update in updates)
                 {
-                    if (update.AppId < 0)
+                    if (update.AppId == SelfUpdate.AppId && !string.IsNullOrWhiteSpace(update.ActionUrl))
                     {
                         continue;
                     }
@@ -1386,7 +1386,7 @@ namespace LunaStore.App
                 return;
             }
 
-            if (update.AppId < 0)
+            if (update.AppId == SelfUpdate.AppId && !string.IsNullOrWhiteSpace(update.ActionUrl))
             {
                 if (string.IsNullOrWhiteSpace(update.ActionUrl))
                 {

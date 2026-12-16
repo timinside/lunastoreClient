@@ -372,11 +372,25 @@ namespace LunaStore.App.Services
                     var info = await SelfUpdate.CheckAsync();
                     if (info != null)
                     {
+                        var title = Strings.Get("SelfUpdateItemTitle");
+                        var icon = string.Empty;
+                        try
+                        {
+                            var app = await App.Client.GetAppAsync(SelfUpdate.AppId);
+                            if (app != null)
+                            {
+                                if (!string.IsNullOrWhiteSpace(app.Title)) title = app.Title;
+                                if (!string.IsNullOrWhiteSpace(app.IconUrl)) icon = app.IconUrl;
+                            }
+                        }
+                        catch
+                        {
+                        }
                         found.Insert(0, new UpdateItem
                         {
-                            AppId = -1,
-                            Title = Strings.Get("SelfUpdateItemTitle"),
-                            IconUrl = string.Empty,
+                            AppId = SelfUpdate.AppId,
+                            Title = title,
+                            IconUrl = icon,
                             CurrentVersion = Windows.ApplicationModel.Package.Current.Id.Version.Major + "." + Windows.ApplicationModel.Package.Current.Id.Version.Minor + "." + Windows.ApplicationModel.Package.Current.Id.Version.Build,
                             NewVersion = info.Version,
                             DistributionId = 0,
