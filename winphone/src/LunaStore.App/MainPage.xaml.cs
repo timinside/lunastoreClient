@@ -74,6 +74,8 @@ namespace LunaStore.App
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+            SystemNavigationManager.GetForCurrentView().BackRequested -= MainPage_BackRequested;
+            SystemNavigationManager.GetForCurrentView().BackRequested += MainPage_BackRequested;
             if (!_initialized)
             {
                 _initialized = true;
@@ -217,6 +219,47 @@ namespace LunaStore.App
             ScheduleUpdateCheck();
         }
 
+
+        protected override void OnNavigatedFrom(NavigationEventArgs e)
+        {
+            base.OnNavigatedFrom(e);
+            SystemNavigationManager.GetForCurrentView().BackRequested -= MainPage_BackRequested;
+        }
+
+        void MainPage_BackRequested(object sender, BackRequestedEventArgs e)
+        {
+            if (DownloadsOverlay.Visibility == Visibility.Visible)
+            {
+                DownloadsOverlay.Visibility = Visibility.Collapsed;
+                _downloadsTimer?.Stop();
+                e.Handled = true;
+                return;
+            }
+            if (CategoryOverlay.Visibility == Visibility.Visible)
+            {
+                CategoryOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+            if (NotificationsOverlay.Visibility == Visibility.Visible)
+            {
+                NotificationsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+            if (ProfileOverlay.Visibility == Visibility.Visible)
+            {
+                ProfileOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+            if (SettingsOverlay.Visibility == Visibility.Visible)
+            {
+                SettingsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+        }
 
         async Task LoadPlatformsAsync()
         {

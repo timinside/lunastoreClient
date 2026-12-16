@@ -363,8 +363,8 @@
                         <TextBlock x:Uid="UpdateCheckIntervalLabel" Margin="0,8,0,0" />
                         <ComboBox x:Name="UpdateCheckIntervalBox" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
 
-                        <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" />
+                        <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" Visibility="Collapsed" />
+                        <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
                         <TextBlock x:Uid="ForceUpdateMethodLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="ForceUpdateMethodBox" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
                         <TextBlock x:Name="ForceUpdateMethodHintText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
