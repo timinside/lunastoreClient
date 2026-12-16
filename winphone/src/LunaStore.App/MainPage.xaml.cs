@@ -1031,7 +1031,7 @@ namespace LunaStore.App
 
         void MainPage_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            HeaderUserName.Visibility = e.NewSize.Width < 500 ? Visibility.Collapsed : Visibility.Visible;
+            ApplyProfileDisplayMode();
         }
 
         void UpdateHeaderUser(string name, string avatarUrl)
@@ -1056,6 +1056,7 @@ namespace LunaStore.App
             var hasName = !string.IsNullOrWhiteSpace(HeaderUserName.Text) && HeaderUserName.Text != "Guest";
             var showAvatar = mode != "name";
             var showName = mode == "avatar_name" || mode == "name" || (mode == "dynamic" && hasName);
+            if (ActualWidth > 0 && ActualWidth < 500 && mode != "name") showName = false;
             HeaderAvatarGrid.Visibility = showAvatar ? Visibility.Visible : Visibility.Collapsed;
             HeaderUserName.Visibility = showName ? Visibility.Visible : Visibility.Collapsed;
             HeaderAvatarGrid.Margin = showName && showAvatar ? new Thickness(0, 0, 6, 0) : new Thickness(0);

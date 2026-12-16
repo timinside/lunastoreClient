@@ -90,7 +90,7 @@ namespace LunaStore.App
                 _record = App.Downloads.GetRecordForApp(id);
                 _hasFile = _record != null && await App.Downloads.HasDownloadedFileAsync(id);
                 _fileName = _record?.FileName ?? string.Empty;
-                var isPackage = Downloads.IsPackageFile(_fileName);
+                var isPackage = DownloadManager.IsPackageFile(_fileName);
 
                 Compatibility.Text = string.Empty;
                 Compatibility.Visibility = Visibility.Collapsed;
@@ -204,7 +204,7 @@ namespace LunaStore.App
             if (_hasFile && _canLaunch)
             {
                 var file = await App.Downloads.GetDownloadedFileAsync(_app.Id);
-                if (file != null && Downloads.IsPackageFile(file.Name))
+                if (file != null && DownloadManager.IsPackageFile(file.Name))
                 {
                     var method = Settings.ForceUpdateMethod;
                     string code = null;
@@ -252,7 +252,7 @@ namespace LunaStore.App
                 var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id, _canLaunch);
                 Status.Text = Strings.Get("SavedText") + " " + file.Path;
                 _hasFile = true;
-                if (_canLaunch && Downloads.IsPackageFile(file.Name))
+                if (_canLaunch && DownloadManager.IsPackageFile(file.Name))
                 {
                     var method = Settings.ForceUpdateMethod;
                     string code = null;
