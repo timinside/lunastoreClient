@@ -384,21 +384,21 @@
                         </Grid.RowDefinitions>
 
                         <TextBlock x:Uid="LanguageLabel" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0" />
-                        <ComboBox x:Name="LanguageBox" Grid.Column="1" VerticalAlignment="Center" SelectionChanged="LanguageBox_SelectionChanged" />
+                        <ComboBox x:Name="LanguageBox" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="LanguageBox_SelectionChanged" />
 
                         <TextBlock x:Uid="PlatformLabel" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="PlatformBox" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
+                        <ComboBox x:Name="PlatformBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
                         <ToggleSwitch x:Name="AllowIncompatibleToggle" x:Uid="AllowIncompatibleToggle" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,6,0,0" Toggled="AllowIncompatibleToggle_Toggled" />
                         <TextBlock x:Uid="AllowIncompatibleHint" Grid.Row="3" Grid.ColumnSpan="2" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
 
                         <TextBlock x:Uid="ServerLabel" Grid.Row="4" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <TextBox x:Name="SettingsServerBox" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" Text="api.lunastore.app" />
+                        <TextBox x:Name="SettingsServerBox" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" Text="api.lunastore.app" />
                         <TextBlock x:Uid="ThemeLabel" Grid.Row="5" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="ThemeBox" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ThemeBox_SelectionChanged" />
+                        <ComboBox x:Name="ThemeBox" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ThemeBox_SelectionChanged" />
                         <TextBlock x:Uid="ProfileDisplayLabel" Grid.Row="6" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="ProfileDisplayBox" Grid.Row="6" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
+                        <ComboBox x:Name="ProfileDisplayBox" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
                         <TextBlock x:Uid="TimeFormatLabel" Grid.Row="7" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="TimeFormatBox" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="TimeFormatBox_SelectionChanged" />
+                        <ComboBox x:Name="TimeFormatBox" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="TimeFormatBox_SelectionChanged" />
                         <Button x:Uid="RestartButton" Grid.Row="8" Grid.ColumnSpan="2" Margin="0,6,0,0" Click="Restart_Click" />
 
                         <TextBlock x:Uid="StorageLabel" Grid.Row="9" Grid.ColumnSpan="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,8,0,0" />
@@ -406,15 +406,15 @@
                         <Button x:Uid="ClearCacheButton" Grid.Row="11" Grid.ColumnSpan="2" Margin="0,6,0,0" Click="ClearCache_Click" />
                         <ToggleSwitch x:Name="CheckUpdatesOnLaunchToggle" x:Uid="CheckUpdatesOnLaunchToggle" Grid.Row="12" Grid.ColumnSpan="2" Margin="0,6,0,0" Toggled="CheckUpdatesOnLaunchToggle_Toggled" />
                         <TextBlock x:Uid="UpdateCheckIntervalLabel" Grid.Row="13" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="UpdateCheckIntervalBox" Grid.Row="13" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
+                        <ComboBox x:Name="UpdateCheckIntervalBox" Grid.Row="13" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
                         <TextBlock x:Uid="NotificationCheckIntervalLabel" Grid.Row="14" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="NotificationCheckIntervalBox" Grid.Row="14" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
+                        <ComboBox x:Name="NotificationCheckIntervalBox" Grid.Row="14" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
                         <Button x:Uid="DocumentationButton" Grid.Row="15" Grid.ColumnSpan="2" Margin="0,6,0,0" Click="Documentation_Click" />
 
                         <TextBlock x:Uid="InstallMethodLabel" Grid.Row="16" VerticalAlignment="Center" Margin="0,6,8,0" Visibility="Collapsed" />
-                        <ComboBox x:Name="InstallMethodBox" Grid.Row="16" Grid.Column="1" Margin="0,6,0,0" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
+                        <ComboBox x:Name="InstallMethodBox" Grid.Row="16" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
                         <TextBlock x:Uid="ForceUpdateMethodLabel" Grid.Row="17" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,6,8,0" />
-                        <ComboBox x:Name="ForceUpdateMethodBox" Grid.Row="17" Grid.Column="1" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
+                        <ComboBox x:Name="ForceUpdateMethodBox" Grid.Row="17" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,6,0,0" SelectionChanged="ForceUpdateMethodBox_SelectionChanged" />
                         <TextBlock x:Name="ForceUpdateMethodHintText" Grid.Row="18" Grid.ColumnSpan="2" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
                         <TextBlock x:Uid="AboutText" Grid.Row="19" Grid.ColumnSpan="2" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,12,0,0" />
                         <HyperlinkButton x:Uid="ApiDocsButton" Grid.Row="20" Grid.ColumnSpan="2" Margin="0,4,0,0" Click="ApiDocs_Click" />
