@@ -49,7 +49,8 @@ namespace LunaStore.App
 
             SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
             ThemeService.Apply();
-            Tiles.Update(null);
+            Tiles.RestoreLastCheck();
+            Tiles.Refresh(false, null, 0);
             Window.Current.Activate();
         }
 
