@@ -182,4 +182,11 @@
   <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Install method</value></data>
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Run installer file</value></data>
   <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Download only</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Connection check</value></data>
+  <data name="HealthRetryButton.Content" xml:space="preserve"><value>Retry</value></data>
+  <data name="HealthCheckingText" xml:space="preserve"><value>Checking connection...</value></data>
+  <data name="HealthErrorText" xml:space="preserve"><value>Could not connect to LunaStore. Check your internet connection and try again.</value></data>
+  <data name="HealthOkText" xml:space="preserve"><value>Connection is OK</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Loading...</value></data>
 </root>

@@ -18,6 +18,12 @@ namespace LunaStore.App.Services
             set => Store.Values["language"] = value;
         }
 
+        public static bool LanguageChosen
+        {
+            get => Store.Values.TryGetValue("language_chosen", out var value) && value is bool b && b;
+            set => Store.Values["language_chosen"] = value;
+        }
+
         public static string Theme
         {
             get => Store.Values.TryGetValue("theme", out var value) ? (string)value : "system";

@@ -100,7 +100,9 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" Margin="0,0,8,0" />
+            <Button Click="Logo_Click" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,8,0" MinWidth="0" MinHeight="0">
+                <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" />
+            </Button>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="LunaStore" Style="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBlock x:Name="VersionText" Margin="6,0,0,0" VerticalAlignment="Bottom" FontSize="12" Foreground="{ThemeResource MutedBrush}" />
@@ -345,7 +347,16 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-            <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Margin="12,8" Click="CloseSettingsOverlay_Click" />
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Click="CloseSettingsOverlay_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Uid="SettingsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </Grid>
             <Grid Grid.Row="1">
 
                 <ScrollViewer>
@@ -508,6 +519,49 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
+        </Grid>
+        <Grid x:Name="HealthErrorOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <TextBlock x:Uid="HealthTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="0,8,0,8" />
+            </Grid>
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+                <TextBlock Text="&#x2601;" FontSize="72" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
+                <TextBlock Text=";(" FontSize="28" HorizontalAlignment="Center" Margin="0,4,0,0" Foreground="{ThemeResource MutedBrush}" />
+                <TextBlock x:Name="HealthErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" Foreground="{ThemeResource MutedBrush}" />
+                <Button x:Name="HealthRetryButton" x:Uid="HealthRetryButton" Margin="0,20,0,0" HorizontalAlignment="Center" Click="HealthRetry_Click" />
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="HealthCheckOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Click="CloseHealthCheck_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Uid="HealthTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </Grid>
+            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+                <ProgressRing x:Name="HealthCheckRing" IsActive="False" Width="48" Height="48" />
+                <TextBlock x:Name="HealthCheckStatusText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" />
+                <Button x:Name="HealthCheckRunButton" x:Uid="HealthRetryButton" Margin="0,20,0,0" HorizontalAlignment="Center" Click="HealthCheckRun_Click" />
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="SplashOverlay" Grid.RowSpan="2" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Visibility="Visible">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image Width="96" Height="96" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" />
+                <ProgressRing IsActive="True" Width="48" Height="48" Margin="0,24,0,0" />
+                <TextBlock x:Name="SplashStatusText" Margin="0,12,0,0" Foreground="{ThemeResource MutedBrush}" HorizontalAlignment="Center" TextAlignment="Center" />
+            </StackPanel>
         </Grid>
     </Grid>
 </Page>

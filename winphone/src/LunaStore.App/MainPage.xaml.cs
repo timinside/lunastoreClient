@@ -24,9 +24,12 @@ namespace LunaStore.App
         bool _languageReady;
         bool _collectionsMode = true;
         bool _initialized;
+        bool _startupReady;
+        int _logoTaps;
         Windows.UI.Xaml.DispatcherTimer _searchTimer;
         Windows.UI.Xaml.DispatcherTimer _downloadsTimer;
         Windows.UI.Xaml.DispatcherTimer _updateTimer;
+        Windows.UI.Xaml.DispatcherTimer _logoTapTimer;
         string _searchPending = string.Empty;
         long _appOfDayId;
 
@@ -80,6 +83,17 @@ namespace LunaStore.App
             if (!_initialized)
             {
                 _initialized = true;
+                SplashOverlay.Visibility = Visibility.Visible;
+                await EnsureLanguageChosenAsync();
+                SplashStatusText.Text = Strings.Get("HealthCheckingText");
+                var ok = await CheckHealthAsync();
+                if (!ok)
+                {
+                    SplashOverlay.Visibility = Visibility.Collapsed;
+                    ShowHealthError(Strings.Get("HealthErrorText"));
+                    return;
+                }
+                SplashStatusText.Text = Strings.Get("LoadingText");
                 SetupLanguages();
                 await LoadPlatformsAsync();
                 await LoadCategoriesAsync();
@@ -89,8 +103,11 @@ namespace LunaStore.App
                     _ = RunUpdateCheckAsync();
                 }
                 ScheduleUpdateCheck();
+                _startupReady = true;
+                SplashOverlay.Visibility = Visibility.Collapsed;
             }
 
+            if (!_startupReady) return;
             ApplySettingsState();
             await LoadCatalogAsync();
             if (App.Client.IsAuthenticated)
@@ -100,6 +117,119 @@ namespace LunaStore.App
 
             RefreshDownloads();
             await RefreshStorageAsync();
+        }
+
+        async Task EnsureLanguageChosenAsync()
+        {
+            if (Settings.LanguageChosen) return;
+            var panel = new StackPanel();
+            panel.Children.Add(new TextBlock { Text = "Choose language / Выберите язык", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+            var en = new RadioButton { Content = "English", Tag = "en-US", IsChecked = true };
+            var ru = new RadioButton { Content = "Русский", Tag = "ru-RU" };
+            panel.Children.Add(en);
+            panel.Children.Add(ru);
+            var dialog = new ContentDialog { Title = "LunaStore", Content = panel, PrimaryButtonText = "OK" };
+            await dialog.ShowAsync();
+            var lang = ru.IsChecked == true ? "ru-RU" : "en-US";
+            Settings.Language = lang;
+            Settings.LanguageChosen = true;
+            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = lang;
+            App.ApplyApiLanguage();
+        }
+
+        async Task<bool> CheckHealthAsync()
+        {
+            try
+            {
+                var h = await App.Client.GetHealthAsync();
+                return h != null && string.Equals(h.Status, "ok", StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        void ShowHealthError(string text)
+        {
+            HealthErrorText.Text = text ?? string.Empty;
+            HealthErrorOverlay.Visibility = Visibility.Visible;
+        }
+
+        async void HealthRetry_Click(object sender, RoutedEventArgs e)
+        {
+            HealthErrorOverlay.Visibility = Visibility.Collapsed;
+            SplashOverlay.Visibility = Visibility.Visible;
+            SplashStatusText.Text = Strings.Get("HealthCheckingText");
+            var ok = await CheckHealthAsync();
+            if (!ok)
+            {
+                SplashOverlay.Visibility = Visibility.Collapsed;
+                ShowHealthError(Strings.Get("HealthErrorText"));
+                return;
+            }
+            if (!_startupReady)
+            {
+                SplashStatusText.Text = Strings.Get("LoadingText");
+                try
+                {
+                    SetupLanguages();
+                    await LoadPlatformsAsync();
+                    await LoadCategoriesAsync();
+                    await LoadHomeAsync();
+                    if (Settings.CheckUpdatesOnLaunch) _ = RunUpdateCheckAsync();
+                    ScheduleUpdateCheck();
+                    _startupReady = true;
+                    ApplySettingsState();
+                    await LoadCatalogAsync();
+                    if (App.Client.IsAuthenticated) await LoadProfileAsync();
+                    RefreshDownloads();
+                    await RefreshStorageAsync();
+                }
+                catch (Exception ex)
+                {
+                    RecordDebug("init", ex);
+                    SplashOverlay.Visibility = Visibility.Collapsed;
+                    ShowHealthError(ex.Message);
+                    return;
+                }
+            }
+            SplashOverlay.Visibility = Visibility.Collapsed;
+            HealthErrorOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        void Logo_Click(object sender, RoutedEventArgs e)
+        {
+            _logoTaps++;
+            if (_logoTapTimer == null)
+            {
+                _logoTapTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+                _logoTapTimer.Tick += (s, a) => { _logoTapTimer.Stop(); _logoTaps = 0; };
+            }
+            _logoTapTimer.Stop();
+            _logoTapTimer.Start();
+            if (_logoTaps >= 5)
+            {
+                _logoTaps = 0;
+                _logoTapTimer.Stop();
+                HealthCheckOverlay.Visibility = Visibility.Visible;
+                HealthCheckStatusText.Text = Strings.Get("HealthCheckingText");
+                HealthCheckRing.IsActive = false;
+            }
+        }
+
+        void CloseHealthCheck_Click(object sender, RoutedEventArgs e)
+        {
+            HealthCheckOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        async void HealthCheckRun_Click(object sender, RoutedEventArgs e)
+        {
+            HealthCheckRing.IsActive = true;
+            HealthCheckStatusText.Text = Strings.Get("HealthCheckingText");
+            var ok = await CheckHealthAsync();
+            HealthCheckRing.IsActive = false;
+            HealthCheckStatusText.Text = ok ? Strings.Get("HealthOkText") : Strings.Get("HealthErrorText");
         }
 
         void SetupLanguages()
@@ -241,6 +371,17 @@ namespace LunaStore.App
 
         void MainPage_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (SplashOverlay.Visibility == Visibility.Visible || HealthErrorOverlay.Visibility == Visibility.Visible)
+            {
+                e.Handled = true;
+                return;
+            }
+            if (HealthCheckOverlay.Visibility == Visibility.Visible)
+            {
+                HealthCheckOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
             if (DownloadsOverlay.Visibility == Visibility.Visible)
             {
                 DownloadsOverlay.Visibility = Visibility.Collapsed;

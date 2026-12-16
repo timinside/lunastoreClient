@@ -182,4 +182,11 @@
   <data name="DeveloperStatusText" xml:space="preserve"><value>Разработчик</value></data>
   <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
   <data name="MyAppsHeader.Text" xml:space="preserve"><value>Мои приложения</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Настройки</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Проверка подключения</value></data>
+  <data name="HealthRetryButton.Content" xml:space="preserve"><value>Повторить</value></data>
+  <data name="HealthCheckingText" xml:space="preserve"><value>Проверяем подключение...</value></data>
+  <data name="HealthErrorText" xml:space="preserve"><value>Не удалось подключиться к LunaStore. Проверь интернет и попробуй снова.</value></data>
+  <data name="HealthOkText" xml:space="preserve"><value>Подключение в порядке</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Загрузка...</value></data>
 </root>
