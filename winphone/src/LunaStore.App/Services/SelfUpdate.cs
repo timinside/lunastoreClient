@@ -16,7 +16,7 @@ namespace LunaStore.App.Services
     public static class SelfUpdate
     {
         public const long AppId = 958;
-        public static async Task<SelfUpdateInfo> CheckAsync()
+        public static async Task<SelfUpdateInfo> GetLatestAsync()
         {
             var client = new System.Net.Http.HttpClient();
             client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/1.0");
@@ -27,10 +27,6 @@ namespace LunaStore.App.Services
             var m = Regex.Match(name + " " + tag, @"(\d+\.\d+\.\d+(?:\.\d+)?)");
             var version = m.Success ? m.Groups[1].Value : string.Empty;
             if (string.IsNullOrWhiteSpace(version)) return null;
-
-            var current = Package.Current.Id.Version;
-            var currentVersion = current.Major + "." + current.Minor + "." + current.Build + "." + current.Revision;
-            if (!IsNewer(version, currentVersion)) return null;
 
             var arch = Package.Current.Id.Architecture.ToString().ToLowerInvariant();
             var want = arch.Contains("arm") ? "arm" : "x86";
@@ -50,6 +46,16 @@ namespace LunaStore.App.Services
             }
             if (string.IsNullOrWhiteSpace(url)) url = (string)release["html_url"] ?? "https://github.com/timinside/lunastoreClient/releases/latest";
             return new SelfUpdateInfo(version, url);
+        }
+
+        public static async Task<SelfUpdateInfo> CheckAsync()
+        {
+            var info = await GetLatestAsync();
+            if (info == null) return null;
+            var current = Package.Current.Id.Version;
+            var currentVersion = current.Major + "." + current.Minor + "." + current.Build + "." + current.Revision;
+            if (!IsNewer(info.Version, currentVersion)) return null;
+            return info;
         }
 
         static bool IsNewer(string remote, string local)

@@ -553,11 +553,18 @@
                 </Button>
                 <TextBlock Grid.Column="1" x:Uid="HealthTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
             </Grid>
-            <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
-                <ProgressRing x:Name="HealthCheckRing" IsActive="False" Width="48" Height="48" />
-                <TextBlock x:Name="HealthCheckStatusText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" />
-                <Button x:Name="HealthCheckRunButton" x:Uid="HealthRetryButton" Margin="0,20,0,0" HorizontalAlignment="Center" Click="HealthCheckRun_Click" />
-            </StackPanel>
+            <ScrollViewer Grid.Row="1">
+                <StackPanel Margin="24" MaxWidth="420">
+                    <TextBlock x:Uid="ConnectionCheckLabel" Style="{StaticResource BodyTextBlockStyle}" />
+                    <ProgressRing x:Name="HealthCheckRing" IsActive="False" Width="40" Height="40" Margin="0,12,0,0" HorizontalAlignment="Left" />
+                    <TextBlock x:Name="HealthCheckStatusText" TextWrapping="Wrap" Margin="0,12,0,0" />
+                    <Button x:Name="HealthCheckRunButton" x:Uid="HealthRetryButton" Margin="0,12,0,0" Click="HealthCheckRun_Click" />
+                    <TextBlock x:Uid="SelfUpdateCheckLabel" Style="{StaticResource BodyTextBlockStyle}" Margin="0,24,0,0" />
+                    <TextBlock x:Name="SelfUpdateCurrentText" Margin="0,8,0,0" Foreground="{ThemeResource MutedBrush}" />
+                    <TextBlock x:Name="SelfUpdateLatestText" Margin="0,4,0,0" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
+                    <Button x:Name="SelfUpdateCheckButton" x:Uid="SelfUpdateCheckButton" Margin="0,12,0,0" Click="SelfUpdateCheck_Click" />
+                </StackPanel>
+            </ScrollViewer>
         </Grid>
         <Grid x:Name="SplashOverlay" Grid.RowSpan="2" Background="#4A4A9A" Visibility="Visible">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">

@@ -183,7 +183,7 @@
   <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
   <data name="MyAppsHeader.Text" xml:space="preserve"><value>Мои приложения</value></data>
   <data name="SettingsTitle.Text" xml:space="preserve"><value>Настройки</value></data>
-  <data name="HealthTitle.Text" xml:space="preserve"><value>Проверка подключения</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Диагностика</value></data>
   <data name="HealthRetryButton.Content" xml:space="preserve"><value>Повторить</value></data>
   <data name="HealthCheckingText" xml:space="preserve"><value>Проверяем подключение...</value></data>
   <data name="HealthErrorText" xml:space="preserve"><value>Не удалось подключиться к LunaStore. Проверь интернет и попробуй снова.</value></data>
@@ -196,4 +196,10 @@
   <data name="TimeFormat24" xml:space="preserve"><value>24-часовой</value></data>
   <data name="TimeFormat12" xml:space="preserve"><value>12-часовой</value></data>
   <data name="ServerLabel.Text" xml:space="preserve"><value>Сервер</value></data>
+  <data name="ConnectionCheckLabel.Text" xml:space="preserve"><value>Подключение</value></data>
+  <data name="SelfUpdateCheckLabel.Text" xml:space="preserve"><value>Самообновление</value></data>
+  <data name="SelfUpdateCheckButton.Content" xml:space="preserve"><value>Проверить обновление</value></data>
+  <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Текущая версия: {0}</value></data>
+  <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Последняя версия: {0}</value></data>
+  <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Последняя версия: недоступна</value></data>
 </root>

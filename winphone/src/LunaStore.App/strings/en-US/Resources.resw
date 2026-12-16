@@ -183,7 +183,7 @@
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Run installer file</value></data>
   <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Download only</value></data>
   <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
-  <data name="HealthTitle.Text" xml:space="preserve"><value>Connection check</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Diagnostics</value></data>
   <data name="HealthRetryButton.Content" xml:space="preserve"><value>Retry</value></data>
   <data name="HealthCheckingText" xml:space="preserve"><value>Checking connection...</value></data>
   <data name="HealthErrorText" xml:space="preserve"><value>Could not connect to LunaStore. Check your internet connection and try again.</value></data>
@@ -196,4 +196,10 @@
   <data name="TimeFormat24" xml:space="preserve"><value>24-hour</value></data>
   <data name="TimeFormat12" xml:space="preserve"><value>12-hour</value></data>
   <data name="ServerLabel.Text" xml:space="preserve"><value>Server</value></data>
+  <data name="ConnectionCheckLabel.Text" xml:space="preserve"><value>Connection</value></data>
+  <data name="SelfUpdateCheckLabel.Text" xml:space="preserve"><value>Self-update</value></data>
+  <data name="SelfUpdateCheckButton.Content" xml:space="preserve"><value>Check update</value></data>
+  <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Current version: {0}</value></data>
+  <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Latest version: {0}</value></data>
+  <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Latest version: not available</value></data>
 </root>

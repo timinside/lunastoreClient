@@ -222,6 +222,10 @@ namespace LunaStore.App
                 _logoTaps = 0;
                 _logoTapTimer.Stop();
                 HealthCheckOverlay.Visibility = Visibility.Visible;
+                var v = Windows.ApplicationModel.Package.Current.Id.Version;
+                var cur = v.Major + "." + v.Minor + "." + v.Build + "." + v.Revision;
+                SelfUpdateCurrentText.Text = string.Format(Strings.Get("SelfUpdateCurrentVersionText"), cur);
+                SelfUpdateLatestText.Text = Strings.Get("SelfUpdateLatestUnknownText");
                 HealthCheckRing.IsActive = true;
                 HealthCheckStatusText.Text = Strings.Get("HealthCheckingText");
                 var ok = await CheckHealthAsync();
@@ -242,6 +246,23 @@ namespace LunaStore.App
             var ok = await CheckHealthAsync();
             HealthCheckRing.IsActive = false;
             HealthCheckStatusText.Text = ok ? ("\u2713 " + Strings.Get("HealthOkText")) : Strings.Get("HealthErrorText");
+        }
+
+        async void SelfUpdateCheck_Click(object sender, RoutedEventArgs e)
+        {
+            SelfUpdateLatestText.Text = Strings.Get("HealthCheckingText");
+            try
+            {
+                var info = await SelfUpdate.GetLatestAsync();
+                if (info != null && !string.IsNullOrWhiteSpace(info.Version))
+                    SelfUpdateLatestText.Text = string.Format(Strings.Get("SelfUpdateLatestVersionText"), info.Version);
+                else
+                    SelfUpdateLatestText.Text = Strings.Get("SelfUpdateLatestUnknownText");
+            }
+            catch
+            {
+                SelfUpdateLatestText.Text = Strings.Get("SelfUpdateLatestUnknownText");
+            }
         }
 
         void SetupLanguages()
