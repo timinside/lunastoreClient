@@ -20,10 +20,11 @@ namespace LunaStore.App.Services
         {
             var client = new System.Net.Http.HttpClient();
             client.DefaultRequestHeaders.UserAgent.ParseAdd("LunaStoreWinPhone/0.8");
-            var json = await client.GetStringAsync("https://api.github.com/repos/timinside/lunastoreClient/releases/tags/win10m-latest");
+            var json = await client.GetStringAsync("https://api.github.com/repos/timinside/lunastoreClient/releases/latest");
             var release = Newtonsoft.Json.Linq.JObject.Parse(json);
             var name = (string)release["name"] ?? string.Empty;
-            var m = Regex.Match(name, @"(\d+\.\d+\.\d+(?:\.\d+)?)");
+            var tag = (string)release["tag_name"] ?? string.Empty;
+            var m = Regex.Match(name + " " + tag, @"(\d+\.\d+\.\d+(?:\.\d+)?)");
             var version = m.Success ? m.Groups[1].Value : string.Empty;
             if (string.IsNullOrWhiteSpace(version)) return null;
 
@@ -32,7 +33,7 @@ namespace LunaStore.App.Services
             if (!IsNewer(version, currentVersion)) return null;
 
             var arch = Package.Current.Id.Architecture.ToString().ToLowerInvariant();
-            var want = arch.Contains("arm") ? "LunaStore-ARM.appx" : "LunaStore-x86.appx";
+            var want = arch.Contains("arm") ? "arm" : "x86";
             var assets = release["assets"] as Newtonsoft.Json.Linq.JArray;
             string url = null;
             if (assets != null)
@@ -40,14 +41,14 @@ namespace LunaStore.App.Services
                 foreach (var a in assets)
                 {
                     var n = (string)a["name"] ?? string.Empty;
-                    if (string.Equals(n, want, StringComparison.OrdinalIgnoreCase))
+                    if (n.EndsWith(".appx", StringComparison.OrdinalIgnoreCase) && n.ToLowerInvariant().Contains(want))
                     {
                         url = (string)a["browser_download_url"];
                         break;
                     }
                 }
             }
-            if (string.IsNullOrWhiteSpace(url)) url = "https://github.com/timinside/lunastoreClient/releases/tag/win10m-latest";
+            if (string.IsNullOrWhiteSpace(url)) url = (string)release["html_url"] ?? "https://github.com/timinside/lunastoreClient/releases/latest";
             return new SelfUpdateInfo(version, url);
         }
 

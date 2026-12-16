@@ -8,9 +8,6 @@ on:
       - ".github/workflows/winphone.yml"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
   build:
     runs-on: windows-2022
@@ -54,19 +51,13 @@ jobs:
           Copy-Item out/x86/**/*.appx dist/x86/
           Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
           Copy-Item LunaStore.cer dist/
-          New-Item -ItemType Directory -Force -Path dist_arm,dist_x86,release | Out-Null
+          New-Item -ItemType Directory -Force -Path dist_arm,dist_x86 | Out-Null
           Copy-Item dist/ARM/* dist_arm/
           Copy-Item dist/Dependencies dist_arm/Dependencies -Recurse -Force
           Copy-Item dist/LunaStore.cer dist_arm/
           Copy-Item dist/x86/* dist_x86/
           Copy-Item dist/Dependencies dist_x86/Dependencies -Recurse -Force
           Copy-Item dist/LunaStore.cer dist_x86/
-          $arm = Get-ChildItem dist/ARM/*.appx | Select-Object -First 1
-          $x86 = Get-ChildItem dist/x86/*.appx | Select-Object -First 1
-          Copy-Item $arm.FullName release/LunaStore-ARM.appx
-          Copy-Item $x86.FullName release/LunaStore-x86.appx
-          Copy-Item dist/LunaStore.cer release/LunaStore.cer
-          if (Test-Path dist/Dependencies) { Compress-Archive -Path dist/Dependencies/* -DestinationPath release/Dependencies.zip -Force }
 
       - uses: actions/upload-artifact@v4
         with:
@@ -82,19 +73,3 @@ jobs:
         with:
           name: LunaStore-archive
           path: dist
-
-      - name: Release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [xml]$m = Get-Content winphone/src/LunaStore.App/Package.appxmanifest
-          $ver = $m.Package.Identity.Version
-          Set-Content -Encoding UTF8 release/version.txt $ver
-          $tag = "win10m-latest"
-          gh release delete $tag --repo $env:GITHUB_REPOSITORY --yes 2>$null
-          $global:LASTEXITCODE = 0
-          git tag -f $tag
-          git remote set-url origin "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
-          git push -f origin $tag
-          gh release create $tag release/LunaStore-ARM.appx release/LunaStore-x86.appx release/LunaStore.cer release/Dependencies.zip release/version.txt --repo $env:GITHUB_REPOSITORY --title "LunaStore Win10M $ver" --notes "Automated Win10M build $ver" --prerelease
