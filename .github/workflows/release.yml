@@ -51,8 +51,8 @@ jobs:
         run: |
           $version = "${{ inputs.version }}".Trim()
           New-Item -ItemType Directory -Force -Path dist/bundle,dist/Dependencies | Out-Null
-          Get-ChildItem out/ARM -Recurse -Filter *.appx | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
-          Get-ChildItem out/x86 -Recurse -Filter *.appx | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
+          Get-ChildItem out/ARM -Recurse -Filter *.appx | Where-Object { $_.FullName -notmatch '\\Dependencies\\' } | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
+          Get-ChildItem out/x86 -Recurse -Filter *.appx | Where-Object { $_.FullName -notmatch '\\Dependencies\\' } | ForEach-Object { Copy-Item $_.FullName dist/bundle/ }
           Get-ChildItem out -Recurse -Directory -Filter Dependencies | ForEach-Object { Copy-Item (Join-Path $_.FullName '*') dist/Dependencies -Recurse -Force }
           $makeappx = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter makeappx.exe | Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1).FullName
           if (-not $makeappx) { throw "makeappx.exe not found" }
