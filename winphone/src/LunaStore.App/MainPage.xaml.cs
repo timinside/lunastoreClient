@@ -585,13 +585,8 @@ namespace LunaStore.App
             var clicked = e.ClickedItem as V3Application;
             if (clicked == null)
             {
-                var p = e.ClickedItem?.GetType().GetProperty("App");
-                if (p != null) clicked = p.GetValue(e.ClickedItem) as V3Application;
-            }
-            if (clicked == null)
-            {
-                var p = e.ClickedItem?.GetType().GetProperty("Id");
-                if (p != null && p.GetValue(e.ClickedItem) is long lid) { Frame.Navigate(typeof(AppDetailPage), lid); return; }
+                var row = e.ClickedItem as AppRow;
+                if (row != null) clicked = row.App;
             }
             if (clicked is V3Application app)
             {
@@ -806,7 +801,7 @@ namespace LunaStore.App
                 {
                     var apps = await App.Client.GetAppsAsync(new AppQuery { Author = me.Id, Limit = 100 });
                     var list = Visible(apps.Results);
-                    ProfileAppsList.ItemsSource = list.Select(a => new { App = a, a.Id, a.Title, a.Slogan, a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Visibility.Visible : Visibility.Collapsed }).ToList();
+                    ProfileAppsList.ItemsSource = list.Select(a => new AppRow { App = a, Id = a.Id, Title = a.Title, Slogan = a.Slogan, IconUrl = a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Visibility.Visible : Visibility.Collapsed }).ToList();
                 }
                 catch
                 {

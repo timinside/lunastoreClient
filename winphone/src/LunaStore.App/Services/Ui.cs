@@ -1,10 +1,22 @@
 using System;
 using System.Threading.Tasks;
 using Windows.System;
+using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using LunaStore.Core.Models;
 
 namespace LunaStore.App.Services
 {
+    public sealed class AppRow
+    {
+        public V3Application App { get; set; }
+        public long Id { get; set; }
+        public string Title { get; set; }
+        public string Slogan { get; set; }
+        public string IconUrl { get; set; }
+        public string PrivateLabel { get; set; }
+        public Visibility PrivateVisibility { get; set; }
+    }
     public static class Ui
     {
         public static async Task<bool> ConfirmAsync(string title, string content, string primary)
