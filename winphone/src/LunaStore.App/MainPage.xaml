@@ -358,7 +358,7 @@
                         <TextBlock x:Uid="PlatformLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="PlatformBox" DisplayMemberPath="Name" SelectionChanged="PlatformBox_SelectionChanged" />
                         <TextBlock x:Uid="ServerLabel" Margin="0,16,0,0" />
-                        <ComboBox x:Name="SettingsServerBox" MinWidth="220" />
+                        <TextBox x:Name="SettingsServerBox" MinWidth="220" Text="api.lunastore.app" />
                         <TextBlock x:Uid="ThemeLabel" Margin="0,16,0,0" />
                         <ComboBox x:Name="ThemeBox" SelectionChanged="ThemeBox_SelectionChanged" />
                         <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,16,0,0" />

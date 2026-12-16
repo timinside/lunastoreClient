@@ -287,8 +287,7 @@ namespace LunaStore.App
             TimeFormatBox.Items.Add(Item("24", Strings.Get("TimeFormat24")));
             TimeFormatBox.Items.Add(Item("12", Strings.Get("TimeFormat12")));
             TimeFormatBox.SelectedItem = TimeFormatBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == (Settings.TimeFormat ?? "system")) ?? TimeFormatBox.Items[0];
-            SettingsServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "https://api.lunastore.app" });
-            SettingsServerBox.SelectedIndex = 0;
+            if (string.IsNullOrWhiteSpace(SettingsServerBox.Text)) SettingsServerBox.Text = "api.lunastore.app";
             HealthServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "https://api.lunastore.app" });
             HealthServerBox.SelectedIndex = 0;
             InstallMethodBox.Items.Add(Item(Strings.Get("InstallMethodLaunch"), "launch"));

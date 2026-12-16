@@ -360,7 +360,6 @@ namespace LunaStore.App.Services
                             CurrentVersion = Windows.ApplicationModel.Package.Current.Id.Version.Major + "." + Windows.ApplicationModel.Package.Current.Id.Version.Minor + "." + Windows.ApplicationModel.Package.Current.Id.Version.Build,
                             NewVersion = info.Version,
                             DistributionId = 0,
-                            StatusTextOverride = string.IsNullOrEmpty(info.Url) ? Strings.Get("SelfUpdateNotConfigured") : null,
                             ActionUrl = info.Url
                         });
                         Settings.LastDebug = "selfupdate:" + info.Version + "|" + (info.Url ?? string.Empty);
@@ -368,15 +367,7 @@ namespace LunaStore.App.Services
                 }
                 catch (Exception ex)
                 {
-                    found.Insert(0, new UpdateItem
-                    {
-                        AppId = -1,
-                        Title = Strings.Get("SelfUpdateItemTitle"),
-                        IconUrl = string.Empty,
-                        CurrentVersion = string.Empty,
-                        NewVersion = string.Empty,
-                        StatusTextOverride = ex.Message
-                    });
+                    Settings.LastDebug = "selfupdate:" + ex.Message;
                 }
             }
             await RunOnUi(() =>
@@ -391,9 +382,9 @@ namespace LunaStore.App.Services
             Settings.LastCatalogCheck = checkTime.ToString("o");
             Tiles.RememberCheck(found.Count, found.Select(x => x.Title).Where(x => !string.IsNullOrWhiteSpace(x)).Take(2).ToList(), checkTime);
             RefreshLiveTile();
-            if (found.Any(x => x.AppId >= 0))
+            if (found.Count > 0)
             {
-                Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count(x => x.AppId >= 0).ToString());
+                Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count.ToString());
             }
         }
 
