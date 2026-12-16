@@ -124,6 +124,10 @@ namespace LunaStore.Core
             {
                 values["is_free"] = "true";
             }
+            if (query.IncludePrivate)
+            {
+                values["include_private"] = "true";
+            }
             AddLimitOffset(values, query.Limit, query.Offset);
             return SendAsync<Page<V3Application>>(HttpMethod.Get, WithQuery("/v3/apps/", values), null, false, cancellationToken);
         }

@@ -181,4 +181,5 @@
   <data name="InstallMethod6Desc" xml:space="preserve"><value>Для особых или разблокированных устройств. Используйте только если другие способы не работают.</value></data>
   <data name="DeveloperStatusText" xml:space="preserve"><value>Разработчик</value></data>
   <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
+  <data name="MyAppsHeader.Text" xml:space="preserve"><value>Мои приложения</value></data>
 </root>

@@ -799,7 +799,7 @@ namespace LunaStore.App
 
                 try
                 {
-                    var apps = await App.Client.GetAppsAsync(new AppQuery { Author = me.Id, Limit = 100 });
+                    var apps = await App.Client.GetAppsAsync(new AppQuery { Author = me.Id, Limit = 100, IncludePrivate = true });
                     var list = Visible(apps.Results);
                     ProfileAppsList.ItemsSource = list.Select(a => new AppRow { App = a, Id = a.Id, Title = a.Title, Slogan = a.Slogan, IconUrl = a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Visibility.Visible : Visibility.Collapsed }).ToList();
                 }

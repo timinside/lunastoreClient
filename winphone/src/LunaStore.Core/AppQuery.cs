@@ -12,6 +12,8 @@ namespace LunaStore.Core
 
         public bool FreeOnly { get; set; }
 
+        public bool IncludePrivate { get; set; }
+
         public int Limit { get; set; } = 20;
 
         public int Offset { get; set; }

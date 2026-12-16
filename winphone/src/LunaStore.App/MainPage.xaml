@@ -294,7 +294,7 @@
                             </StackPanel>
                             <TextBlock x:Uid="ContactInfoHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,4" />
                             <TextBlock x:Name="ProfileContact" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                            <TextBlock x:Uid="PublishedAppsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                            <TextBlock x:Uid="MyAppsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
                             <ListView x:Name="ProfileAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" SelectionMode="None">
                                 <ListView.ItemContainerStyle>
                                     <Style TargetType="ListViewItem">
