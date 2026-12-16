@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.RegularExpressions;
 using Windows.UI.Text;
 using Windows.UI.Xaml;
@@ -10,6 +11,39 @@ namespace LunaStore.App.Services
 {
     public static class Markdown
     {
+        public static string FromHtml(string html)
+        {
+            if (string.IsNullOrWhiteSpace(html)) return string.Empty;
+            var main = Regex.Match(html, @"(?is)<main\b[^>]*>(.*?)</main>");
+            if (main.Success) html = main.Groups[1].Value;
+            html = Regex.Replace(html, @"(?is)<(script|style|svg|nav|header|footer)\b[^>]*>.*?</\1>", string.Empty);
+            html = Regex.Replace(html, @"(?is)<h([1-6])\b[^>]*>(.*?)</h\1>", m => "\n" + new string('#', int.Parse(m.Groups[1].Value)) + " " + m.Groups[2].Value + "\n");
+            html = Regex.Replace(html, @"(?is)<a\b[^>]*>(.*?)</a>", m => m.Groups[1].Value);
+            html = Regex.Replace(html, @"(?is)<pre\b[^>]*>(.*?)</pre>", m => "\n" + m.Groups[1].Value + "\n");
+            html = Regex.Replace(html, @"(?i)<li\b[^>]*>", "\n- ");
+            html = Regex.Replace(html, @"(?i)<br\s*/?>", "\n");
+            html = Regex.Replace(html, @"(?i)</(p|div|li|ul|ol|tr|table|section|article)>", "\n");
+            html = Regex.Replace(html, @"<[^>]+>", string.Empty);
+            var text = WebUtility.HtmlDecode(html).Replace("\r", string.Empty);
+            text = Regex.Replace(text, @"[ \t]+\n", "\n");
+            text = Regex.Replace(text, @"\n{3,}", "\n\n");
+            return text.Trim();
+        }
+
+        public static List<string> DocsLinks(string html)
+        {
+            var result = new List<string>();
+            if (string.IsNullOrWhiteSpace(html)) return result;
+            var nav = Regex.Match(html, @"(?is)<nav\b[^>]*class=""sidebar""[^>]*>(.*?)</nav>");
+            if (!nav.Success) return result;
+            foreach (Match m in Regex.Matches(nav.Groups[1].Value, @"(?is)<a\b[^>]*href=""([^""]+)"""))
+            {
+                var href = WebUtility.HtmlDecode(m.Groups[1].Value);
+                if (href.StartsWith("/", StringComparison.Ordinal) && !result.Contains(href)) result.Add(href);
+            }
+            return result;
+        }
+
         public static void Render(RichTextBlock block, string text)
         {
             block.Blocks.Clear();

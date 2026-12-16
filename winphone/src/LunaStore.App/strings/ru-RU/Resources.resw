@@ -213,5 +213,7 @@
   <data name="InstallUnsupportedFile" xml:space="preserve"><value>Установка не удалась: этот тип файла нельзя установить на этом устройстве.</value></data>
   <data name="DevicePortalUrlLabel" xml:space="preserve"><value>URL Device Portal</value></data>
   <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Пароль Device Portal</value></data>
+  <data name="DocumentationButton.Content" xml:space="preserve"><value>Документация LunaStore</value></data>
+  <data name="DocsTitle.Text" xml:space="preserve"><value>Документация LunaStore</value></data>
 </root>
 

@@ -31,6 +31,8 @@ namespace LunaStore.App
         Windows.UI.Xaml.DispatcherTimer _updateTimer;
         Windows.UI.Xaml.DispatcherTimer _logoTapTimer;
         string _searchPending = string.Empty;
+        string _docsUrl = "https://docs.lunastore.app/";
+        bool _docsReady;
         long _appOfDayId;
 
         public MainPage()
@@ -73,6 +75,61 @@ namespace LunaStore.App
         void CloseSettingsOverlay_Click(object sender, RoutedEventArgs e)
         {
             SettingsOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        void CloseDocsOverlay_Click(object sender, RoutedEventArgs e)
+        {
+            DocsOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        async void Documentation_Click(object sender, RoutedEventArgs e)
+        {
+            SettingsOverlay.Visibility = Visibility.Collapsed;
+            await OpenDocsAsync("https://docs.lunastore.app/");
+        }
+
+        public void OpenDocsFromActivation()
+        {
+            var url = App.PendingDocsUrl;
+            if (string.IsNullOrWhiteSpace(url)) return;
+            App.PendingDocsUrl = null;
+            SettingsOverlay.Visibility = Visibility.Collapsed;
+            _ = OpenDocsAsync(url);
+        }
+
+        async Task OpenDocsAsync(string url)
+        {
+            DocsOverlay.Visibility = Visibility.Visible;
+            _docsUrl = url;
+            _docsReady = false;
+            try
+            {
+                using (var client = new System.Net.Http.HttpClient())
+                {
+                    var html = await client.GetStringAsync(url);
+                    Markdown.Render(DocsContent, Markdown.FromHtml(html));
+                    DocsPageBox.Items.Clear();
+                    foreach (var link in Markdown.DocsLinks(html))
+                    {
+                        DocsPageBox.Items.Add(new ComboBoxItem { Content = link, Tag = link });
+                    }
+                    var path = new Uri(url).AbsolutePath;
+                    DocsPageBox.SelectedItem = DocsPageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == path);
+                }
+            }
+            catch (Exception ex)
+            {
+                Markdown.Render(DocsContent, ex.Message);
+            }
+            _docsReady = true;
+        }
+
+        void DocsPageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_docsReady || !(DocsPageBox.SelectedItem is ComboBoxItem item)) return;
+            var link = (string)item.Tag;
+            if (string.IsNullOrWhiteSpace(link) || link == new Uri(_docsUrl).AbsolutePath) return;
+            _ = OpenDocsAsync("https://docs.lunastore.app" + link);
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -118,6 +175,7 @@ namespace LunaStore.App
                         CloseButtonText = "OK"
                     }.ShowAsync();
                 }
+                OpenDocsFromActivation();
             }
 
             if (!_startupReady) return;
@@ -481,6 +539,12 @@ namespace LunaStore.App
             if (ProfileOverlay.Visibility == Visibility.Visible)
             {
                 ProfileOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+            if (DocsOverlay.Visibility == Visibility.Visible)
+            {
+                DocsOverlay.Visibility = Visibility.Collapsed;
                 e.Handled = true;
                 return;
             }

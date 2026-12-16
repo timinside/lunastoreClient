@@ -213,5 +213,7 @@
   <data name="InstallWrongArchitecture" xml:space="preserve"><value>Install failed: this package targets a different processor architecture (ARM/x86) and cannot be installed on this device.</value></data>
   <data name="X86WarningTitle" xml:space="preserve"><value>x86 client</value></data>
   <data name="X86WarningText" xml:space="preserve"><value>Most LunaStore apps are built for ARM and may not install on an x86 device.</value></data>
+  <data name="DocumentationButton.Content" xml:space="preserve"><value>LunaStore Documentation</value></data>
+  <data name="DocsTitle.Text" xml:space="preserve"><value>LunaStore Documentation</value></data>
 </root>
 

@@ -21,6 +21,8 @@ namespace LunaStore.App
 
         public static System.Collections.Generic.List<string> DebugLog { get; } = new System.Collections.Generic.List<string>();
 
+        public static string PendingDocsUrl { get; set; }
+
         public App()
         {
             if (!string.IsNullOrEmpty(Settings.Language))
@@ -73,13 +75,22 @@ namespace LunaStore.App
                     if (long.TryParse(a.Substring("notif:".Length), out id)) NotificationPoller.MarkSeen(id);
                 }
             }
+            var protocol = args as IProtocolActivatedEventArgs;
+            if (protocol != null && protocol.Uri != null)
+            {
+                PendingDocsUrl = protocol.Uri.Host.Equals("docs.lunastore.app", StringComparison.OrdinalIgnoreCase)
+                    ? protocol.Uri.AbsoluteUri
+                    : null;
+            }
             RootFrame = Window.Current.Content as Frame;
             if (RootFrame == null)
             {
                 RootFrame = new Frame();
                 Window.Current.Content = RootFrame;
-                RootFrame.Navigate(typeof(MainPage));
             }
+            if (protocol != null && !(RootFrame.Content is MainPage)) RootFrame.Navigate(typeof(MainPage));
+            if (RootFrame.Content == null) RootFrame.Navigate(typeof(MainPage));
+            if (protocol != null && RootFrame.Content is MainPage mainPage) mainPage.OpenDocsFromActivation();
             ThemeService.Apply();
             Window.Current.Activate();
         }

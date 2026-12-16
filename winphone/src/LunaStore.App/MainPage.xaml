@@ -377,6 +377,7 @@
                         <ComboBox x:Name="UpdateCheckIntervalBox" SelectionChanged="UpdateCheckIntervalBox_SelectionChanged" />
                         <TextBlock x:Uid="NotificationCheckIntervalLabel" Margin="0,8,0,0" />
                         <ComboBox x:Name="NotificationCheckIntervalBox" SelectionChanged="NotificationCheckIntervalBox_SelectionChanged" />
+                        <Button x:Uid="DocumentationButton" Margin="0,16,0,0" Click="Documentation_Click" />
 
                         <TextBlock x:Uid="InstallMethodLabel" Margin="0,16,0,0" Visibility="Collapsed" />
                         <ComboBox x:Name="InstallMethodBox" SelectionChanged="InstallMethodBox_SelectionChanged" Visibility="Collapsed" />
@@ -391,6 +392,27 @@
                 </ScrollViewer>
             
             </Grid>
+        </Grid>
+        <Grid x:Name="DocsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Click="CloseDocsOverlay_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Uid="DocsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </Grid>
+            <ComboBox x:Name="DocsPageBox" Grid.Row="1" Margin="12,0,12,8" SelectionChanged="DocsPageBox_SelectionChanged" HorizontalAlignment="Stretch" />
+            <ScrollViewer Grid.Row="2">
+                <RichTextBlock x:Name="DocsContent" Margin="12,0,12,24" />
+            </ScrollViewer>
         </Grid>
         <Grid x:Name="DownloadsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.RowDefinitions>
