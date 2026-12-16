@@ -79,11 +79,6 @@ namespace LunaStore.App
             ProfileOverlay.Visibility = Visibility.Collapsed;
         }
 
-        void CloseProfileOverlay_Click(object sender, RoutedEventArgs e)
-        {
-            ProfileOverlay.Visibility = Visibility.Collapsed;
-        }
-
         void CloseDocsOverlay_Click(object sender, RoutedEventArgs e)
         {
             DocsOverlay.Visibility = Visibility.Collapsed;
