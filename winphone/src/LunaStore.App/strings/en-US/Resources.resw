@@ -195,4 +195,5 @@
   <data name="TimeFormatSystem" xml:space="preserve"><value>System</value></data>
   <data name="TimeFormat24" xml:space="preserve"><value>24-hour</value></data>
   <data name="TimeFormat12" xml:space="preserve"><value>12-hour</value></data>
+  <data name="ServerLabel.Text" xml:space="preserve"><value>Server</value></data>
 </root>

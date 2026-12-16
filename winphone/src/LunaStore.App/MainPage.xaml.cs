@@ -213,7 +213,7 @@ namespace LunaStore.App
             HealthErrorOverlay.Visibility = Visibility.Collapsed;
         }
 
-        void Logo_Click(object sender, RoutedEventArgs e)
+        async void Logo_Click(object sender, RoutedEventArgs e)
         {
             _logoTaps++;
             if (_logoTapTimer == null)
@@ -228,8 +228,11 @@ namespace LunaStore.App
                 _logoTaps = 0;
                 _logoTapTimer.Stop();
                 HealthCheckOverlay.Visibility = Visibility.Visible;
+                HealthCheckRing.IsActive = true;
                 HealthCheckStatusText.Text = Strings.Get("HealthCheckingText");
+                var ok = await CheckHealthAsync();
                 HealthCheckRing.IsActive = false;
+                HealthCheckStatusText.Text = ok ? ("\u2713 " + Strings.Get("HealthOkText")) : Strings.Get("HealthErrorText");
             }
         }
 
@@ -244,7 +247,7 @@ namespace LunaStore.App
             HealthCheckStatusText.Text = Strings.Get("HealthCheckingText");
             var ok = await CheckHealthAsync();
             HealthCheckRing.IsActive = false;
-            HealthCheckStatusText.Text = ok ? Strings.Get("HealthOkText") : Strings.Get("HealthErrorText");
+            HealthCheckStatusText.Text = ok ? ("\u2713 " + Strings.Get("HealthOkText")) : Strings.Get("HealthErrorText");
         }
 
         void SetupLanguages()
@@ -269,6 +272,10 @@ namespace LunaStore.App
             TimeFormatBox.Items.Add(Item("24", Strings.Get("TimeFormat24")));
             TimeFormatBox.Items.Add(Item("12", Strings.Get("TimeFormat12")));
             TimeFormatBox.SelectedItem = TimeFormatBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == (Settings.TimeFormat ?? "system")) ?? TimeFormatBox.Items[0];
+            SettingsServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "https://api.lunastore.app" });
+            SettingsServerBox.SelectedIndex = 0;
+            HealthServerBox.Items.Add(new ComboBoxItem { Content = "api.lunastore.app", Tag = "https://api.lunastore.app" });
+            HealthServerBox.SelectedIndex = 0;
             InstallMethodBox.Items.Add(Item(Strings.Get("InstallMethodLaunch"), "launch"));
             InstallMethodBox.SelectedItem = InstallMethodBox.Items[0];
             Settings.InstallMethod = "launch";
@@ -282,10 +289,10 @@ namespace LunaStore.App
             var curH = Settings.UpdateCheckIntervalHours;
             UpdateCheckIntervalBox.SelectedItem = UpdateCheckIntervalBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curH.ToString()) ?? UpdateCheckIntervalBox.Items[0];
 
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod6"), "6"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod4"), "4"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod3"), "3"));
-            ForceUpdateMethodBox.Items.Add(Item(Strings.Get("InstallMethod2"), "2"));
+            ForceUpdateMethodBox.Items.Add(Item("6", Strings.Get("InstallMethod6")));
+            ForceUpdateMethodBox.Items.Add(Item("4", Strings.Get("InstallMethod4")));
+            ForceUpdateMethodBox.Items.Add(Item("3", Strings.Get("InstallMethod3")));
+            ForceUpdateMethodBox.Items.Add(Item("2", Strings.Get("InstallMethod2")));
             var forceMethod = Settings.ForceUpdateMethod;
             ForceUpdateMethodBox.SelectedItem = ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == forceMethod) ?? ForceUpdateMethodBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == "2");
             UpdateForceMethodHint();
