@@ -85,13 +85,13 @@ namespace LunaStore.App
         async void Documentation_Click(object sender, RoutedEventArgs e)
         {
             SettingsOverlay.Visibility = Visibility.Collapsed;
-            await OpenDocsAsync("https://docs.lunastore.app/");
+            await Launcher.LaunchUriAsync(new Uri("https://docs.lunastore.app/"));
         }
 
         async void ApiDocs_Click(object sender, RoutedEventArgs e)
         {
             SettingsOverlay.Visibility = Visibility.Collapsed;
-            await OpenDocsAsync("https://raw.githubusercontent.com/DanielMTeam/lunastore/main/docs/api-v3.md", true);
+            await Launcher.LaunchUriAsync(new Uri("https://github.com/DanielMTeam/lunastore/blob/main/docs/api-v3.md"));
         }
 
         public void OpenDocsFromActivation()
@@ -1053,10 +1053,8 @@ namespace LunaStore.App
         void ApplyProfileDisplayMode()
         {
             var mode = Settings.ProfileDisplayMode ?? "dynamic";
-            var hasName = !string.IsNullOrWhiteSpace(HeaderUserName.Text) && HeaderUserName.Text != "Guest";
             var showAvatar = mode != "name";
-            var showName = mode == "avatar_name" || mode == "name" || (mode == "dynamic" && hasName);
-            if (ActualWidth > 0 && ActualWidth < 500 && mode != "name") showName = false;
+            var showName = mode != "avatar";
             HeaderAvatarGrid.Visibility = showAvatar ? Visibility.Visible : Visibility.Collapsed;
             HeaderUserName.Visibility = showName ? Visibility.Visible : Visibility.Collapsed;
             HeaderAvatarGrid.Margin = showName && showAvatar ? new Thickness(0, 0, 6, 0) : new Thickness(0);
@@ -1066,6 +1064,7 @@ namespace LunaStore.App
         {
             if (!App.Client.IsAuthenticated)
             {
+                UpdateHeaderUser(null, null);
                 SignedOut.Visibility = Visibility.Visible;
                 SignedIn.Visibility = Visibility.Collapsed;
                 ProfileStatus.Text = string.Empty;
