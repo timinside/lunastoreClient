@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version (tag and release name, e.g. 1.0)"
+        description: "Version (tag and release name, e.g. 1.0.0)"
         required: true
         type: string
 
@@ -64,9 +64,8 @@ jobs:
         run: |
           $version = "${{ inputs.version }}".Trim()
           if ([string]::IsNullOrWhiteSpace($version)) { throw "version is required" }
-          Set-Content -Path version.txt -Value $version -NoNewline
           gh release create "$version" `
             --repo "$env:GITHUB_REPOSITORY" `
             --title "$version" `
             --generate-notes `
-            arm.zip x86.zip dependencies.zip lunastore.cer version.txt
+            arm.zip x86.zip dependencies.zip lunastore.cer
