@@ -1488,7 +1488,7 @@ namespace LunaStore.App
             {
                 var file = await App.Downloads.DownloadAsync(update.AppId, update.Title, update.IconUrl, update.NewVersion, update.DistributionId, true);
                 RefreshDownloads();
-                App.Downloads.BeginInstall(update.AppId, update.Title, update.IconUrl, update.NewVersion);
+                App.Downloads.BeginInstall(update.AppId, update.Title, update.IconUrl, update.NewVersion, true);
                 try
                 {
                     await Launcher.LaunchFileAsync(file);

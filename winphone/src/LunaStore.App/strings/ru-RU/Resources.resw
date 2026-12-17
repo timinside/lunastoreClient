@@ -230,5 +230,7 @@
   <data name="SelfAppPageText" xml:space="preserve"><value>Вы просматриваете страницу клиента, которого вы используете
 Установлена последняя версия клиента</value></data>
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Обновить клиент</value></data>
+  <data name="InstallCompleted" xml:space="preserve"><value>Установка завершена</value></data>
+  <data name="UpdateCompleted" xml:space="preserve"><value>Обновление завершено</value></data>
 </root>
 

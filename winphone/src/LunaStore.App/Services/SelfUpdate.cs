@@ -82,7 +82,7 @@ namespace LunaStore.App.Services
             return v;
         }
 
-        public static async Task<string> DownloadAndInstallAsync(string url, string method, string code, Action<string> status)
+        public static async Task<string> DownloadAndInstallAsync(string url, string method, string code, Action<string> status, bool isUpdate = true)
         {
             if (string.IsNullOrWhiteSpace(url))
             {
@@ -92,13 +92,13 @@ namespace LunaStore.App.Services
             if (method == "3")
             {
                 var file = await DownloadPackageAsync(url);
-                return await InstallLocalFileAsync(file);
+                return await InstallLocalFileAsync(file, isUpdate);
             }
 
             if (method == "4")
             {
                 var file = await DownloadPackageAsync(url);
-                return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code);
+                return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code, isUpdate);
             }
 
             var pkg = await DownloadPackageAsync(url);
@@ -106,7 +106,7 @@ namespace LunaStore.App.Services
             return Strings.Get("SelfUpdateReady");
         }
 
-        public static async Task<string> InstallViaDevicePortalAsync(StorageFile file, string portalUrl, string password)
+        public static async Task<string> InstallViaDevicePortalAsync(StorageFile file, string portalUrl, string password, bool isUpdate = true)
         {
             var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
             if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
@@ -130,21 +130,21 @@ namespace LunaStore.App.Services
             var resp = await client.PostAsync(new Uri(baseUrl + "/api/app/packagemanager/package?package=" + Uri.EscapeDataString(file.Name)), content);
             var body = await resp.Content.ReadAsStringAsync();
             if (!resp.IsSuccessStatusCode) throw new Exception(string.IsNullOrWhiteSpace(body) ? ("Device Portal: " + (int)resp.StatusCode) : body);
-            return Strings.Get("SelfUpdateInstalled");
+            return Strings.Get(isUpdate ? "UpdateCompleted" : "InstallCompleted");
         }
 
-        public static async Task<string> InstallDownloadedFileAsync(StorageFile file, string method, string code)
+        public static async Task<string> InstallDownloadedFileAsync(StorageFile file, string method, string code, bool isUpdate = true)
         {
             var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
             if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
                 throw new Exception(Strings.Get("InstallUnsupportedFile"));
-            if (method == "3") return await InstallLocalFileAsync(file);
-            if (method == "4") return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code);
+            if (method == "3") return await InstallLocalFileAsync(file, isUpdate);
+            if (method == "4") return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code, isUpdate);
             await Windows.System.Launcher.LaunchFileAsync(file);
             return Strings.Get("SelfUpdateReady");
         }
 
-        public static async Task<string> InstallLocalFileAsync(StorageFile file)
+        public static async Task<string> InstallLocalFileAsync(StorageFile file, bool isUpdate = true)
         {
             var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
             if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
@@ -154,7 +154,7 @@ namespace LunaStore.App.Services
                 var pm = new PackageManager();
                 var op = pm.AddPackageAsync(new Uri(file.Path), null, DeploymentOptions.None);
                 var result = await op;
-                if (string.IsNullOrEmpty(result.ErrorText)) return Strings.Get("SelfUpdateInstalled");
+                if (string.IsNullOrEmpty(result.ErrorText)) return Strings.Get(isUpdate ? "UpdateCompleted" : "InstallCompleted");
                 throw new Exception(FormatInstallError(result.ErrorText, result.ExtendedErrorCode));
             }
             catch (UnauthorizedAccessException ex)

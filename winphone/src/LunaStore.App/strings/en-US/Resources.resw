@@ -230,5 +230,7 @@
   <data name="SelfAppPageText" xml:space="preserve"><value>You're viewing the page for the client you're using
 The latest client version is installed</value></data>
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Update client</value></data>
+  <data name="InstallCompleted" xml:space="preserve"><value>Installation completed</value></data>
+  <data name="UpdateCompleted" xml:space="preserve"><value>Update completed</value></data>
 </root>
 

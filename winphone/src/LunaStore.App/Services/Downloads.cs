@@ -110,7 +110,7 @@ namespace LunaStore.App.Services
             get
             {
                 if (IsError) return Status ?? string.Empty;
-                if (IsInstalling) return TotalBytes > 0 ? FormatSize(TotalBytes) + " \u2022 " + Strings.Get("InstallingText") : Strings.Get("InstallingText");
+                if (IsInstalling) { var t = Strings.Get(IsUpdateInstall ? "SelfUpdateInstalling" : "InstallingText"); return TotalBytes > 0 ? FormatSize(TotalBytes) + " \u2022 " + t : t; }
                 if (IsDownloading)
                 {
                     var percent = (int)(Progress * 100);
@@ -641,7 +641,7 @@ namespace LunaStore.App.Services
             RefreshLiveTile();
         }
 
-        public void BeginInstall(long appId, string title, string iconUrl, string version)
+        public void BeginInstall(long appId, string title, string iconUrl, string version, bool isUpdate = false)
         {
             ClearError(appId);
             var item = Active.FirstOrDefault(x => x.AppId == appId && x.IsActive);
@@ -659,6 +659,7 @@ namespace LunaStore.App.Services
                 Active.Insert(0, item);
             }
             item.IsError = false;
+            item.IsUpdateInstall = isUpdate;
             item.IsInstalling = true;
         }
 
