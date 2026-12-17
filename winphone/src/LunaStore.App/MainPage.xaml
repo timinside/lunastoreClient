@@ -252,6 +252,13 @@
 
         </Pivot>
 
+        <Grid x:Name="HealthErrorOverlay" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+                <TextBlock Text="&#x2601;" FontSize="72" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
+                <TextBlock Text=";(" FontSize="28" HorizontalAlignment="Center" Margin="0,4,0,0" Foreground="{ThemeResource MutedBrush}" />
+                <TextBlock x:Name="HealthErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" Foreground="{ThemeResource MutedBrush}" />
+            </StackPanel>
+        </Grid>
         <Grid x:Name="ProfileOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -261,10 +268,77 @@
             <Grid Grid.Row="1">
                 <ScrollViewer>
                     <StackPanel Margin="12,8,16,24">
+                        <StackPanel x:Name="SignedOut">
+                            <TextBlock x:Name="ProfileStatus" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{ThemeResource MutedBrush}" />
+                            <TextBlock x:Uid="ProfileGuest" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <TextBox x:Uid="UsernameBox" x:Name="LoginUser" Margin="0,0,0,8" />
+                            <PasswordBox x:Uid="PasswordBox" x:Name="LoginPassword" Margin="0,0,0,8" />
+                            <TextBox x:Uid="TotpBox" x:Name="LoginTotp" Margin="0,0,0,8" />
+                            <Button x:Uid="LoginButton" HorizontalAlignment="Left" Click="Login_Click" />
+                        </StackPanel>
+                        <StackPanel x:Name="SignedIn" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Ellipse Width="64" Height="64">
+                                    <Ellipse.Fill>
+                                        <ImageBrush x:Name="ProfileAvatarBrush" Stretch="UniformToFill" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="ProfileName" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    <TextBlock x:Name="ProfileBadge" Foreground="{ThemeResource MutedBrush}" Visibility="Collapsed" />
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock x:Name="ProfileDescription" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Button x:Uid="RefreshButton" Click="ProfileRefresh_Click" Margin="0,0,8,0" />
+                                <Button x:Uid="LogoutButton" Click="Logout_Click" />
+                            </StackPanel>
+                            <TextBlock x:Uid="ContactInfoHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,4" />
+                            <TextBlock x:Name="ProfileContact" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                            <TextBlock x:Uid="MyAppsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                            <ListView x:Name="ProfileAppsList" IsItemClickEnabled="True" ItemClick="OnAppClick" SelectionMode="None">
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Style="{StaticResource CardStyle}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Image Width="40" Height="40" Source="{Binding IconUrl}" Stretch="Uniform" />
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                            </StackPanel>
+                                            <Border Grid.Column="2" Visibility="{Binding PrivateVisibility}" Background="{ThemeResource SystemControlBackgroundBaseLowBrush}" Padding="8,2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding PrivateLabel}" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
+                            <ItemsControl x:Name="ProfileReviewsList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding AppTitle}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                         <TextBlock x:Uid="SettingsGroupAppearance" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
                         <TextBlock x:Uid="LanguageLabel" Margin="0,0,0,6" />
                         <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" SelectionChanged="LanguageBox_SelectionChanged" />
                         <TextBlock x:Uid="ThemeLabel" Margin="0,12,0,6" />
+
                         <ComboBox x:Name="ThemeBox" HorizontalAlignment="Stretch" SelectionChanged="ThemeBox_SelectionChanged" />
                         <TextBlock x:Uid="ProfileDisplayLabel" Margin="0,12,0,6" />
                         <ComboBox x:Name="ProfileDisplayBox" HorizontalAlignment="Stretch" SelectionChanged="ProfileDisplayBox_SelectionChanged" />
@@ -460,30 +534,6 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-        </Grid>
-        <Grid Visibility="Collapsed">
-            <StackPanel x:Name="SignedOut" />
-            <StackPanel x:Name="SignedIn" />
-            <TextBlock x:Name="ProfileStatus" />
-            <TextBlock x:Name="ProfileName" />
-            <TextBlock x:Name="ProfileBadge" />
-            <TextBlock x:Name="ProfileDescription" />
-            <TextBlock x:Name="ProfileContact" />
-            <TextBox x:Name="LoginUser" />
-            <PasswordBox x:Name="LoginPassword" />
-            <TextBox x:Name="LoginTotp" />
-            <ListView x:Name="ProfileAppsList" />
-            <ListView x:Name="ProfileReviewsList" />
-            <Ellipse Width="1" Height="1"><Ellipse.Fill><ImageBrush x:Name="ProfileAvatarBrush" /></Ellipse.Fill></Ellipse>
-        </Grid>
-        <Grid x:Name="HealthErrorOverlay" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
-                <TextBlock Text="&#x2601;" FontSize="72" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
-                <TextBlock Text=";(" FontSize="28" HorizontalAlignment="Center" Margin="0,4,0,0" Foreground="{ThemeResource MutedBrush}" />
-                <TextBlock x:Name="HealthErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" Foreground="{ThemeResource MutedBrush}" />
-                <TextBlock x:Uid="ServerLabel" Margin="0,16,0,4" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
-                <ComboBox x:Name="HealthServerBox" MinWidth="220" HorizontalAlignment="Center" SelectionChanged="HealthServerBox_SelectionChanged" />
-            </StackPanel>
         </Grid>
         <Grid x:Name="HealthCheckOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.RowDefinitions>
