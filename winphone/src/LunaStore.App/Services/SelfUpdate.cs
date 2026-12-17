@@ -16,6 +16,23 @@ namespace LunaStore.App.Services
     public static class SelfUpdate
     {
         public const long AppId = 958;
+        public static async Task<string> ResolveInstallMethodAsync()
+        {
+            var method = Settings.ForceUpdateMethod;
+            if (method != "ask") return method;
+            var box = new Windows.UI.Xaml.Controls.ComboBox { HorizontalAlignment = Windows.UI.Xaml.HorizontalAlignment.Stretch };
+            void Add(string tag, string key) { box.Items.Add(new Windows.UI.Xaml.Controls.ComboBoxItem { Tag = tag, Content = Strings.Get(key) }); }
+            Add("3", "InstallMethod3");
+            Add("6", "InstallMethod6");
+            Add("4", "InstallMethod4");
+            Add("2", "InstallMethod2");
+            box.SelectedIndex = 0;
+            var dlg = new Windows.UI.Xaml.Controls.ContentDialog { Title = Strings.Get("InstallMethodAsk"), Content = box, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+            if (await dlg.ShowAsync() != Windows.UI.Xaml.Controls.ContentDialogResult.Primary) return null;
+            var item = box.SelectedItem as Windows.UI.Xaml.Controls.ComboBoxItem;
+            return item == null ? null : (string)item.Tag;
+        }
+
         public static async Task<SelfUpdateInfo> GetLatestAsync()
         {
             var client = new System.Net.Http.HttpClient();
@@ -108,8 +125,7 @@ namespace LunaStore.App.Services
 
         public static async Task<string> InstallViaDevicePortalAsync(StorageFile file, string portalUrl, string password, bool isUpdate = true)
         {
-            var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
-            if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
+            if (!DownloadManager.IsPackageFile(file.Name))
                 throw new Exception(Strings.Get("InstallUnsupportedFile"));
             var baseUrl = (portalUrl ?? string.Empty).Trim().TrimEnd('/');
             if (string.IsNullOrWhiteSpace(baseUrl)) baseUrl = "http://127.0.0.1:10080";
@@ -135,8 +151,7 @@ namespace LunaStore.App.Services
 
         public static async Task<string> InstallDownloadedFileAsync(StorageFile file, string method, string code, bool isUpdate = true)
         {
-            var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
-            if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
+            if (!DownloadManager.IsPackageFile(file.Name))
                 throw new Exception(Strings.Get("InstallUnsupportedFile"));
             if (method == "3") return await InstallLocalFileAsync(file, isUpdate);
             if (method == "4") return await InstallViaDevicePortalAsync(file, Settings.DevicePortalUrl, code, isUpdate);
@@ -146,8 +161,7 @@ namespace LunaStore.App.Services
 
         public static async Task<string> InstallLocalFileAsync(StorageFile file, bool isUpdate = true)
         {
-            var ext = System.IO.Path.GetExtension(file.Name ?? string.Empty).ToLowerInvariant();
-            if (ext != ".appx" && ext != ".appxbundle" && ext != ".msix" && ext != ".msixbundle")
+            if (!DownloadManager.IsPackageFile(file.Name))
                 throw new Exception(Strings.Get("InstallUnsupportedFile"));
             try
             {

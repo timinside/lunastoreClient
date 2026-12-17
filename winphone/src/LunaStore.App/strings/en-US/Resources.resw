@@ -164,6 +164,8 @@
   <data name="InstallMethod5" xml:space="preserve"><value>Repack/sign with higher version</value></data>
   <data name="InstallMethod6" xml:space="preserve"><value>Advanced</value></data>
   <data name="InstallMethod6Desc" xml:space="preserve"><value>Opens the package with the system installer. Use this only if the normal methods do not work.</value></data>
+  <data name="InstallMethodAsk" xml:space="preserve"><value>Ask every time</value></data>
+  <data name="InstallMethodaskDesc" xml:space="preserve"><value>Shows a method choice before each install.</value></data>
   <data name="SelfUpdateReady" xml:space="preserve"><value>Update ready to install</value></data>
   <data name="SelfUpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
   <data name="SelfUpdateInstalling" xml:space="preserve"><value>Installing update...</value></data>

@@ -225,7 +225,8 @@ namespace LunaStore.App
             if (_app.Id == SelfUpdate.AppId)
             {
                 if (_selfUpdate == null || string.IsNullOrWhiteSpace(_selfUpdate.Url)) return;
-                var method = Settings.ForceUpdateMethod;
+                var method = await SelfUpdate.ResolveInstallMethodAsync();
+                if (method == null) return;
                 string code = null;
                 if (method == "4")
                 {
@@ -268,7 +269,8 @@ namespace LunaStore.App
                 var file = await App.Downloads.GetDownloadedFileAsync(_app.Id);
                 if (file != null && DownloadManager.IsPackageFile(file.Name))
                 {
-                    var method = Settings.ForceUpdateMethod;
+                    var method = await SelfUpdate.ResolveInstallMethodAsync();
+                    if (method == null) return;
                     string code = null;
                     if (method == "4")
                     {
@@ -317,7 +319,8 @@ namespace LunaStore.App
                 _hasFile = true;
                 if (_canLaunch && DownloadManager.IsPackageFile(file.Name))
                 {
-                    var method = Settings.ForceUpdateMethod;
+                    var method = await SelfUpdate.ResolveInstallMethodAsync();
+                    if (method == null) return;
                     string code = null;
                     if (method == "4")
                     {

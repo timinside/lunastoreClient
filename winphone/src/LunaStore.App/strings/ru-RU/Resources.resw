@@ -180,6 +180,8 @@
   <data name="InstallMethod3Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его внутри LunaStore. Если не хватает зависимости, приложение покажет, какой пакет не установлен.</value></data>
   <data name="InstallMethod4Desc" xml:space="preserve"><value>Отправляет скачанный пакет на установку через Device Portal. Нужен включённый Device Portal и его адрес с паролем.</value></data>
   <data name="InstallMethod6Desc" xml:space="preserve"><value>Открывает пакет системным установщиком. Используйте, если обычные способы не сработали.</value></data>
+  <data name="InstallMethodAsk" xml:space="preserve"><value>Спрашивать каждый раз</value></data>
+  <data name="InstallMethodaskDesc" xml:space="preserve"><value>Показывает выбор способа перед каждой установкой.</value></data>
   <data name="DeveloperStatusText" xml:space="preserve"><value>Разработчик</value></data>
   <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
   <data name="MyAppsHeader.Text" xml:space="preserve"><value>Мои приложения</value></data>

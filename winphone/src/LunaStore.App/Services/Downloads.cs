@@ -755,7 +755,7 @@ namespace LunaStore.App.Services
         public static bool IsPackageFile(string name)
         {
             var ext = System.IO.Path.GetExtension(name ?? string.Empty).ToLowerInvariant();
-            return ext == ".appx" || ext == ".appxbundle" || ext == ".msix" || ext == ".msixbundle";
+            return ext == ".appx" || ext == ".appxbundle" || ext == ".msix" || ext == ".msixbundle" || ext == ".xap";
         }
 
         public static bool MatchesArch(LunaStore.Core.Models.V3Distribution d, string want)

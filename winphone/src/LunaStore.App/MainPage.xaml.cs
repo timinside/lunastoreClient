@@ -292,7 +292,8 @@ namespace LunaStore.App
         async void HealthUpdate_Click(object sender, RoutedEventArgs e)
         {
             if (_healthUpdate == null || string.IsNullOrWhiteSpace(_healthUpdate.Url)) return;
-            var method = Settings.ForceUpdateMethod;
+            var method = await SelfUpdate.ResolveInstallMethodAsync();
+            if (method == null) return;
             string code = null;
             if (method == "4")
             {
@@ -494,6 +495,7 @@ namespace LunaStore.App
             var curN = Settings.NotificationCheckIntervalMinutes;
             NotificationCheckIntervalBox.SelectedItem = NotificationCheckIntervalBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curN.ToString()) ?? NotificationCheckIntervalBox.Items[0];
 
+            ForceUpdateMethodBox.Items.Add(Item("ask", Strings.Get("InstallMethodAsk")));
             ForceUpdateMethodBox.Items.Add(Item("6", Strings.Get("InstallMethod6")));
             ForceUpdateMethodBox.Items.Add(Item("4", Strings.Get("InstallMethod4")));
             ForceUpdateMethodBox.Items.Add(Item("3", Strings.Get("InstallMethod3")));
@@ -1539,7 +1541,8 @@ namespace LunaStore.App
                     return;
                 }
 
-                var method = Settings.ForceUpdateMethod;
+                var method = await SelfUpdate.ResolveInstallMethodAsync();
+                if (method == null) return;
                 string code = null;
                 if (method == "4")
                 {
