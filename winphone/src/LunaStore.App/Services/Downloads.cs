@@ -87,6 +87,7 @@ namespace LunaStore.App.Services
                 Changed(nameof(IsDownloading));
             }
         }
+        public bool IsUpdateInstall { get; set; }
         public bool IsError
         {
             get => _isError;
