@@ -225,5 +225,10 @@
   <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Updates and notifications</value></data>
   <data name="ServerResetButton.Content" xml:space="preserve"><value>Default</value></data>
   <data name="ServerInvalidText" xml:space="preserve"><value>Invalid server address</value></data>
+
+
+  <data name="SelfAppPageText" xml:space="preserve"><value>You're viewing the page for the client you're using
+The latest client version is installed</value></data>
+  <data name="SelfAppUpdateText" xml:space="preserve"><value>Update client</value></data>
 </root>
 

@@ -225,5 +225,10 @@
   <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Обновления и уведомления</value></data>
   <data name="ServerResetButton.Content" xml:space="preserve"><value>По умолчанию</value></data>
   <data name="ServerInvalidText" xml:space="preserve"><value>Неверный адрес сервера</value></data>
+
+
+  <data name="SelfAppPageText" xml:space="preserve"><value>Вы просматриваете страницу клиента, которого вы используете
+Установлена последняя версия клиента</value></data>
+  <data name="SelfAppUpdateText" xml:space="preserve"><value>Обновить клиент</value></data>
 </root>
 

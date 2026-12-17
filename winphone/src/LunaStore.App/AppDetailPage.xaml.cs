@@ -20,6 +20,7 @@ namespace LunaStore.App
         V3Application _app;
         V3Distribution _distribution;
         DownloadRecordInfo _record;
+        SelfUpdateInfo _selfUpdate;
         List<V3Distribution> _distributions = new List<V3Distribution>();
         bool _canLaunch;
         bool _hasFile;
@@ -93,7 +94,6 @@ namespace LunaStore.App
                 _hasFile = _record != null && await App.Downloads.HasDownloadedFileAsync(id);
                 _fileName = _record?.FileName ?? string.Empty;
                 var isPackage = DownloadManager.IsPackageFile(_fileName);
-
                 Compatibility.Text = string.Empty;
                 Compatibility.Visibility = Visibility.Collapsed;
                 Install.Visibility = Visibility.Collapsed;
@@ -102,8 +102,25 @@ namespace LunaStore.App
                 ShowInFolderButton.Visibility = Visibility.Collapsed;
                 _canLaunch = false;
                 _distribution = null;
+                _selfUpdate = null;
 
-                if (compatible && compatibleDistribution != null)
+                if (_app.Id == SelfUpdate.AppId)
+                {
+                    SelfUpdateInfo self = null;
+                    try { self = await SelfUpdate.CheckAsync(); } catch { }
+                    _selfUpdate = self;
+                    if (self != null)
+                    {
+                        Install.Content = Strings.Get("SelfAppUpdateText");
+                        Install.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        Compatibility.Text = Strings.Get("SelfAppPageText");
+                        Compatibility.Visibility = Visibility.Visible;
+                    }
+                }
+                else if (compatible && compatibleDistribution != null)
                 {
                     _distribution = compatibleDistribution;
                     _canLaunch = true;
@@ -202,6 +219,47 @@ namespace LunaStore.App
         {
             if (_app == null)
             {
+                return;
+            }
+
+            if (_app.Id == SelfUpdate.AppId)
+            {
+                if (_selfUpdate == null || string.IsNullOrWhiteSpace(_selfUpdate.Url)) return;
+                var method = Settings.ForceUpdateMethod;
+                string code = null;
+                if (method == "4")
+                {
+                    var panel = new StackPanel();
+                    var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                    var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                    passBox.Password = Settings.DevicePortalPassword;
+                    panel.Children.Add(urlBox);
+                    panel.Children.Add(passBox);
+                    var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                    if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                    code = passBox.Password ?? string.Empty;
+                    Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                    Settings.DevicePortalPassword = code;
+                }
+                Install.IsEnabled = false;
+                Progress.Visibility = Visibility.Visible;
+                Progress.IsIndeterminate = true;
+                Status.Text = Strings.Get("DownloadingText");
+                try
+                {
+                    var result = await SelfUpdate.DownloadAndInstallAsync(_selfUpdate.Url, method, code, null);
+                    Status.Text = result;
+                }
+                catch (Exception ex)
+                {
+                    Status.Text = ex.Message;
+                }
+                finally
+                {
+                    Progress.IsIndeterminate = false;
+                    Progress.Visibility = Visibility.Collapsed;
+                    Install.IsEnabled = true;
+                }
                 return;
             }
 

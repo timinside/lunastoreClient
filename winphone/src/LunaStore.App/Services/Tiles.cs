@@ -90,7 +90,7 @@ namespace LunaStore.App.Services
                 if (queueActive)
                 {
                     var exp = DateTimeOffset.Now.AddMinutes(30);
-                    cards.Add(BuildCard(queueTitleLine(queueTitle, queueWaiting, lang), queueStatusLine(queueWaiting, lang), lang, exp));
+                    cards.Add(BuildCard(queueTitleLine(queueTitle, queueWaiting, lang), queueStatusLine(queueWaiting, lang), lang));
                 }
                 if (catalogItems != null && cards.Count < 5)
                 {
@@ -98,16 +98,17 @@ namespace LunaStore.App.Services
                     for (var i = 0; cards.Count < 5 && i < 3; i++)
                     {
                         var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
-                        var line2 = lang ? "Open LunaStore" : "Открой LunaStore";
-                        cards.Add(BuildCard(line1, line2, lang, DateTimeOffset.Now.AddHours(12)));
+                var line2 = lang ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore";
+                        cards.Add(BuildCard(line1, line2, lang));
                     }
                 }
 
                 foreach (var xml in cards.Take(5))
                 {
                     var doc = new XmlDocument();
-                    doc.LoadXml(xml);
-                    updater.Update(new TileNotification(doc));
+                    var n = new TileNotification(doc);
+                    n.ExpirationTime = DateTimeOffset.Now.AddHours(12);
+                    updater.Update(n);
                 }
             }
             catch
@@ -150,7 +151,7 @@ namespace LunaStore.App.Services
                 line1 = en ? "Everything is up to date" : "\u0412\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E";
                 line2 = lastCheck.HasValue ? ((en ? "Checked: " : "\u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E: ") + FormatTime(lastCheck.Value)) : (en ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore");
             }
-            return BuildCard(line1, line2, en, DateTimeOffset.Now.AddHours(6));
+            return BuildCard(line1, line2, en);
         }
 
         static string queueTitleLine(string queueTitle, int queueWaiting, bool en)
@@ -187,11 +188,10 @@ namespace LunaStore.App.Services
             return pool[Math.Abs(index) % pool.Length];
         }
 
-        static string BuildCard(string line1, string line2, bool en, DateTimeOffset expiration)
+        static string BuildCard(string line1, string line2, bool en)
         {
             var l1 = Safe(line1);
             var l2 = Safe(line2);
-            var exp = expiration.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ");
             return "<tile><visual branding=\"nameAndLogo\" displayName=\"LunaStore&#174;\">"
                 + "<binding template=\"TileMedium\">"
                 + "<text hint-wrap=\"true\">" + l1 + "</text>"
