@@ -399,7 +399,8 @@
                         <TextBlock x:Name="ForceUpdateMethodHintText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Opacity="0.8" Margin="0,4,0,0" />
                         </StackPanel>
 
-                        <TextBlock x:Name="SettingsLastErrorText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,28,0,0" Visibility="Collapsed" />`r`n                        <TextBlock x:Uid="AboutText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,12,0,0" />
+                        <TextBlock x:Name="SettingsLastErrorText" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,28,0,0" Visibility="Collapsed" />
+                        <TextBlock x:Uid="AboutText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,12,0,0" />
                         <HyperlinkButton Content="GitHub: timinside/lunastoreClient" NavigateUri="https://github.com/timinside/lunastoreClient" Margin="0,8,0,0" Padding="0,6" />
                         <HyperlinkButton Content="Telegram: t.me/mynameisbbzer0" NavigateUri="https://t.me/mynameisbbzer0" Margin="0,0,0,0" Padding="0,6" />
                     </StackPanel>
