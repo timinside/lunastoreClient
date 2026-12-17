@@ -48,6 +48,7 @@
   <data name="UpdatesTitle.Text" xml:space="preserve"><value>Available updates</value></data>
   <data name="UpdatesEmpty.Text" xml:space="preserve"><value>No updates</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="InstallFileButton.Content" xml:space="preserve"><value>Install from file</value></data>
   <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Check for updates on launch</value></data>
   <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Background update check</value></data>
   <data name="UpdateCheckNever" xml:space="preserve"><value>Never</value></data>

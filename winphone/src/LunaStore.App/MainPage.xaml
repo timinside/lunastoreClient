@@ -440,11 +440,13 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Button Click="DownloadsClose_Click" Background="Transparent" BorderThickness="0">
                     <SymbolIcon Symbol="Back" />
                 </Button>
                 <TextBlock Grid.Column="1" x:Uid="DownloadsTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                <Button Grid.Column="2" x:Name="InstallFileButton" x:Uid="InstallFileButton" Click="InstallFile_Click" />
             </Grid>
             <Grid x:Name="DownloadsSummaryRow" Grid.Row="1" Padding="12,0,12,8">
                 <Grid.ColumnDefinitions>

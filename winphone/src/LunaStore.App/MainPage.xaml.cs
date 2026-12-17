@@ -1475,6 +1475,49 @@ namespace LunaStore.App
             }
         }
 
+        async void InstallFile_Click(object sender, RoutedEventArgs e)
+        {
+            var picker = new Windows.Storage.Pickers.FileOpenPicker();
+            picker.FileTypeFilter.Add(".appx");
+            picker.FileTypeFilter.Add(".appxbundle");
+            picker.FileTypeFilter.Add(".msix");
+            picker.FileTypeFilter.Add(".msixbundle");
+            picker.FileTypeFilter.Add(".xap");
+            var file = await picker.PickSingleFileAsync();
+            if (file == null) return;
+            var method = await SelfUpdate.ResolveInstallMethodAsync();
+            if (method == null) return;
+            string code = null;
+            if (method == "4")
+            {
+                var panel = new StackPanel();
+                var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                passBox.Password = Settings.DevicePortalPassword;
+                panel.Children.Add(urlBox);
+                panel.Children.Add(passBox);
+                var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                code = passBox.Password ?? string.Empty;
+                Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                Settings.DevicePortalPassword = code;
+            }
+            InstallFileButton.IsEnabled = false;
+            try
+            {
+                var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code, false);
+                await new ContentDialog { Title = Strings.Get("DownloadsTitle.Text"), Content = result, CloseButtonText = "OK" }.ShowAsync();
+            }
+            catch (Exception ex)
+            {
+                await new ContentDialog { Title = Strings.Get("DownloadsTitle.Text"), Content = ex.Message, CloseButtonText = "OK" }.ShowAsync();
+            }
+            finally
+            {
+                InstallFileButton.IsEnabled = true;
+            }
+        }
+
         async void DownloadsAction_Click(object sender, RoutedEventArgs e)
         {
             var label = DownloadsActionButton.Content as string;

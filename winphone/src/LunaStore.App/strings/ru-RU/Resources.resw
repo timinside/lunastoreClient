@@ -48,6 +48,7 @@
   <data name="UpdatesTitle.Text" xml:space="preserve"><value>Доступные обновления</value></data>
   <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Обновлений нет</value></data>
   <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="InstallFileButton.Content" xml:space="preserve"><value>Установить из файла</value></data>
   <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Проверять наличие обновлений при запуске</value></data>
   <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Фоновая проверка обновлений</value></data>
   <data name="UpdateCheckNever" xml:space="preserve"><value>Никогда</value></data>
