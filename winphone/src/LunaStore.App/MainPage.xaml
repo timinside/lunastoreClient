@@ -256,7 +256,7 @@
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
                 <Grid HorizontalAlignment="Center">
                     <TextBlock Text="&#x2601;" FontSize="72" HorizontalAlignment="Center" Foreground="{ThemeResource MutedBrush}" />
-                    <TextBlock Text=";(" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,14,0,0" Foreground="{ThemeResource MutedBrush}" />
+                    <TextBlock Text=";(" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,14,0,0" Foreground="{ThemeResource ApplicationForegroundThemeBrush}" />
                 </Grid>
                 <TextBlock x:Name="HealthErrorText" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" Foreground="{ThemeResource MutedBrush}" />
                 <Button x:Name="HealthUpdateButton" Margin="0,16,0,0" HorizontalAlignment="Center" Visibility="Collapsed" Click="HealthUpdate_Click" />
