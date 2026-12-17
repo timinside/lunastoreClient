@@ -1,3 +1,5 @@
+using System;
+using System.Diagnostics;
 using LunaStore.Core;
 using Windows.Security.Credentials;
 
@@ -27,22 +29,19 @@ namespace LunaStore.App.Services
 
         public void Clear()
         {
-            AccessToken = null;
-            RefreshToken = null;
-            Write("access", null);
-            Write("refresh", null);
+            Save(string.Empty, string.Empty);
         }
 
         static string Read(string name)
         {
             try
             {
-                var credential = new PasswordVault().Retrieve(Resource, name);
-                credential.RetrievePassword();
-                return credential.Password;
+                var vault = new PasswordVault();
+                return vault.Retrieve(Resource, name).Password;
             }
-            catch
+            catch (Exception ex)
             {
+                Debug.WriteLine("VaultTokenStore.Read: " + ex);
                 return null;
             }
         }
@@ -65,8 +64,9 @@ namespace LunaStore.App.Services
                     vault.Add(new PasswordCredential(Resource, name, value));
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Debug.WriteLine("VaultTokenStore.Write: " + ex);
             }
         }
     }

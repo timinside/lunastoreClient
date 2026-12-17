@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using Windows.UI.Xaml;
 
 namespace LunaStore.App.Services
@@ -26,8 +27,9 @@ namespace LunaStore.App.Services
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Debug.WriteLine("ThemeService.Apply: " + ex);
             }
         }
     }
