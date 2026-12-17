@@ -81,35 +81,38 @@ namespace LunaStore.App.Services
             {
                 UpdateBadge(updatesCount);
                 var updater = TileUpdateManager.CreateTileUpdaterForApplication();
-                updater.EnableNotificationQueue(true);
+                updater.EnableNotificationQueue(false);
                 updater.Clear();
 
                 var lang = (Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase);
-                var cards = new List<string>();
-                cards.Add(BuildUpdatesCard(updatesCount, updateNames, lastCheck, lang));
+                var line1 = string.Empty;
+                var line2 = string.Empty;
+
                 if (queueActive)
                 {
-                    var exp = DateTimeOffset.Now.AddMinutes(30);
-                    cards.Add(BuildCard(queueTitleLine(queueTitle, queueWaiting, lang), queueStatusLine(queueWaiting, lang), lang));
+                    line1 = lang ? "Downloading..." : "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430...";
+                    line2 = queueWaiting > 0
+                        ? (lang ? (queueWaiting + " more waiting") : ("\u0415\u0449\u0451 \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u0438: " + queueWaiting))
+                        : (lang ? "Current download is active" : "\u0418\u0434\u0451\u0442 \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430");
                 }
-                if (catalogItems != null && cards.Count < 5)
+                else if (updatesCount > 0)
                 {
-                    var list = catalogItems.Where(x => x != null && !string.IsNullOrWhiteSpace(x.Title)).ToList();
-                    for (var i = 0; cards.Count < 5 && i < 3; i++)
-                    {
-                        var line1 = PickHeading(lang, i, list.Count, lastCheck, updatesCount);
-                var line2 = lang ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore";
-                        cards.Add(BuildCard(line1, line2, lang));
-                    }
+                    line1 = lang ? ("Updates: " + updatesCount) : ("\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F: " + updatesCount);
+                    line2 = lang ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore";
+                }
+                else
+                {
+                    line1 = lang ? "LunaStore" : "LunaStore";
+                    line2 = lastCheck.HasValue
+                        ? ((lang ? "Checked: " : "\u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E: ") + FormatTime(lastCheck.Value))
+                        : (lang ? "Everything is up to date" : "\u0412\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E");
                 }
 
-                foreach (var xml in cards.Take(5))
-                {
-                    var doc = new XmlDocument();
-                    var n = new TileNotification(doc);
-                    n.ExpirationTime = DateTimeOffset.Now.AddHours(12);
-                    updater.Update(n);
-                }
+                var doc = new XmlDocument();
+                doc.LoadXml(BuildCard(line1, line2));
+                var n = new TileNotification(doc);
+                n.ExpirationTime = DateTimeOffset.Now.AddHours(12);
+                updater.Update(n);
             }
             catch
             {
@@ -137,71 +140,16 @@ namespace LunaStore.App.Services
             }
         }
 
-                        static string BuildUpdatesCard(int updatesCount, IReadOnlyList<string> updateNames, DateTimeOffset? lastCheck, bool en)
-        {
-            string line1;
-            string line2;
-            if (updatesCount > 0)
-            {
-                line1 = en ? ("Updates: " + updatesCount) : ("\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F: " + updatesCount);
-                line2 = en ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore";
-            }
-            else
-            {
-                line1 = en ? "Everything is up to date" : "\u0412\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E";
-                line2 = lastCheck.HasValue ? ((en ? "Checked: " : "\u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E: ") + FormatTime(lastCheck.Value)) : (en ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore");
-            }
-            return BuildCard(line1, line2, en);
-        }
-
-        static string queueTitleLine(string queueTitle, int queueWaiting, bool en)
-        {
-            return en ? "Downloading..." : "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430...";
-        }
-
-        static string queueStatusLine(int queueWaiting, bool en)
-        {
-            if (queueWaiting > 0) return en ? (queueWaiting + " more waiting") : ("\u0415\u0449\u0451 \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u0438: " + queueWaiting);
-            return en ? "Current download is active" : "\u0418\u0434\u0451\u0442 \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430";
-        }
-        static string PickHeading(bool en, int index, int catalogCount, DateTimeOffset? lastCheck, int updatesCount)
-        {
-            var pool = en
-                ? new[]
-                {
-                    "your phone still has power =3",
-                    catalogCount > 0 ? ("In catalog now: " + catalogCount + " apps") : "LunaStore is here =3",
-                    lastCheck.HasValue ? ("Last check: " + FormatTime(lastCheck.Value)) : "the store is still with you =3",
-                    updatesCount > 0 ? ("Updates waiting: " + updatesCount) : "everything is up to date",
-                    "your phone is not trash =1",
-                    "boring collection? fix it =1"
-                }
-                : new[]
-                {
-                    "\u0442\u0432\u043E\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0435\u0449\u0451 \u0436\u0438\u0432 =3",
-                    catalogCount > 0 ? ("\u0421\u0435\u0439\u0447\u0430\u0441 \u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435: " + catalogCount) : "LunaStore \u043D\u0430 \u0441\u0432\u044F\u0437\u0438 =3",
-                    lastCheck.HasValue ? ("\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430: " + FormatTime(lastCheck.Value)) : "\u043C\u0430\u0433\u0430\u0437\u0438\u043D \u0432\u0441\u0451 \u0435\u0449\u0451 \u0441 \u0442\u043E\u0431\u043E\u0439 =3",
-                    updatesCount > 0 ? ("\u0416\u0434\u0443\u0442 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F: " + updatesCount) : "\u0432\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E =3",
-                    "\u0442\u0432\u043E\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D - \u043D\u0435 \u043C\u0443\u0441\u043E\u0440\u043A\u0430 =1",
-                    "\u0441\u043A\u0443\u0447\u043D\u0430\u044F \u043A\u043E\u043B\u043B\u0435\u043A\u0446\u0438\u044F? \u0438\u0441\u043F\u0440\u0430\u0432\u044C =1"
-                };
-            return pool[Math.Abs(index) % pool.Length];
-        }
-
-        static string BuildCard(string line1, string line2, bool en)
+        static string BuildCard(string line1, string line2)
         {
             var l1 = Safe(line1);
             var l2 = Safe(line2);
-            return "<tile><visual branding=\"nameAndLogo\" displayName=\"LunaStore&#174;\">"
-                + "<binding template=\"TileMedium\">"
+            return "<tile><visual>"
+                + "<binding template=\"TileMedium\" branding=\"nameAndLogo\">"
                 + "<text hint-wrap=\"true\">" + l1 + "</text>"
                 + "<text hint-style=\"captionSubtle\" hint-wrap=\"true\">" + l2 + "</text>"
                 + "</binding>"
-                + "<binding template=\"TileWide\">"
-                + "<text hint-style=\"base\" hint-wrap=\"true\">" + l1 + "</text>"
-                + "<text hint-style=\"captionSubtle\" hint-wrap=\"true\">" + l2 + "</text>"
-                + "</binding>"
-                + "<binding template=\"TileLarge\">"
+                + "<binding template=\"TileWide\" branding=\"nameAndLogo\">"
                 + "<text hint-style=\"base\" hint-wrap=\"true\">" + l1 + "</text>"
                 + "<text hint-style=\"captionSubtle\" hint-wrap=\"true\">" + l2 + "</text>"
                 + "</binding>"
@@ -221,8 +169,7 @@ namespace LunaStore.App.Services
         {
             if (string.IsNullOrEmpty(value)) return string.Empty;
             var s = value.Replace("\r", " ").Replace("\n", " ").Replace("\t", " ");
-            s = System.Net.WebUtility.HtmlEncode(s);
-            return s;
+            return System.Net.WebUtility.HtmlEncode(s);
         }
 
         public static void ClearBadge()
@@ -231,5 +178,3 @@ namespace LunaStore.App.Services
         }
     }
 }
-
-
