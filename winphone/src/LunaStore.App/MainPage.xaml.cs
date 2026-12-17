@@ -72,8 +72,20 @@ namespace LunaStore.App
         async void SettingsHeader_Click(object sender, RoutedEventArgs e)
         {
             ProfileOverlay.Visibility = Visibility.Collapsed;
+            ApplySettingsMode();
             SettingsOverlay.Visibility = Visibility.Visible;
             await RefreshStorageAsync();
+        }
+
+        void ApplySettingsMode()
+        {
+            var limited = HealthErrorOverlay.Visibility == Visibility.Visible;
+            SettingsPlatformPanel.Visibility = limited ? Visibility.Collapsed : Visibility.Visible;
+            SettingsStoragePanel.Visibility = limited ? Visibility.Collapsed : Visibility.Visible;
+            SettingsUpdatesPanel.Visibility = limited ? Visibility.Collapsed : Visibility.Visible;
+            var err = App.DebugLog.LastOrDefault();
+            SettingsLastErrorText.Text = err ?? string.Empty;
+            SettingsLastErrorText.Visibility = string.IsNullOrWhiteSpace(err) ? Visibility.Collapsed : Visibility.Visible;
         }
 
         void CloseSettingsOverlay_Click(object sender, RoutedEventArgs e)
@@ -238,16 +250,88 @@ namespace LunaStore.App
             }
         }
 
+        SelfUpdateInfo _healthUpdate;
+
         void ShowHealthError(string text)
         {
             HealthErrorText.Text = text ?? string.Empty;
             HealthErrorOverlay.Visibility = Visibility.Visible;
+            HealthUpdateButton.Visibility = Visibility.Collapsed;
+            HealthUpdateStatusText.Visibility = Visibility.Collapsed;
+            HealthUpdateStatusText.Text = string.Empty;
             UpdateOfflineHeader();
+            _ = CheckHealthUpdateAsync();
+        }
+
+        async Task CheckHealthUpdateAsync()
+        {
+            try
+            {
+                var info = await SelfUpdate.CheckAsync();
+                _healthUpdate = info;
+                await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =>
+                {
+                    if (info != null && HealthErrorOverlay.Visibility == Visibility.Visible)
+                    {
+                        HealthUpdateButton.Content = Strings.Get("SelfAppUpdateText");
+                        HealthUpdateButton.Visibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        HealthUpdateButton.Visibility = Visibility.Collapsed;
+                    }
+                });
+            }
+            catch
+            {
+                _healthUpdate = null;
+                await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () => { HealthUpdateButton.Visibility = Visibility.Collapsed; });
+            }
+        }
+
+        async void HealthUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            if (_healthUpdate == null || string.IsNullOrWhiteSpace(_healthUpdate.Url)) return;
+            var method = Settings.ForceUpdateMethod;
+            string code = null;
+            if (method == "4")
+            {
+                var panel = new StackPanel();
+                var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
+                var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
+                passBox.Password = Settings.DevicePortalPassword;
+                panel.Children.Add(urlBox);
+                panel.Children.Add(passBox);
+                var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+                if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
+                code = passBox.Password ?? string.Empty;
+                Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
+                Settings.DevicePortalPassword = code;
+            }
+            HealthUpdateButton.IsEnabled = false;
+            HealthUpdateStatusText.Text = Strings.Get("DownloadingText");
+            HealthUpdateStatusText.Visibility = Visibility.Visible;
+            try
+            {
+                var result = await SelfUpdate.DownloadAndInstallAsync(_healthUpdate.Url, method, code, null);
+                HealthUpdateStatusText.Text = result;
+            }
+            catch (Exception ex)
+            {
+                HealthUpdateStatusText.Text = ex.Message;
+            }
+            finally
+            {
+                HealthUpdateButton.IsEnabled = true;
+            }
         }
 
         void HideHealthError()
         {
             HealthErrorOverlay.Visibility = Visibility.Collapsed;
+            HealthUpdateButton.Visibility = Visibility.Collapsed;
+            HealthUpdateStatusText.Visibility = Visibility.Collapsed;
+            _healthUpdate = null;
             UpdateOfflineHeader();
         }
 
