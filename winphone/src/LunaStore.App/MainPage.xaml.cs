@@ -64,14 +64,21 @@ namespace LunaStore.App
         async void ProfileHeader_Click(object sender, RoutedEventArgs e)
         {
             if (HealthErrorOverlay.Visibility == Visibility.Visible) return;
+            SettingsOverlay.Visibility = Visibility.Collapsed;
             ProfileOverlay.Visibility = Visibility.Visible;
             await LoadProfileAsync();
         }
 
         async void SettingsHeader_Click(object sender, RoutedEventArgs e)
         {
-            ProfileOverlay.Visibility = Visibility.Visible;
+            ProfileOverlay.Visibility = Visibility.Collapsed;
+            SettingsOverlay.Visibility = Visibility.Visible;
             await RefreshStorageAsync();
+        }
+
+        void CloseSettingsOverlay_Click(object sender, RoutedEventArgs e)
+        {
+            SettingsOverlay.Visibility = Visibility.Collapsed;
         }
 
         void CloseProfileOverlay_Click(object sender, RoutedEventArgs e)
@@ -149,6 +156,7 @@ namespace LunaStore.App
                 _initialized = true;
                 SplashOverlay.Visibility = Visibility.Visible;
                 if (await EnsureLanguageChosenAsync()) return;
+                SetupLanguages();
                 SplashStatusText.Text = Strings.Get("HealthCheckingText");
                 var ok = await CheckHealthAsync();
                 if (!ok)
@@ -159,7 +167,6 @@ namespace LunaStore.App
                 }
                 SplashStatusText.Text = Strings.Get("LoadingText");
                 Tiles.RestoreLastCheck();
-                SetupLanguages();
                 await LoadPlatformsAsync();
                 await LoadCategoriesAsync();
                 await LoadHomeAsync();
@@ -273,7 +280,6 @@ namespace LunaStore.App
                 SplashStatusText.Text = Strings.Get("LoadingText");
                 try
                 {
-                    SetupLanguages();
                     await LoadPlatformsAsync();
                     await LoadCategoriesAsync();
                     await LoadHomeAsync();
@@ -589,6 +595,12 @@ namespace LunaStore.App
                 e.Handled = true;
                 return;
             }
+            if (SettingsOverlay.Visibility == Visibility.Visible)
+            {
+                SettingsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
             if (ProfileOverlay.Visibility == Visibility.Visible)
             {
                 ProfileOverlay.Visibility = Visibility.Collapsed;
@@ -598,6 +610,12 @@ namespace LunaStore.App
             if (DocsOverlay.Visibility == Visibility.Visible)
             {
                 DocsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+            if (SettingsOverlay.Visibility == Visibility.Visible)
+            {
+                SettingsOverlay.Visibility = Visibility.Collapsed;
                 e.Handled = true;
                 return;
             }

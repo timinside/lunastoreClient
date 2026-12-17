@@ -334,6 +334,19 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+        <Grid x:Name="SettingsOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Margin="12,8" Click="CloseSettingsOverlay_Click" />
+            <Grid Grid.Row="1">
+                <ScrollViewer>
+                    <StackPanel Margin="12,8,16,24">
                         <TextBlock x:Uid="SettingsGroupAppearance" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,12" />
                         <TextBlock x:Uid="LanguageLabel" Margin="0,0,0,6" />
                         <ComboBox x:Name="LanguageBox" HorizontalAlignment="Stretch" SelectionChanged="LanguageBox_SelectionChanged" />
