@@ -70,10 +70,7 @@ namespace LunaStore.App
                 }
 
                 var meta = new List<string>();
-                if (!string.IsNullOrEmpty(_app.Version))
-                {
-                    meta.Add(_app.Version);
-                }
+                if (_app.Id > 0) meta.Add("#" + _app.Id);
                 Meta.Text = string.Join("  ·  ", meta);
 
                 ScreenshotsList.ItemsSource = _app.ScreenshotUrls ?? new List<string>();
@@ -194,7 +191,10 @@ namespace LunaStore.App
                 : _distributions).OrderByDescending(d => DownloadManager.MatchesArch(d, want)).ToList();
             if (list.Count == 0) return null;
 
-            var lv = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 320 };
+            var lv = new ListView { SelectionMode = ListViewSelectionMode.Single, MaxHeight = 220 };
+            var noteLabel = new TextBlock { Text = Strings.Get("VersionChangelogLabel"), Margin = new Thickness(0, 8, 0, 4), FontWeight = Windows.UI.Text.FontWeights.SemiBold };
+            var noteText = new TextBlock { TextWrapping = TextWrapping.Wrap };
+            var noteScroll = new ScrollViewer { MaxHeight = 180, Content = noteText, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
             foreach (var d in list)
             {
                 var name = string.IsNullOrWhiteSpace(d.Version) ? ("#" + d.Id) : d.Version;
@@ -202,11 +202,24 @@ namespace LunaStore.App
                 var text = string.IsNullOrWhiteSpace(platform) ? name : (name + " - " + platform);
                 lv.Items.Add(new ListViewItem { Content = text, Tag = d });
             }
+            void ShowNote()
+            {
+                var d = (lv.SelectedItem as ListViewItem)?.Tag as V3Distribution;
+                var n = d == null ? null : (string.IsNullOrWhiteSpace(d.Changelog) ? d.Note : d.Changelog);
+                noteText.Text = string.IsNullOrWhiteSpace(n) ? string.Empty : n.Trim();
+                var show = !string.IsNullOrWhiteSpace(noteText.Text); noteLabel.Visibility = show ? Visibility.Visible : Visibility.Collapsed; noteScroll.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            }
+            lv.SelectionChanged += (s, e) => ShowNote();
             lv.SelectedIndex = 0;
+            ShowNote();
+            var panel = new StackPanel();
+            panel.Children.Add(lv);
+            panel.Children.Add(noteLabel);
+            panel.Children.Add(noteScroll);
             var dialog = new ContentDialog
             {
                 Title = Strings.Get("VersionSelectTitle"),
-                Content = lv,
+                Content = panel,
                 PrimaryButtonText = "OK",
                 CloseButtonText = Strings.Get("CancelText")
             };

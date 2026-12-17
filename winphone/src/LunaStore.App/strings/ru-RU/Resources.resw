@@ -173,6 +173,7 @@
   <data name="CancelAllButton.Content" xml:space="preserve"><value>Отменить все</value></data>
   <data name="AppsCountText" xml:space="preserve"><value>Приложения</value></data>
   <data name="VersionSelectTitle" xml:space="preserve"><value>Выберите версию</value></data>
+  <data name="VersionChangelogLabel" xml:space="preserve"><value>Примечание</value></data>
   <data name="InstallErrorHint" xml:space="preserve"><value>Если установка не удалась, установите LunaStore.cer, проверьте зависимости и убедитесь, что пакет подходит вашему устройству.</value></data>
   <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Метод установки</value></data>
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Запуск установочного файла</value></data>

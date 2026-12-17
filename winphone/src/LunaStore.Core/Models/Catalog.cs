@@ -179,6 +179,12 @@ namespace LunaStore.Core.Models
 
         [JsonProperty("platforms")]
         public List<V3Platform> Platforms { get; set; } = new List<V3Platform>();
+
+        [JsonProperty("changelog")]
+        public string Changelog { get; set; }
+
+        [JsonProperty("note")]
+        public string Note { get; set; }
     }
 
     public sealed class V3Review

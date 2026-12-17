@@ -189,6 +189,7 @@
   <data name="CancelAllButton.Content" xml:space="preserve"><value>Cancel all</value></data>
   <data name="AppsCountText" xml:space="preserve"><value>Apps</value></data>
   <data name="VersionSelectTitle" xml:space="preserve"><value>Select version</value></data>
+  <data name="VersionChangelogLabel" xml:space="preserve"><value>Changelog</value></data>
   <data name="InstallErrorHint" xml:space="preserve"><value>If install fails, install LunaStore.cer, check dependencies, and make sure the package matches your device.</value></data>
   <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Install method</value></data>
   <data name="InstallMethodLaunch" xml:space="preserve"><value>Run installer file</value></data>
