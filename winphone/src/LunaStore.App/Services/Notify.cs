@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Net;
 using Windows.Data.Xml.Dom;
 using Windows.UI.Notifications;
 
@@ -24,14 +25,14 @@ namespace LunaStore.App.Services
             }
         }
 
-        public static void ActionToast(long id, string title, string body)
+        public static void NotificationToast(long id, string title, string body, string readLabel)
         {
             if (App.IsForeground) return;
             try
             {
-                var t = System.Security.SecurityElement.Escape(title ?? string.Empty);
-                var b = System.Security.SecurityElement.Escape(body ?? string.Empty);
-                var r = System.Security.SecurityElement.Escape(Strings.Get("MarkReadAction"));
+                var t = WebUtility.HtmlEncode(title ?? string.Empty);
+                var b = WebUtility.HtmlEncode(body ?? string.Empty);
+                var r = WebUtility.HtmlEncode(readLabel ?? "Read");
                 var xml = new XmlDocument();
                 xml.LoadXml("<toast launch=\"notif:" + id + "\"><visual><binding template=\"ToastGeneric\"><text>" + t + "</text><text>" + b + "</text></binding></visual><actions><action activationType=\"foreground\" arguments=\"notif-read:" + id + "\" content=\"" + r + "\"/></actions></toast>");
                 var toast = new ToastNotification(xml) { Tag = "n" + id, Group = "lunastore" };
@@ -39,7 +40,7 @@ namespace LunaStore.App.Services
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("Notify.ActionToast: " + ex);
+                Debug.WriteLine("Notify.NotificationToast: " + ex);
             }
         }
     }
