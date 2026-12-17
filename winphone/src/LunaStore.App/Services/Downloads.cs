@@ -418,7 +418,10 @@ namespace LunaStore.App.Services
             RefreshLiveTile();
             if (found.Count > 0)
             {
-                Notify.Toast(Strings.Get("UpdatesTitle.Text"), found.Count.ToString());
+                var names = found.Take(2).Select(x => string.IsNullOrWhiteSpace(x.NewVersion) ? x.Title : (x.Title + " " + x.NewVersion)).Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
+                var body = string.Join(", ", names);
+                if (found.Count > names.Count) body += " +" + (found.Count - names.Count);
+                Notify.Toast(Strings.Get("UpdatesTitle.Text"), body);
             }
         }
 

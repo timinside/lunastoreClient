@@ -8,6 +8,7 @@ namespace LunaStore.App.Services
     {
         public static void Toast(string title, string body)
         {
+            if (App.IsForeground) return;
             try
             {
                 var xml = ToastNotificationManager.GetTemplateContent(ToastTemplateType.ToastText02);
@@ -23,6 +24,7 @@ namespace LunaStore.App.Services
 
         public static void NotificationToast(long id, string title, string body, string readLabel)
         {
+            if (App.IsForeground) return;
             try
             {
                 var t = System.Net.WebUtility.HtmlEncode(title ?? string.Empty);

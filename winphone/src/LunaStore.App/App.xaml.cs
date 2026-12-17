@@ -23,6 +23,10 @@ namespace LunaStore.App
 
         public static string PendingDocsUrl { get; set; }
 
+        public static bool IsForeground { get; private set; } = true;
+
+        static bool _visHooked;
+
         public App()
         {
             if (!string.IsNullOrEmpty(Settings.Language))
@@ -58,6 +62,7 @@ namespace LunaStore.App
             }
 
             SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
+            if (!_visHooked) { _visHooked = true; Window.Current.VisibilityChanged += (s, ev) => { IsForeground = ev.Visible; }; }
             ThemeService.Apply();
             Tiles.RestoreLastCheck();
             Tiles.Refresh(false, null, 0);
