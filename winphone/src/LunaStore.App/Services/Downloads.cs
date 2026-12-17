@@ -391,7 +391,7 @@ namespace LunaStore.App.Services
                             AppId = SelfUpdate.AppId,
                             Title = title,
                             IconUrl = icon,
-                            CurrentVersion = Windows.ApplicationModel.Package.Current.Id.Version.Major + "." + Windows.ApplicationModel.Package.Current.Id.Version.Minor + "." + Windows.ApplicationModel.Package.Current.Id.Version.Build,
+                            CurrentVersion = Windows.ApplicationModel.Package.Current.Id.Version.Major + "." + Windows.ApplicationModel.Package.Current.Id.Version.Minor + "." + Windows.ApplicationModel.Package.Current.Id.Version.Build + "." + Windows.ApplicationModel.Package.Current.Id.Version.Revision,
                             NewVersion = info.Version,
                             DistributionId = 0,
                             ActionUrl = info.Url
