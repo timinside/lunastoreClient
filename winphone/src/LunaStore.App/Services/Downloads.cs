@@ -178,6 +178,9 @@ namespace LunaStore.App.Services
         readonly object _gate = new object();
         readonly System.Collections.Generic.Dictionary<long, System.Threading.CancellationTokenSource> _cancel = new System.Collections.Generic.Dictionary<long, System.Threading.CancellationTokenSource>();
         readonly System.Collections.Generic.Dictionary<long, StorageFile> _files = new System.Collections.Generic.Dictionary<long, StorageFile>();
+        readonly object _queueGate = new object();
+        int _runningDownloads;
+        readonly System.Collections.Generic.Queue<System.Threading.Tasks.TaskCompletionSource<bool>> _downloadQueue = new System.Collections.Generic.Queue<System.Threading.Tasks.TaskCompletionSource<bool>>();
 
         public ObservableCollection<DownloadItem> Active { get; } = new ObservableCollection<DownloadItem>();
         public ObservableCollection<UpdateItem> Updates { get; } = new ObservableCollection<UpdateItem>();
@@ -202,6 +205,43 @@ namespace LunaStore.App.Services
             }
         }
 
+        async Task WaitDownloadSlotAsync(System.Threading.CancellationToken token)
+        {
+            System.Threading.Tasks.TaskCompletionSource<bool> tcs = null;
+            lock (_queueGate)
+            {
+                if (_runningDownloads < Settings.MaxConcurrentDownloads)
+                {
+                    _runningDownloads++;
+                    return;
+                }
+                tcs = new System.Threading.Tasks.TaskCompletionSource<bool>();
+                _downloadQueue.Enqueue(tcs);
+            }
+            using (token.Register(() => tcs.TrySetCanceled()))
+            {
+                await tcs.Task;
+            }
+        }
+
+        void ReleaseDownloadSlot()
+        {
+            lock (_queueGate)
+            {
+                _runningDownloads--;
+                while (_downloadQueue.Count > 0)
+                {
+                    var next = _downloadQueue.Dequeue();
+                    if (next.TrySetResult(true))
+                    {
+                        _runningDownloads++;
+                        return;
+                    }
+                }
+                if (_runningDownloads < 0) _runningDownloads = 0;
+            }
+        }
+
         public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId, bool countInStorage)
         {
             var item = new DownloadItem
@@ -212,14 +252,18 @@ namespace LunaStore.App.Services
                 Version = version,
                 DistributionId = distributionId,
                 IsActive = true,
-                Status = Strings.Get("DownloadingText")
+                Status = Strings.Get("PendingText")
             };
             var cts = new System.Threading.CancellationTokenSource();
             lock (_gate) { _cancel[appId] = cts; }
             await RunOnUi(() => { ClearError(appId); Active.Insert(0, item); });
-            Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " " + title);
+            var slotTaken = false;
             try
             {
+                await WaitDownloadSlotAsync(cts.Token);
+                slotTaken = true;
+                await RunOnUi(() => item.Status = Strings.Get("DownloadingText"));
+                Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " " + title);
                 var uri = await App.Client.ResolveDownloadAsync(distributionId);
                 using (var response = await _http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead))
                 {
@@ -289,6 +333,7 @@ namespace LunaStore.App.Services
             }
             finally
             {
+                if (slotTaken) ReleaseDownloadSlot();
                 lock (_gate) { _cancel.Remove(appId); }
                 cts.Dispose();
             }

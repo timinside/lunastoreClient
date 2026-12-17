@@ -55,6 +55,12 @@ namespace LunaStore.App
                 await RetryConnectionAsync();
                 return;
             }
+            if (DownloadsOverlay.Visibility == Visibility.Visible)
+            {
+                await App.Downloads.CheckUpdatesAsync();
+                RefreshDownloads();
+                return;
+            }
             if (Tabs.SelectedIndex == 0) await LoadHomeAsync();
             else if (Tabs.SelectedIndex == 1) await LoadCatalogAsync();
             else if (Tabs.SelectedIndex == 2) await SearchAsync();
@@ -495,6 +501,10 @@ namespace LunaStore.App
             var curN = Settings.NotificationCheckIntervalMinutes;
             NotificationCheckIntervalBox.SelectedItem = NotificationCheckIntervalBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curN.ToString()) ?? NotificationCheckIntervalBox.Items[0];
 
+            for (var n = 1; n <= 5; n++) MaxDownloadsBox.Items.Add(Item(n.ToString(), n.ToString()));
+            var curMax = Settings.MaxConcurrentDownloads.ToString();
+            MaxDownloadsBox.SelectedItem = MaxDownloadsBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == curMax) ?? MaxDownloadsBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == "2") ?? MaxDownloadsBox.Items[0];
+
             ForceUpdateMethodBox.Items.Add(Item("ask", Strings.Get("InstallMethodAsk")));
             ForceUpdateMethodBox.Items.Add(Item("6", Strings.Get("InstallMethod6")));
             ForceUpdateMethodBox.Items.Add(Item("4", Strings.Get("InstallMethod4")));
@@ -640,6 +650,13 @@ namespace LunaStore.App
             int m;
             if (int.TryParse((string)item.Tag, out m)) Settings.NotificationCheckIntervalMinutes = m;
             NotificationPoller.Start();
+        }
+
+        void MaxDownloadsBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!_languageReady || !(MaxDownloadsBox.SelectedItem is ComboBoxItem item)) return;
+            int n;
+            if (int.TryParse((string)item.Tag, out n)) Settings.MaxConcurrentDownloads = n;
         }
 
 

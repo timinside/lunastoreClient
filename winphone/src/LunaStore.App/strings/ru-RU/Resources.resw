@@ -224,6 +224,7 @@
   <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Платформа и загрузки</value></data>
   <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Подключение</value></data>
   <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Хранилище</value></data>
+  <data name="MaxDownloadsLabel.Text" xml:space="preserve"><value>Одновременных загрузок</value></data>
   <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Обновления и уведомления</value></data>
   <data name="ServerResetButton.Content" xml:space="preserve"><value>По умолчанию</value></data>
   <data name="ServerInvalidText" xml:space="preserve"><value>Неверный адрес сервера</value></data>

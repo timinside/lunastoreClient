@@ -90,6 +90,31 @@ namespace LunaStore.App.Services
             set => Store.Values["force_update_method"] = value;
         }
 
+        public static int MaxConcurrentDownloads
+        {
+            get
+            {
+                if (Store.Values.TryGetValue("max_downloads", out var value))
+                {
+                    int n;
+                    if (value is int i) n = i;
+                    else if (int.TryParse(value.ToString(), out i)) n = i;
+                    else n = 2;
+                    if (n < 1) n = 1;
+                    if (n > 5) n = 5;
+                    return n;
+                }
+                return 2;
+            }
+            set
+            {
+                var n = value;
+                if (n < 1) n = 1;
+                if (n > 5) n = 5;
+                Store.Values["max_downloads"] = n;
+            }
+        }
+
         public static string ProfileDisplayMode
         {
             get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "avatar_name";

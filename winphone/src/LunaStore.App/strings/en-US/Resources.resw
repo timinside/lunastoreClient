@@ -224,6 +224,7 @@
   <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Platform and downloads</value></data>
   <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Connection</value></data>
   <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Storage</value></data>
+  <data name="MaxDownloadsLabel.Text" xml:space="preserve"><value>Concurrent downloads</value></data>
   <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Updates and notifications</value></data>
   <data name="ServerResetButton.Content" xml:space="preserve"><value>Default</value></data>
   <data name="ServerInvalidText" xml:space="preserve"><value>Invalid server address</value></data>
