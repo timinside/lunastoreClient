@@ -485,7 +485,7 @@ namespace LunaStore.App
                 else current = "en-US";
             }
             LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
-        }
+            ThemeBox.Items.Add(Item("system", Strings.Get("ThemeSystem")));
             ThemeBox.Items.Add(Item("dark", Strings.Get("ThemeDark")));
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
