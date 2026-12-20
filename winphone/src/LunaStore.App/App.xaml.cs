@@ -130,6 +130,9 @@ namespace LunaStore.App
             var lang = setting;
             if (string.IsNullOrWhiteSpace(lang)) lang = System.Globalization.CultureInfo.CurrentUICulture.Name;
             if (lang.StartsWith("ru", StringComparison.OrdinalIgnoreCase)) return "ru";
+            if (lang.StartsWith("uk", StringComparison.OrdinalIgnoreCase)) return "uk";
+            if (lang.StartsWith("be", StringComparison.OrdinalIgnoreCase)) return "be";
+            if (lang.StartsWith("kk", StringComparison.OrdinalIgnoreCase)) return "kk";
             return "en";
         }
 

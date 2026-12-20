@@ -183,6 +183,9 @@ namespace LunaStore.Core.Models
         [JsonProperty("changelog")]
         public string Changelog { get; set; }
 
+        [JsonProperty("release_description")]
+        public string ReleaseDescription { get; set; }
+
         [JsonProperty("note")]
         public string Note { get; set; }
     }

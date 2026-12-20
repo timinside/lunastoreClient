@@ -117,6 +117,9 @@
   <ItemGroup>
     <PRIResource Include="strings\en-US\Resources.resw" />
     <PRIResource Include="strings\ru-RU\Resources.resw" />
+    <PRIResource Include="strings\uk-UA\Resources.resw" />
+    <PRIResource Include="strings\be-BY\Resources.resw" />
+    <PRIResource Include="strings\kk-KZ\Resources.resw" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" />

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PlatformLabel.Text" xml:space="preserve"><value>Platform</value></data>
+  <data name="CatalogTab.Header" xml:space="preserve"><value>Catalog</value></data>
+  <data name="CatalogEmpty.Text" xml:space="preserve"><value>No applications</value></data>
+  <data name="SearchTab.Header" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Application name</value></data>
+  <data name="SearchButton.Content" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchEmpty.Text" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="CollectionsTab.Header" xml:space="preserve"><value>Collections</value></data>
+  <data name="CollectionsEmpty.Text" xml:space="preserve"><value>No collections</value></data>
+  <data name="CollectionsSignIn" xml:space="preserve"><value>Sign in to open your collections</value></data>
+  <data name="ProfileTab.Header" xml:space="preserve"><value>Profile</value></data>
+  <data name="ProfileGuest.Text" xml:space="preserve"><value>Sign in to like applications and build collections.</value></data>
+  <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Username</value></data>
+  <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Password</value></data>
+  <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Two-factor code</value></data>
+  <data name="LoginButton.Content" xml:space="preserve"><value>Sign in</value></data>
+  <data name="LogoutButton.Content" xml:space="preserve"><value>Sign out</value></data>
+  <data name="RefreshButton.Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Notifications</value></data>
+  <data name="MarkAllReadButton.Content" xml:space="preserve"><value>Mark all read</value></data>
+  <data name="SettingsTab.Header" xml:space="preserve"><value>Settings</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>Interface language</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>System default</value></data>
+  <data name="LangRu" xml:space="preserve"><value>Русский</value></data>
+  <data name="LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="LangUk" xml:space="preserve"><value>Українська</value></data>
+  <data name="LangBe" xml:space="preserve"><value>Беларуская</value></data>
+  <data name="LangKk" xml:space="preserve"><value>Қазақша</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>The language change applies after the application restarts.</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>LunaStore for Windows 10 Mobile. Applications, builds and downloads of LunaStore.</value></data>
+  <data name="LoginRequired" xml:space="preserve"><value>Enter username and password</value></data>
+  <data name="InstallButton.Content" xml:space="preserve"><value>Download</value></data>
+  <data name="ReviewsHeader.Text" xml:space="preserve"><value>Reviews</value></data>
+  <data name="NoReviewsText.Text" xml:space="preserve"><value>No reviews yet</value></data>
+  <data name="FreeText" xml:space="preserve"><value>Free</value></data>
+  <data name="PlatformsText" xml:space="preserve"><value>Platforms</value></data>
+  <data name="IncompatibleText" xml:space="preserve"><value>Not available on this phone</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>Compatible with this phone, but there are no files</value></data>
+  <data name="DownloadingText" xml:space="preserve"><value>Downloading…</value></data>
+  <data name="SavedText" xml:space="preserve"><value>Saved file:</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Pending downloads</value></data>
+  <data name="DownloadsActive.Text" xml:space="preserve"><value>Current downloads</value></data>
+  <data name="DownloadsRecent.Text" xml:space="preserve"><value>Recently downloaded</value></data>
+  <data name="DownloadsEmpty.Text" xml:space="preserve"><value>No downloads yet</value></data>
+  <data name="UpdatesTitle.Text" xml:space="preserve"><value>Available updates</value></data>
+  <data name="UpdatesEmpty.Text" xml:space="preserve"><value>No updates</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="InstallFileButton.Content" xml:space="preserve"><value>Install from file</value></data>
+  <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Check for updates on launch</value></data>
+  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Background update check</value></data>
+  <data name="UpdateCheckNever" xml:space="preserve"><value>Never</value></data>
+  <data name="UpdateCheckHour" xml:space="preserve"><value>{0} hour</value></data>
+  <data name="UpdateCheckHours" xml:space="preserve"><value>{0} hours</value></data>
+  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Notification check interval</value></data>
+  <data name="NotificationCheckNever" xml:space="preserve"><value>Never</value></data>
+  <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="NotificationReadAction" xml:space="preserve"><value>Read</value></data>
+  <data name="InstallUnsupportedFile" xml:space="preserve"><value>Install failed: this file type cannot be installed on this device.</value></data>
+  <data name="DevicePortalUrlLabel" xml:space="preserve"><value>Device Portal URL</value></data>
+  <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Device Portal password</value></data>
+  <data name="UpdateButton.Content" xml:space="preserve"><value>Update</value></data>
+  <data name="DevTab.Header" xml:space="preserve"><value>Development</value></data>
+  <data name="DevUnavailable.Text" xml:space="preserve"><value>This feature is not available at the moment when using the official LunaStore API.</value></data>
+  <data name="DebugLabel.Text" xml:space="preserve"><value>Debug</value></data>
+  <data name="DebugToggle.Header" xml:space="preserve"><value>Show debug information</value></data>
+  <data name="AllowIncompatibleToggle.Header" xml:space="preserve"><value>Allow downloading incompatible content</value></data>
+  <data name="AllowIncompatibleHint.Text" xml:space="preserve"><value>The file will be downloaded but will not be installed or launched automatically.</value></data>
+  <data name="StorageLabel.Text" xml:space="preserve"><value>Storage</value></data>
+  <data name="ClearCacheButton.Content" xml:space="preserve"><value>Clear cache</value></data>
+  <data name="StorageUsedText" xml:space="preserve"><value>Used</value></data>
+  <data name="CacheClearedText" xml:space="preserve"><value>Cache cleared</value></data>
+  <data name="DownloadAndInstallText" xml:space="preserve"><value>Download and install</value></data>
+  <data name="DownloadOnlyText" xml:space="preserve"><value>Download</value></data>
+  <data name="DeveloperBadge" xml:space="preserve"><value>Developer</value></data>
+  <data name="DeveloperStatusText" xml:space="preserve"><value>Developer</value></data>
+  <data name="PrivateBadgeText" xml:space="preserve"><value>Private</value></data>
+  <data name="ThemeLabel.Text" xml:space="preserve"><value>App theme</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ProfileDisplayLabel.Text" xml:space="preserve"><value>Profile display</value></data>
+  <data name="ProfileDisplayDynamic" xml:space="preserve"><value>Dynamic show</value></data>
+  <data name="ProfileDisplayAvatarName" xml:space="preserve"><value>Avatar and name</value></data>
+  <data name="ProfileDisplayAvatarOnly" xml:space="preserve"><value>Avatar only</value></data>
+  <data name="ProfileDisplayNameOnly" xml:space="preserve"><value>Name only</value></data>
+  <data name="RestartButton.Content" xml:space="preserve"><value>Restart app</value></data>
+  <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Self-update (not configured)</value></data>
+  <data name="SelfUpdateHint.Text" xml:space="preserve"><value>When configured, LunaStore will appear in the updates list.</value></data>
+  <data name="AppTestLabel.Text" xml:space="preserve"><value>App Test</value></data>
+  <data name="TestDownloadNotificationButton.Content" xml:space="preserve"><value>Test download notification</value></data>
+  <data name="TestUpdateNotificationButton.Content" xml:space="preserve"><value>Test update notification</value></data>
+  <data name="TestErrorButton.Content" xml:space="preserve"><value>Test error</value></data>
+  <data name="AlreadyDownloadedText" xml:space="preserve"><value>Content already downloaded to your device</value></data>
+  <data name="InstallText" xml:space="preserve"><value>Install</value></data>
+  <data name="LaunchText" xml:space="preserve"><value>Launch</value></data>
+  <data name="UninstallText" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="ShowInFolderButton.Content" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="ClearContentButton.Content" xml:space="preserve"><value>Clear content</value></data>
+  <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Other content from developer</value></data>
+  <data name="ReportButton.Content" xml:space="preserve"><value>Report</value></data>
+  <data name="DeveloperSiteButton.Content" xml:space="preserve"><value>Developer official site</value></data>
+  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Save</value></data>
+  <data name="DoneText" xml:space="preserve"><value>Done</value></data>
+  <data name="OriginalAuthorText" xml:space="preserve"><value>Original author</value></data>
+  <data name="SystemRequirementsHeader.Text" xml:space="preserve"><value>System requirements</value></data>
+  <data name="SupportedPlatformsText" xml:space="preserve"><value>Supported platforms</value></data>
+  <data name="ScreenshotsHeader.Text" xml:space="preserve"><value>Screenshots</value></data>
+  <data name="MoreInfoHeader.Text" xml:space="preserve"><value>Additional information</value></data>
+  <data name="ExpandText" xml:space="preserve"><value>More</value></data>
+  <data name="CollapseText" xml:space="preserve"><value>Less</value></data>
+  <data name="EmptyReview1" xml:space="preserve"><value>User is silent</value></data>
+  <data name="EmptyReview2" xml:space="preserve"><value>This review is empty</value></data>
+  <data name="EmptyReview3" xml:space="preserve"><value>I don't know how to write</value></data>
+  <data name="ReportSentText" xml:space="preserve"><value>Report is not available in this client yet</value></data>
+  <data name="NoDeveloperSiteText" xml:space="preserve"><value>No developer site</value></data>
+  <data name="AddedToCollectionText" xml:space="preserve"><value>Added to collection</value></data>
+  <data name="SignInToCollectText" xml:space="preserve"><value>Sign in to use collections</value></data>
+  <data name="WelcomePopupTitle" xml:space="preserve"><value>Welcome!</value></data>
+  <data name="RateUsTitle" xml:space="preserve"><value>Please rate us</value></data>
+  <data name="GotSomethingToSayButton" xml:space="preserve"><value>Got something to say?</value></data>
+  <data name="WelcomePopupText" xml:space="preserve"><value>Please rate our client on LunaStore</value></data>
+  <data name="RateButton" xml:space="preserve"><value>Rate</value></data>
+  <data name="NoThanksButton" xml:space="preserve"><value>No, thanks</value></data>
+  <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (self-update)</value></data>
+  <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Not configured</value></data>
+  <data name="NoScreenshotsText.Text" xml:space="preserve"><value>No screenshots here yet</value></data>
+  <data name="OpenLinkTitle" xml:space="preserve"><value>Open link?</value></data>
+  <data name="OpenLinkButton" xml:space="preserve"><value>Open</value></data>
+  <data name="CancelText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ChooseCollectionTitle" xml:space="preserve"><value>Choose collection</value></data>
+  <data name="CreateCollectionButton" xml:space="preserve"><value>Create collection</value></data>
+  <data name="CreateCollectionTitle" xml:space="preserve"><value>New collection</value></data>
+  <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Collection name</value></data>
+  <data name="HomeTab.Header" xml:space="preserve"><value>Home</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Welcome to LunaStore!</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>A collection of apps and extensions for a comfortable experience.</value></data>
+  <data name="AppOfDayHeader.Text" xml:space="preserve"><value>App of the day</value></data>
+  <data name="EditorsChoiceHeader.Text" xml:space="preserve"><value>Editor's choice</value></data>
+  <data name="QuickCategoriesHeader.Text" xml:space="preserve"><value>Quick category selection</value></data>
+  <data name="ContactInfoHeader.Text" xml:space="preserve"><value>Contact information</value></data>
+  <data name="PublishedAppsHeader.Text" xml:space="preserve"><value>Published applications</value></data>
+  <data name="MyAppsHeader.Text" xml:space="preserve"><value>My apps</value></data>
+  <data name="WebsiteLabel" xml:space="preserve"><value>Website</value></data>
+  <data name="WriteReviewHeader.Text" xml:space="preserve"><value>Write a review</value></data>
+  <data name="ReviewInput.PlaceholderText" xml:space="preserve"><value>Your review (optional)</value></data>
+  <data name="SendReviewButton.Content" xml:space="preserve"><value>Send</value></data>
+  <data name="PublishedByText" xml:space="preserve"><value>Published by:</value></data>
+  <data name="OfficialPublisherBadge" xml:space="preserve"><value>Official publisher</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Install / update method</value></data>
+  <data name="DebugButton.Content" xml:space="preserve"><value>Debug</value></data>
+  <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
+  <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>&quot;Normal (recommended)&quot; installs through the app and can show missing package names. &quot;Normal, with reinstall allowed&quot; is useful when the package is already installed. &quot;Device Portal&quot; and &quot;Advanced&quot; are for special cases only.</value></data>
+  <data name="InstallMethod1" xml:space="preserve"><value>Rebuild with higher version (CI)</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Normal, with reinstall allowed</value></data>
+  <data name="InstallMethod2Desc" xml:space="preserve"><value>Downloads the package and installs it the normal way. Use this when the app is already installed and you need to reinstall it.</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Normal (recommended)</value></data>
+  <data name="InstallMethod3Desc" xml:space="preserve"><value>Downloads the package and installs it inside LunaStore. If a dependency is missing, the app shows which package is not installed.</value></data>
+  <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
+  <data name="InstallMethod4Desc" xml:space="preserve"><value>Sends the downloaded package to Device Portal for installation. Requires Device Portal to be enabled and its URL/password.</value></data>
+  <data name="InstallMethod5" xml:space="preserve"><value>Repack/sign with higher version</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Advanced</value></data>
+  <data name="InstallMethod6Desc" xml:space="preserve"><value>Opens the package with the system installer. Use this only if the normal methods do not work.</value></data>
+  <data name="InstallMethodAsk" xml:space="preserve"><value>Ask every time</value></data>
+  <data name="InstallMethodaskDesc" xml:space="preserve"><value>Shows a method choice before each install.</value></data>
+  <data name="SelfUpdateReady" xml:space="preserve"><value>Update ready to install</value></data>
+  <data name="SelfUpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
+  <data name="SelfUpdateInstalling" xml:space="preserve"><value>Installing update...</value></data>
+  <data name="SelfUpdateInstalled" xml:space="preserve"><value>Update installed. Restart the app.</value></data>
+  <data name="SelfUpdateNoAsset" xml:space="preserve"><value>No update package found for this device.</value></data>
+  <data name="EditProfileButton.Content" xml:space="preserve"><value>Edit profile</value></data>
+  <data name="EditProfileTitle" xml:space="preserve"><value>Edit profile</value></data>
+  <data name="ProfileSavedText" xml:space="preserve"><value>Profile saved</value></data>
+  <data name="ProfileUsernameLabel" xml:space="preserve"><value>Username</value></data>
+  <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Description</value></data>
+  <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Website</value></data>
+  <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Device Portal pairing code</value></data>
+  <data name="NoContentForDownloadText" xml:space="preserve"><value>No content for download available</value></data>
+  <data name="TileUpdatesAvailable" xml:space="preserve"><value>Updates available for your apps =1</value></data>
+  <data name="PendingText" xml:space="preserve"><value>Pending...</value></data>
+  <data name="InstallingText" xml:space="preserve"><value>Installing...</value></data>
+  <data name="AllSetTitle.Text" xml:space="preserve"><value>You're all set.</value></data>
+  <data name="AllSetSubtitle.Text" xml:space="preserve"><value>All your apps are up to date.</value></data>
+  <data name="UpdateAllButton.Content" xml:space="preserve"><value>Update all</value></data>
+  <data name="CancelAllButton.Content" xml:space="preserve"><value>Cancel all</value></data>
+  <data name="AppsCountText" xml:space="preserve"><value>Apps</value></data>
+  <data name="VersionSelectTitle" xml:space="preserve"><value>Select version</value></data>
+  <data name="VersionChangelogLabel" xml:space="preserve"><value>Changelog</value></data>
+  <data name="InstallErrorHint" xml:space="preserve"><value>If install fails, install LunaStore.cer, check dependencies, and make sure the package matches your device.</value></data>
+  <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Install method</value></data>
+  <data name="InstallMethodLaunch" xml:space="preserve"><value>Run installer file</value></data>
+  <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Download only</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="HealthRetryButton.Content" xml:space="preserve"><value>Retry</value></data>
+  <data name="HealthCheckingText" xml:space="preserve"><value>Checking connection...</value></data>
+  <data name="HealthErrorText" xml:space="preserve"><value>Could not connect to LunaStore. Check your internet connection and try again.</value></data>
+  <data name="HealthOkText" xml:space="preserve"><value>Connection is OK</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Loading...</value></data>
+  <data name="PlatformAll" xml:space="preserve"><value>All platforms</value></data>
+  <data name="HealthExitButton.Content" xml:space="preserve"><value>Exit</value></data>
+  <data name="TimeFormatLabel.Text" xml:space="preserve"><value>Time format</value></data>
+  <data name="TimeFormatSystem" xml:space="preserve"><value>System</value></data>
+  <data name="TimeFormat24" xml:space="preserve"><value>24-hour</value></data>
+  <data name="TimeFormat12" xml:space="preserve"><value>12-hour</value></data>
+  <data name="ServerLabel.Text" xml:space="preserve"><value>Server</value></data>
+  <data name="ConnectionCheckLabel.Text" xml:space="preserve"><value>Connection</value></data>
+  <data name="SelfUpdateCheckLabel.Text" xml:space="preserve"><value>Self-update</value></data>
+  <data name="SelfUpdateCheckButton.Content" xml:space="preserve"><value>Check update</value></data>
+  <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Current version: {0}</value></data>
+  <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Latest version: {0}</value></data>
+  <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Latest version: not available</value></data>
+  <data name="InstallAccessDenied" xml:space="preserve"><value>Install failed: access denied. Allow app installation on this device or choose another install method.</value></data>
+  <data name="InstallWrongArchitecture" xml:space="preserve"><value>Install failed: this package targets a different processor architecture (ARM/x86) and cannot be installed on this device.</value></data>
+  <data name="X86WarningTitle" xml:space="preserve"><value>x86 client</value></data>
+  <data name="X86WarningText" xml:space="preserve"><value>Most LunaStore apps are built for ARM and may not install on an x86 device.</value></data>
+  <data name="DocumentationButton.Content" xml:space="preserve"><value>LunaStore Documentation</value></data>
+  <data name="DocsTitle.Text" xml:space="preserve"><value>LunaStore Documentation</value></data>
+  <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 Documentation</value></data>
+  <data name="AutoClearCacheToggle.Header" xml:space="preserve"><value>Auto-clear cache</value></data>
+  <data name="SettingsGroupAppearance.Text" xml:space="preserve"><value>Appearance and language</value></data>
+  <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Platform and downloads</value></data>
+  <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Connection</value></data>
+  <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Storage</value></data>
+  <data name="MaxDownloadsLabel.Text" xml:space="preserve"><value>Concurrent downloads</value></data>
+  <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Updates and notifications</value></data>
+  <data name="ServerResetButton.Content" xml:space="preserve"><value>Default</value></data>
+  <data name="ServerInvalidText" xml:space="preserve"><value>Invalid server address</value></data>
+
+
+  <data name="SelfAppPageText" xml:space="preserve"><value>You're viewing the page for the client you're using
+The latest client version is installed</value></data>
+  <data name="SelfAppUpdateText" xml:space="preserve"><value>Update client</value></data>
+  <data name="InstallCompleted" xml:space="preserve"><value>Installation completed</value></data>
+  <data name="UpdateCompleted" xml:space="preserve"><value>Update completed</value></data>
+</root>
+

@@ -117,7 +117,7 @@ namespace LunaStore.App.Services
 
         public static string ProfileDisplayMode
         {
-            get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "avatar_name";
+            get => Store.Values.TryGetValue("profile_display", out var value) ? (string)value : "avatar";
             set => Store.Values["profile_display"] = value;
         }
 

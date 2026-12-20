@@ -18,6 +18,9 @@
   <Resources>
     <Resource Language="ru-RU" />
     <Resource Language="en-US" />
+    <Resource Language="uk-UA" />
+    <Resource Language="be-BY" />
+    <Resource Language="kk-KZ" />
   </Resources>
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="LunaStore.App.App">

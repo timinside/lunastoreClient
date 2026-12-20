@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PlatformLabel.Text" xml:space="preserve"><value>Платформа</value></data>
+  <data name="CatalogTab.Header" xml:space="preserve"><value>Каталог</value></data>
+  <data name="CatalogEmpty.Text" xml:space="preserve"><value>Приложений нет</value></data>
+  <data name="SearchTab.Header" xml:space="preserve"><value>Поиск</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Название приложения</value></data>
+  <data name="SearchButton.Content" xml:space="preserve"><value>Найти</value></data>
+  <data name="SearchEmpty.Text" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="CollectionsTab.Header" xml:space="preserve"><value>Коллекции</value></data>
+  <data name="CollectionsEmpty.Text" xml:space="preserve"><value>Коллекций нет</value></data>
+  <data name="CollectionsSignIn" xml:space="preserve"><value>Войдите в профиль, чтобы открыть коллекции</value></data>
+  <data name="ProfileTab.Header" xml:space="preserve"><value>Профиль</value></data>
+  <data name="ProfileGuest.Text" xml:space="preserve"><value>Войдите, чтобы ставить лайки и собирать коллекции.</value></data>
+  <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Логин</value></data>
+  <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Пароль</value></data>
+  <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Код двухфакторной проверки</value></data>
+  <data name="LoginButton.Content" xml:space="preserve"><value>Войти</value></data>
+  <data name="LogoutButton.Content" xml:space="preserve"><value>Выйти</value></data>
+  <data name="RefreshButton.Content" xml:space="preserve"><value>Обновить</value></data>
+  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="MarkAllReadButton.Content" xml:space="preserve"><value>Прочитать все</value></data>
+  <data name="SettingsTab.Header" xml:space="preserve"><value>Настройки</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>Язык интерфейса</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="LangRu" xml:space="preserve"><value>Русский</value></data>
+  <data name="LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="LangUk" xml:space="preserve"><value>Українська</value></data>
+  <data name="LangBe" xml:space="preserve"><value>Беларуская</value></data>
+  <data name="LangKk" xml:space="preserve"><value>Қазақша</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>Смена языка применится после перезапуска приложения.</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>LunaStore для Windows 10 Mobile. Каталог приложений, сборки и загрузки LunaStore.</value></data>
+  <data name="LoginRequired" xml:space="preserve"><value>Укажите логин и пароль</value></data>
+  <data name="InstallButton.Content" xml:space="preserve"><value>Скачать</value></data>
+  <data name="ReviewsHeader.Text" xml:space="preserve"><value>Отзывы</value></data>
+  <data name="NoReviewsText.Text" xml:space="preserve"><value>Отзывов пока нет</value></data>
+  <data name="FreeText" xml:space="preserve"><value>Бесплатно</value></data>
+  <data name="PlatformsText" xml:space="preserve"><value>Платформы</value></data>
+  <data name="IncompatibleText" xml:space="preserve"><value>Недоступно на этом телефоне</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>Совместимо с этим телефоном, но файлов нет</value></data>
+  <data name="DownloadingText" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="SavedText" xml:space="preserve"><value>Файл сохранён:</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Ожидающие загрузки</value></data>
+  <data name="DownloadsActive.Text" xml:space="preserve"><value>Текущие загрузки</value></data>
+  <data name="DownloadsRecent.Text" xml:space="preserve"><value>Недавно загруженные</value></data>
+  <data name="DownloadsEmpty.Text" xml:space="preserve"><value>Загрузок пока нет</value></data>
+  <data name="UpdatesTitle.Text" xml:space="preserve"><value>Доступные обновления</value></data>
+  <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Обновлений нет</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Проверить обновления</value></data>
+  <data name="InstallFileButton.Content" xml:space="preserve"><value>Установить из файла</value></data>
+  <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Проверять наличие обновлений при запуске</value></data>
+  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Фоновая проверка обновлений</value></data>
+  <data name="UpdateCheckNever" xml:space="preserve"><value>Никогда</value></data>
+  <data name="UpdateCheckHour" xml:space="preserve"><value>{0} ч.</value></data>
+  <data name="UpdateCheckHours" xml:space="preserve"><value>{0} ч.</value></data>
+  <data name="UpdateButton.Content" xml:space="preserve"><value>Обновить</value></data>
+  <data name="DevTab.Header" xml:space="preserve"><value>Разработка</value></data>
+  <data name="DevUnavailable.Text" xml:space="preserve"><value>Эта возможность недоступна на данный момент при использовании официального API LunaStore.</value></data>
+  <data name="DebugLabel.Text" xml:space="preserve"><value>Отладка</value></data>
+  <data name="DebugToggle.Header" xml:space="preserve"><value>Показывать отладочную информацию</value></data>
+  <data name="AllowIncompatibleToggle.Header" xml:space="preserve"><value>Разрешить скачивание несовместимого контента</value></data>
+  <data name="AllowIncompatibleHint.Text" xml:space="preserve"><value>Файл будет скачан, но не будет установлен или запущен автоматически.</value></data>
+  <data name="StorageLabel.Text" xml:space="preserve"><value>Хранилище</value></data>
+  <data name="ClearCacheButton.Content" xml:space="preserve"><value>Очистить кэш</value></data>
+  <data name="StorageUsedText" xml:space="preserve"><value>Использовано</value></data>
+  <data name="CacheClearedText" xml:space="preserve"><value>Кэш очищен</value></data>
+  <data name="DownloadAndInstallText" xml:space="preserve"><value>Скачать и установить</value></data>
+  <data name="DownloadOnlyText" xml:space="preserve"><value>Скачать</value></data>
+  <data name="DeveloperBadge" xml:space="preserve"><value>Разработчик</value></data>
+  <data name="ThemeLabel.Text" xml:space="preserve"><value>Тема приложения</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Система</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Темная</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Светлая</value></data>
+  <data name="ProfileDisplayLabel.Text" xml:space="preserve"><value>Отображение профиля</value></data>
+  <data name="ProfileDisplayDynamic" xml:space="preserve"><value>Динамически</value></data>
+  <data name="ProfileDisplayAvatarName" xml:space="preserve"><value>Аватар и имя</value></data>
+  <data name="ProfileDisplayAvatarOnly" xml:space="preserve"><value>Только аватар</value></data>
+  <data name="ProfileDisplayNameOnly" xml:space="preserve"><value>Только имя</value></data>
+  <data name="RestartButton.Content" xml:space="preserve"><value>Перезапустить приложение</value></data>
+  <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Само-обновление (не настроено)</value></data>
+  <data name="SelfUpdateHint.Text" xml:space="preserve"><value>Когда будет настроено, LunaStore появится в списке обновлений.</value></data>
+  <data name="AppTestLabel.Text" xml:space="preserve"><value>App Test</value></data>
+  <data name="TestDownloadNotificationButton.Content" xml:space="preserve"><value>Тест уведомления о скачивании</value></data>
+  <data name="TestUpdateNotificationButton.Content" xml:space="preserve"><value>Тест уведомления об обновлении</value></data>
+  <data name="TestErrorButton.Content" xml:space="preserve"><value>Тест ошибки</value></data>
+  <data name="AlreadyDownloadedText" xml:space="preserve"><value>Контент уже скачан на ваше устройство</value></data>
+  <data name="InstallText" xml:space="preserve"><value>Установить</value></data>
+  <data name="LaunchText" xml:space="preserve"><value>Запустить</value></data>
+  <data name="UninstallText" xml:space="preserve"><value>Удалить</value></data>
+  <data name="ShowInFolderButton.Content" xml:space="preserve"><value>Показать в проводнике</value></data>
+  <data name="ClearContentButton.Content" xml:space="preserve"><value>Очистить контент</value></data>
+  <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Другой контент разработчика</value></data>
+  <data name="ReportButton.Content" xml:space="preserve"><value>Жалоба</value></data>
+  <data name="DeveloperSiteButton.Content" xml:space="preserve"><value>Официальный сайт разработчика</value></data>
+  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="DoneText" xml:space="preserve"><value>Готово</value></data>
+  <data name="OriginalAuthorText" xml:space="preserve"><value>Оригинальный автор</value></data>
+  <data name="SystemRequirementsHeader.Text" xml:space="preserve"><value>Системные требования</value></data>
+  <data name="SupportedPlatformsText" xml:space="preserve"><value>Поддерживаемые платформы</value></data>
+  <data name="ScreenshotsHeader.Text" xml:space="preserve"><value>Скриншоты</value></data>
+  <data name="MoreInfoHeader.Text" xml:space="preserve"><value>Дополнительная информация</value></data>
+  <data name="ExpandText" xml:space="preserve"><value>Развернуть</value></data>
+  <data name="CollapseText" xml:space="preserve"><value>Свернуть</value></data>
+  <data name="EmptyReview1" xml:space="preserve"><value>Пользователь молчалив</value></data>
+  <data name="EmptyReview2" xml:space="preserve"><value>Этот отзыв пустой</value></data>
+  <data name="EmptyReview3" xml:space="preserve"><value>Я не знаю, как писать</value></data>
+  <data name="ReportSentText" xml:space="preserve"><value>Жалоба пока недоступна в этом клиенте</value></data>
+  <data name="NoDeveloperSiteText" xml:space="preserve"><value>Сайт разработчика не указан</value></data>
+  <data name="AddedToCollectionText" xml:space="preserve"><value>Добавлено в коллекцию</value></data>
+  <data name="SignInToCollectText" xml:space="preserve"><value>Войдите, чтобы использовать коллекции</value></data>
+  <data name="WelcomePopupTitle" xml:space="preserve"><value>Добро пожаловать!</value></data>
+  <data name="RateUsTitle" xml:space="preserve"><value>Пожалуйста, оцените нас</value></data>
+  <data name="GotSomethingToSayButton" xml:space="preserve"><value>Есть что сказать?</value></data>
+  <data name="WelcomePopupText" xml:space="preserve"><value>Пожалуйста, оцените наш клиент на LunaStore</value></data>
+  <data name="RateButton" xml:space="preserve"><value>Оценить</value></data>
+  <data name="NoThanksButton" xml:space="preserve"><value>Нет, спасибо</value></data>
+  <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (само-обновление)</value></data>
+  <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Не настроено</value></data>
+  <data name="NoScreenshotsText.Text" xml:space="preserve"><value>Пока что здесь нет скриншотов</value></data>
+  <data name="OpenLinkTitle" xml:space="preserve"><value>Открыть ссылку?</value></data>
+  <data name="OpenLinkButton" xml:space="preserve"><value>Открыть</value></data>
+  <data name="CancelText" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ChooseCollectionTitle" xml:space="preserve"><value>Выберите коллекцию</value></data>
+  <data name="CreateCollectionButton" xml:space="preserve"><value>Создать коллекцию</value></data>
+  <data name="CreateCollectionTitle" xml:space="preserve"><value>Новая коллекция</value></data>
+  <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Название коллекции</value></data>
+  <data name="HomeTab.Header" xml:space="preserve"><value>Главная</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Добро пожаловать в LunaStore!</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>Коллекция приложений и расширений для комфортной работы с этой ОС.</value></data>
+  <data name="AppOfDayHeader.Text" xml:space="preserve"><value>Приложение дня</value></data>
+  <data name="EditorsChoiceHeader.Text" xml:space="preserve"><value>Выбор редакции</value></data>
+  <data name="QuickCategoriesHeader.Text" xml:space="preserve"><value>Быстрый выбор категории</value></data>
+  <data name="ContactInfoHeader.Text" xml:space="preserve"><value>Контактная информация</value></data>
+  <data name="PublishedAppsHeader.Text" xml:space="preserve"><value>Опубликованные приложения</value></data>
+  <data name="WebsiteLabel" xml:space="preserve"><value>Сайт</value></data>
+  <data name="WriteReviewHeader.Text" xml:space="preserve"><value>Написать отзыв</value></data>
+  <data name="ReviewInput.PlaceholderText" xml:space="preserve"><value>Ваш отзыв (необязательно)</value></data>
+  <data name="SendReviewButton.Content" xml:space="preserve"><value>Отправить</value></data>
+  <data name="PublishedByText" xml:space="preserve"><value>Опубликовал:</value></data>
+  <data name="OfficialPublisherBadge" xml:space="preserve"><value>Официальный издатель</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Способ установки / обновления</value></data>
+  <data name="DebugButton.Content" xml:space="preserve"><value>Отладка</value></data>
+  <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Отменить</value></data>
+  <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Удалить из коллекции</value></data>
+  <data name="RemovedFromCollectionText" xml:space="preserve"><value>Удалено из коллекции</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>«Обычный (рекомендуется)» ставит пакет через приложение и показывает, какого пакета не хватает. «Обычный, с разрешением переустановки» подходит, если пакет уже установлен. «Device Portal» и «Расширенный» нужны только в особых случаях.</value></data>
+  <data name="InstallMethod1" xml:space="preserve"><value>Пересборка с большей версией (CI)</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Обычный, с разрешением переустановки</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Обычный (рекомендуется)</value></data>
+  <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
+  <data name="InstallMethod5" xml:space="preserve"><value>Перепаковка/подпись с новой версией</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Расширенный</value></data>
+  <data name="SelfUpdateReady" xml:space="preserve"><value>Обновление готово к установке</value></data>
+  <data name="SelfUpdateDownloading" xml:space="preserve"><value>Загрузка обновления...</value></data>
+  <data name="SelfUpdateInstalling" xml:space="preserve"><value>Установка обновления...</value></data>
+  <data name="SelfUpdateInstalled" xml:space="preserve"><value>Обновление установлено. Перезапустите приложение.</value></data>
+  <data name="SelfUpdateNoAsset" xml:space="preserve"><value>Пакет обновления для этого устройства не найден.</value></data>
+  <data name="EditProfileButton.Content" xml:space="preserve"><value>Редактировать профиль</value></data>
+  <data name="EditProfileTitle" xml:space="preserve"><value>Редактирование профиля</value></data>
+  <data name="ProfileSavedText" xml:space="preserve"><value>Профиль сохранён</value></data>
+  <data name="ProfileUsernameLabel" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Описание</value></data>
+  <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Сайт</value></data>
+  <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Код подключения Device Portal</value></data>
+  <data name="NoContentForDownloadText" xml:space="preserve"><value>Нет файлов для скачивания</value></data>
+  <data name="TileUpdatesAvailable" xml:space="preserve"><value>Доступны обновления для ваших приложений =1</value></data>
+  <data name="PendingText" xml:space="preserve"><value>В очереди...</value></data>
+  <data name="InstallingText" xml:space="preserve"><value>Установка...</value></data>
+  <data name="AllSetTitle.Text" xml:space="preserve"><value>Всё готово.</value></data>
+  <data name="AllSetSubtitle.Text" xml:space="preserve"><value>Все приложения обновлены.</value></data>
+  <data name="UpdateAllButton.Content" xml:space="preserve"><value>Обновить все</value></data>
+  <data name="CancelAllButton.Content" xml:space="preserve"><value>Отменить все</value></data>
+  <data name="AppsCountText" xml:space="preserve"><value>Приложения</value></data>
+  <data name="VersionSelectTitle" xml:space="preserve"><value>Выберите версию</value></data>
+  <data name="VersionChangelogLabel" xml:space="preserve"><value>Примечание</value></data>
+  <data name="InstallErrorHint" xml:space="preserve"><value>Если установка не удалась, установите LunaStore.cer, проверьте зависимости и убедитесь, что пакет подходит вашему устройству.</value></data>
+  <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Метод установки</value></data>
+  <data name="InstallMethodLaunch" xml:space="preserve"><value>Запуск установочного файла</value></data>
+  <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Только скачать</value></data>
+  <data name="InstallMethod2Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его обычным способом. Подходит, если приложение уже установлено и нужно переустановить его.</value></data>
+  <data name="InstallMethod3Desc" xml:space="preserve"><value>Скачивает пакет и устанавливает его внутри LunaStore. Если не хватает зависимости, приложение покажет, какой пакет не установлен.</value></data>
+  <data name="InstallMethod4Desc" xml:space="preserve"><value>Отправляет скачанный пакет на установку через Device Portal. Нужен включённый Device Portal и его адрес с паролем.</value></data>
+  <data name="InstallMethod6Desc" xml:space="preserve"><value>Открывает пакет системным установщиком. Используйте, если обычные способы не сработали.</value></data>
+  <data name="InstallMethodAsk" xml:space="preserve"><value>Спрашивать каждый раз</value></data>
+  <data name="InstallMethodaskDesc" xml:space="preserve"><value>Показывает выбор способа перед каждой установкой.</value></data>
+  <data name="DeveloperStatusText" xml:space="preserve"><value>Разработчик</value></data>
+  <data name="PrivateBadgeText" xml:space="preserve"><value>Приватное</value></data>
+  <data name="MyAppsHeader.Text" xml:space="preserve"><value>Мои приложения</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Настройки</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Диагностика</value></data>
+  <data name="HealthRetryButton.Content" xml:space="preserve"><value>Повторить</value></data>
+  <data name="HealthCheckingText" xml:space="preserve"><value>Проверяем подключение...</value></data>
+  <data name="HealthErrorText" xml:space="preserve"><value>Не удалось подключиться к LunaStore. Проверь интернет и попробуй снова.</value></data>
+  <data name="HealthOkText" xml:space="preserve"><value>Подключение в порядке</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Загрузка...</value></data>
+  <data name="PlatformAll" xml:space="preserve"><value>Все платформы</value></data>
+  <data name="HealthExitButton.Content" xml:space="preserve"><value>Выйти</value></data>
+  <data name="TimeFormatLabel.Text" xml:space="preserve"><value>Формат времени</value></data>
+  <data name="TimeFormatSystem" xml:space="preserve"><value>Системный</value></data>
+  <data name="TimeFormat24" xml:space="preserve"><value>24-часовой</value></data>
+  <data name="TimeFormat12" xml:space="preserve"><value>12-часовой</value></data>
+  <data name="ServerLabel.Text" xml:space="preserve"><value>Сервер</value></data>
+  <data name="ConnectionCheckLabel.Text" xml:space="preserve"><value>Подключение</value></data>
+  <data name="SelfUpdateCheckLabel.Text" xml:space="preserve"><value>Самообновление</value></data>
+  <data name="SelfUpdateCheckButton.Content" xml:space="preserve"><value>Проверить обновление</value></data>
+  <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Текущая версия: {0}</value></data>
+  <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Последняя версия: {0}</value></data>
+  <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Последняя версия: недоступна</value></data>
+  <data name="InstallAccessDenied" xml:space="preserve"><value>Установка не удалась: доступ запрещён. Разрешите установку приложений на устройстве или выберите другой способ установки.</value></data>
+  <data name="InstallWrongArchitecture" xml:space="preserve"><value>Установка не удалась: пакет предназначен для другой архитектуры процессора (ARM/x86) и не может быть установлен на этом устройстве.</value></data>
+  <data name="X86WarningTitle" xml:space="preserve"><value>Клиент x86</value></data>
+  <data name="X86WarningText" xml:space="preserve"><value>Большинство приложений LunaStore рассчитаны на ARM и могут не устанавливаться на устройстве с процессором x86.</value></data>
+  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Интервал проверки уведомлений</value></data>
+  <data name="NotificationCheckNever" xml:space="preserve"><value>Никогда</value></data>
+  <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="NotificationReadAction" xml:space="preserve"><value>Прочитано</value></data>
+  <data name="InstallUnsupportedFile" xml:space="preserve"><value>Установка не удалась: этот тип файла нельзя установить на этом устройстве.</value></data>
+  <data name="DevicePortalUrlLabel" xml:space="preserve"><value>URL Device Portal</value></data>
+  <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Пароль Device Portal</value></data>
+  <data name="DocumentationButton.Content" xml:space="preserve"><value>Документация LunaStore</value></data>
+  <data name="DocsTitle.Text" xml:space="preserve"><value>Документация LunaStore</value></data>
+  <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 Документация</value></data>
+  <data name="AutoClearCacheToggle.Header" xml:space="preserve"><value>Авто-очистка кэша</value></data>
+  <data name="SettingsGroupAppearance.Text" xml:space="preserve"><value>Внешний вид и язык</value></data>
+  <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Платформа и загрузки</value></data>
+  <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Подключение</value></data>
+  <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Хранилище</value></data>
+  <data name="MaxDownloadsLabel.Text" xml:space="preserve"><value>Одновременных загрузок</value></data>
+  <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Обновления и уведомления</value></data>
+  <data name="ServerResetButton.Content" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="ServerInvalidText" xml:space="preserve"><value>Неверный адрес сервера</value></data>
+
+
+  <data name="SelfAppPageText" xml:space="preserve"><value>Вы просматриваете страницу клиента, которого вы используете
+Установлена последняя версия клиента</value></data>
+  <data name="SelfAppUpdateText" xml:space="preserve"><value>Обновить клиент</value></data>
+  <data name="InstallCompleted" xml:space="preserve"><value>Установка завершена</value></data>
+  <data name="UpdateCompleted" xml:space="preserve"><value>Обновление завершено</value></data>
+</root>
+

@@ -29,6 +29,9 @@
   <data name="LangSystem" xml:space="preserve"><value>Как в системе</value></data>
   <data name="LangRu" xml:space="preserve"><value>Русский</value></data>
   <data name="LangEn" xml:space="preserve"><value>English</value></data>
+  <data name="LangUk" xml:space="preserve"><value>Українська</value></data>
+  <data name="LangBe" xml:space="preserve"><value>Беларуская</value></data>
+  <data name="LangKk" xml:space="preserve"><value>Қазақша</value></data>
   <data name="RestartHint.Text" xml:space="preserve"><value>Смена языка применится после перезапуска приложения.</value></data>
   <data name="AboutText.Text" xml:space="preserve"><value>LunaStore для Windows 10 Mobile. Каталог приложений, сборки и загрузки LunaStore.</value></data>
   <data name="LoginRequired" xml:space="preserve"><value>Укажите логин и пароль</value></data>

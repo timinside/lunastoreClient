@@ -205,7 +205,7 @@ namespace LunaStore.App
             void ShowNote()
             {
                 var d = (lv.SelectedItem as ListViewItem)?.Tag as V3Distribution;
-                var n = d == null ? null : (string.IsNullOrWhiteSpace(d.Changelog) ? d.Note : d.Changelog);
+                var n = d == null ? null : (string.IsNullOrWhiteSpace(d.ReleaseDescription) ? (string.IsNullOrWhiteSpace(d.Changelog) ? d.Note : d.Changelog) : d.ReleaseDescription);
                 noteText.Text = string.IsNullOrWhiteSpace(n) ? string.Empty : n.Trim();
                 var show = !string.IsNullOrWhiteSpace(noteText.Text); noteLabel.Visibility = show ? Visibility.Visible : Visibility.Collapsed; noteScroll.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             }

@@ -227,14 +227,24 @@ namespace LunaStore.App
         {
             if (Settings.LanguageChosen) return false;
             var panel = new StackPanel();
-            panel.Children.Add(new TextBlock { Text = "Choose language / Выберите язык", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+            panel.Children.Add(new TextBlock { Text = "Choose language", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
             var en = new RadioButton { Content = "English", Tag = "en-US", IsChecked = true };
             var ru = new RadioButton { Content = "Русский", Tag = "ru-RU" };
+            var uk = new RadioButton { Content = "Українська", Tag = "uk-UA" };
+            var be = new RadioButton { Content = "Беларуская", Tag = "be-BY" };
+            var kk = new RadioButton { Content = "Қазақша", Tag = "kk-KZ" };
             panel.Children.Add(en);
             panel.Children.Add(ru);
+            panel.Children.Add(uk);
+            panel.Children.Add(be);
+            panel.Children.Add(kk);
             var dialog = new ContentDialog { Title = "LunaStore", Content = panel, PrimaryButtonText = "OK" };
             await dialog.ShowAsync();
-            var lang = ru.IsChecked == true ? "ru-RU" : "en-US";
+            var lang = "en-US";
+            foreach (var rb in new[] { en, ru, uk, be, kk })
+            {
+                if (rb.IsChecked == true) { lang = (string)rb.Tag; break; }
+            }
             Settings.Language = lang;
             Settings.LanguageChosen = true;
             Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = lang;
@@ -461,10 +471,21 @@ namespace LunaStore.App
         {
             LanguageBox.Items.Add(Item("en-US", Strings.Get("LangEn")));
             LanguageBox.Items.Add(Item("ru-RU", Strings.Get("LangRu")));
+            LanguageBox.Items.Add(Item("uk-UA", Strings.Get("LangUk")));
+            LanguageBox.Items.Add(Item("be-BY", Strings.Get("LangBe")));
+            LanguageBox.Items.Add(Item("kk-KZ", Strings.Get("LangKk")));
             var current = Settings.Language;
-            if (string.IsNullOrWhiteSpace(current)) current = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("ru", StringComparison.OrdinalIgnoreCase) ? "ru-RU" : "en-US";
+            if (string.IsNullOrWhiteSpace(current))
+            {
+                var name = System.Globalization.CultureInfo.CurrentUICulture.Name;
+                if (name.StartsWith("ru", StringComparison.OrdinalIgnoreCase)) current = "ru-RU";
+                else if (name.StartsWith("uk", StringComparison.OrdinalIgnoreCase)) current = "uk-UA";
+                else if (name.StartsWith("be", StringComparison.OrdinalIgnoreCase)) current = "be-BY";
+                else if (name.StartsWith("kk", StringComparison.OrdinalIgnoreCase)) current = "kk-KZ";
+                else current = "en-US";
+            }
             LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
-            ThemeBox.Items.Add(Item("system", Strings.Get("ThemeSystem")));
+        }
             ThemeBox.Items.Add(Item("dark", Strings.Get("ThemeDark")));
             ThemeBox.Items.Add(Item("light", Strings.Get("ThemeLight")));
             var theme = Settings.Theme;
