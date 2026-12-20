@@ -1236,7 +1236,7 @@ namespace LunaStore.App
 
         void ApplyProfileDisplayMode()
         {
-            var mode = Settings.ProfileDisplayMode ?? "dynamic";
+            var mode = Settings.ProfileDisplayMode ?? "avatar";
             var showAvatar = mode != "name";
             var showName = mode != "avatar";
             HeaderAvatarGrid.Visibility = showAvatar ? Visibility.Visible : Visibility.Collapsed;
