@@ -178,7 +178,15 @@
             </PivotItem>
             <PivotItem x:Uid="CatalogTab">
                 <Grid>
-                    <ListView x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
+                        <CheckBox x:Name="CatalogFreeOnlyCheck" x:Uid="CatalogFreeOnlyCheck" Checked="CatalogFilter_Changed" Unchecked="CatalogFilter_Changed" />
+                    </StackPanel>
+                    <ListView Grid.Row="1" x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -186,8 +194,9 @@
                             </Style>
                         </ListView.ItemContainerStyle>
                     </ListView>
-                    <TextBlock x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-                    <ProgressRing x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
+                    <TextBlock Grid.Row="1" x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <Button Grid.Row="2" x:Name="CatalogMoreButton" x:Uid="CatalogMoreButton" HorizontalAlignment="Center" Margin="0,4,0,12" Visibility="Collapsed" Click="CatalogMore_Click" />
+                    <ProgressRing Grid.Row="1" x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
                 </Grid>
             </PivotItem>
 
@@ -197,6 +206,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
                         <TextBox x:Uid="SearchBox" x:Name="SearchInput" MinWidth="220" KeyDown="SearchInput_KeyDown" TextChanged="SearchInput_TextChanged" />
@@ -223,6 +233,7 @@
                         </ListView.ItemContainerStyle>
                     </ListView>
                     <TextBlock Grid.Row="2" x:Name="SearchEmpty" x:Uid="SearchEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                    <Button Grid.Row="3" x:Name="SearchMoreButton" x:Uid="SearchMoreButton" HorizontalAlignment="Center" Margin="0,4,0,12" Visibility="Collapsed" Click="SearchMore_Click" />
                 </Grid>
             </PivotItem>
 
@@ -326,17 +337,6 @@
                                     </DataTemplate>
                                 </ListView.ItemTemplate>
                             </ListView>
-                            <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
-                            <ItemsControl x:Name="ProfileReviewsList">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Margin="0,0,0,8">
-                                            <TextBlock Text="{Binding AppTitle}" Style="{StaticResource CaptionTextBlockStyle}" />
-                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
@@ -539,6 +539,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid Padding="12,8">
                 <Grid.ColumnDefinitions>
@@ -552,16 +553,40 @@
                 <TextBlock Grid.Column="1" x:Uid="NotificationsLabel" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
                 <Button Grid.Column="2" x:Name="MarkAllReadButton" x:Uid="MarkAllReadButton" Click="MarkAllRead_Click" />
             </Grid>
-            <ListView Grid.Row="1" x:Name="NotificationsList" SelectionMode="None">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Margin="12,8">
-                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Content}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+            <Grid Grid.Row="1">
+                <ListView x:Name="NotificationsList" SelectionMode="None">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="12,8" Opacity="{Binding ItemOpacity}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#x25CF;" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" VerticalAlignment="Top" Margin="0,4,0,0" Visibility="{Binding UnreadDotVisibility}" />
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Title}" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="{Binding Content}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding MetaLine}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource MutedBrush}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock x:Name="NotificationsEmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" Foreground="{ThemeResource MutedBrush}" />
+            </Grid>
+            <StackPanel Grid.Row="2" Margin="12,4,12,12">
+                <TextBlock x:Name="NotificationsStatusText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,0,0,6" Visibility="Collapsed" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="NotificationsPrevButton" Content="&#x2039;" FontSize="20" Padding="14,4" Click="NotificationsPrev_Click" />
+                    <TextBlock Grid.Column="1" x:Name="NotificationsPageText" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" TextAlignment="Center" />
+                    <Button Grid.Column="2" x:Name="NotificationsNextButton" Content="&#x203A;" FontSize="20" Padding="14,4" Click="NotificationsNext_Click" />
+                </Grid>
+            </StackPanel>
         </Grid>
         <Grid x:Name="HealthCheckOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.RowDefinitions>

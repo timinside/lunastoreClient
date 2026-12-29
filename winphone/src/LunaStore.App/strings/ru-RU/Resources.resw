@@ -240,5 +240,46 @@
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Обновить клиент</value></data>
   <data name="InstallCompleted" xml:space="preserve"><value>Установка завершена</value></data>
   <data name="UpdateCompleted" xml:space="preserve"><value>Обновление завершено</value></data>
+  <data name="NotificationsUnavailableText" xml:space="preserve"><value>Уведомления временно недоступны. Попробуйте позже.</value></data>
+  <data name="ReviewRejectedText" xml:space="preserve"><value>Отзыв не прошёл модерацию. Прежний отзыв сохранён.</value></data>
+  <data name="ReviewsDisabledText.Text" xml:space="preserve"><value>Отзывы для этого приложения отключены.</value></data>
+  <data name="SearchUnavailableText" xml:space="preserve"><value>Поиск временно недоступен. Попробуйте позже.</value></data>
+  <data name="RateLimitText" xml:space="preserve"><value>Слишком много запросов. Повторите позже.</value></data>
+  <data name="RateLimitRetryText" xml:space="preserve"><value>Повторить через</value></data>
+  <data name="CatalogFreeOnlyCheck.Content" xml:space="preserve"><value>Только бесплатные</value></data>
+  <data name="CatalogMoreButton.Content" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="SearchMoreButton.Content" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="LoadMoreReviewsButton.Content" xml:space="preserve"><value>Показать ещё</value></data>
+  <data name="NotificationsEmptyText" xml:space="preserve"><value>Уведомлений нет</value></data>
+  <data name="UnreadLabel" xml:space="preserve"><value>Непрочитано</value></data>
+  <data name="PageLabel" xml:space="preserve"><value>Страница</value></data>
+  <data name="CollectionButtonText" xml:space="preserve"><value>В коллекцию</value></data>
+  <data name="LikeButtonText" xml:space="preserve"><value>Нравится</value></data>
+  <data name="LikedButtonText" xml:space="preserve"><value>В понравившихся</value></data>
+  <data name="SystemCollectionMissingText" xml:space="preserve"><value>Системная коллекция «Понравившиеся» пока не найдена на сервере.</value></data>
+  <data name="DemoBadgeText" xml:space="preserve"><value>Демо</value></data>
+  <data name="ParentAppButtonText" xml:space="preserve"><value>Родительское приложение</value></data>
+  <data name="AddonsHeader.Text" xml:space="preserve"><value>Дополнения</value></data>
+  <data name="DependenciesLabel" xml:space="preserve"><value>Зависимости</value></data>
+  <data name="DependencyNoDownloadText" xml:space="preserve"><value>нет файла для скачивания</value></data>
+  <data name="DistributionLanguageLabel" xml:space="preserve"><value>Язык сборки</value></data>
+  <data name="DefaultDistributionLabel" xml:space="preserve"><value>по умолчанию</value></data>
+  <data name="DependenciesPromptText" xml:space="preserve"><value>Для этой сборки указаны обязательные зависимости. Установить их перед приложением?</value></data>
+  <data name="InstallWithDependenciesButton" xml:space="preserve"><value>С зависимостями</value></data>
+  <data name="InstallWithoutDependenciesButton" xml:space="preserve"><value>Без зависимостей</value></data>
+  <data name="DependencyDownloadingText" xml:space="preserve"><value>Загрузка зависимости:</value></data>
+  <data name="DeleteReviewButton.Content" xml:space="preserve"><value>Удалить мой отзыв</value></data>
+  <data name="DeleteReviewConfirmText" xml:space="preserve"><value>Удалить ваш отзыв на это приложение?</value></data>
+  <data name="ReviewDeletedText" xml:space="preserve"><value>Отзыв удалён.</value></data>
+  <data name="NoOwnReviewText" xml:space="preserve"><value>У вас нет отзыва на это приложение.</value></data>
+  <data name="ReviewSavedText" xml:space="preserve"><value>Отзыв сохранён.</value></data>
+  <data name="ReviewPendingText" xml:space="preserve"><value>Отзыв отправлен на модерацию и появится в списке после проверки.</value></data>
+  <data name="ReviewPendingBadgeText" xml:space="preserve"><value>На модерации</value></data>
+  <data name="DeveloperReplyLabel" xml:space="preserve"><value>Ответ разработчика</value></data>
+  <data name="ReviewSortNewest" xml:space="preserve"><value>Сначала новые</value></data>
+  <data name="ReviewSortOldest" xml:space="preserve"><value>Сначала старые</value></data>
+  <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Сначала высокие оценки</value></data>
+  <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Сначала низкие оценки</value></data>
+  <data name="ReviewFilterAllRatings" xml:space="preserve"><value>Все оценки</value></data>
 </root>
 

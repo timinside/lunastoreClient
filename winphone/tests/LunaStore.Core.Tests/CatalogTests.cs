@@ -117,31 +117,6 @@ namespace LunaStore.Core.Tests
         }
 
         [Fact]
-        public async Task Like_uses_put_and_returns_membership()
-        {
-            var store = new InMemoryTokenStore();
-            store.Seed("a1", null);
-            var handler = new FakeHttpHandler();
-            handler.EnqueueJson(@"{
-                ""collection_id"": 5,
-                ""app_id"": 867,
-                ""in_collection"": true,
-                ""is_liked"": true,
-                ""collection_ids"": [ 5 ]
-            }");
-            using var client = new LunaStoreClient(store, handler);
-
-            var membership = await client.LikeAsync(867);
-
-            var request = Assert.Single(handler.Requests);
-            Assert.Equal(HttpMethod.Put, request.Method);
-            Assert.Equal("/v3/me/likes/867/", request.Uri.AbsolutePath);
-            Assert.Equal("Bearer a1", request.Authorization);
-            Assert.True(membership.IsLiked);
-            Assert.Equal(5, membership.CollectionId);
-        }
-
-        [Fact]
         public async Task Next_page_uses_absolute_url_and_token()
         {
             var store = new InMemoryTokenStore();

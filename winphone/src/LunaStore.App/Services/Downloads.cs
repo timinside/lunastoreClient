@@ -265,7 +265,7 @@ namespace LunaStore.App.Services
                 await RunOnUi(() => item.Status = Strings.Get("DownloadingText"));
                 Notify.Toast(Strings.Get("DownloadsTitle.Text"), Strings.Get("DownloadingText") + " " + title);
                 var uri = await App.Client.ResolveDownloadAsync(distributionId);
-                using (var response = await _http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead))
+                using (var response = await _http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cts.Token))
                 {
                     response.EnsureSuccessStatusCode();
                     var name = response.Content.Headers.ContentDisposition?.FileName?.Trim('"');
@@ -279,23 +279,40 @@ namespace LunaStore.App.Services
                     var file = await CreateFileAsync(name, managed);
                     lock (_gate) { _files[appId] = file; }
                     var total = response.Content.Headers.ContentLength ?? -1;
+                    if (total > 0)
+                    {
+                        await RunOnUi(() => item.TotalBytes = total);
+                    }
                     using (var source = await response.Content.ReadAsStreamAsync())
                     using (var target = await file.OpenStreamForWriteAsync())
                     {
                         target.SetLength(0);
                         var buffer = new byte[81920];
                         long done = 0;
+                        long lastReportedBytes = 0;
                         int read;
                         while ((read = await source.ReadAsync(buffer, 0, buffer.Length)) > 0)
                         {
                             cts.Token.ThrowIfCancellationRequested();
                             await target.WriteAsync(buffer, 0, read);
                             done += read;
-                            if (total > 0)
+                            if (done - lastReportedBytes >= 262144 || (total > 0 && done == total) || total <= 0)
                             {
-                                var progress = (double)done / total;
-                                await RunOnUi(() => item.Progress = progress);
+                                lastReportedBytes = done;
+                                await RunOnUi(() =>
+                                {
+                                    item.BytesReceived = done;
+                                    if (total > 0) item.Progress = (double)done / total;
+                                });
                             }
+                        }
+                        if (done != lastReportedBytes)
+                        {
+                            await RunOnUi(() =>
+                            {
+                                item.BytesReceived = done;
+                                if (total > 0) item.Progress = (double)done / total;
+                            });
                         }
                     }
 
@@ -378,7 +395,7 @@ namespace LunaStore.App.Services
             {
                 try
                 {
-                    var distributions = await App.Client.GetAppDistributionsAsync(record.AppId, 100);
+                    var distributions = await App.Client.GetAppDistributionsAsync(record.AppId, 100, 0, App.Client.Language);
                     var candidates = distributions.Results.Where(d => d.HasDownload).ToList();
                     var arch = Windows.ApplicationModel.Package.Current.Id.Architecture.ToString().ToLowerInvariant();
                     var want = arch.Contains("arm") ? "arm" : "x86";

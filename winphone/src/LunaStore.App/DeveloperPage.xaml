@@ -50,18 +50,6 @@
                     </ListView.ItemTemplate>
                 </ListView>
                 <TextBlock x:Name="EmptyText" x:Uid="CatalogEmpty" HorizontalAlignment="Center" Visibility="Collapsed" />
-
-                <TextBlock x:Uid="ReviewsHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,4" />
-                <ItemsControl x:Name="ReviewsList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Margin="0,0,0,8">
-                                <TextBlock Text="{Binding AppTitle}" Style="{StaticResource CaptionTextBlockStyle}" />
-                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
             </StackPanel>
         </ScrollViewer>
     </Grid>

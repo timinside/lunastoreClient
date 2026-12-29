@@ -96,16 +96,4 @@ namespace LunaStore.Core.Models
         [JsonProperty("text")]
         public string Text { get; set; }
     }
-
-    public sealed class CollectionWrite
-    {
-        [JsonProperty("title")]
-        public string Title { get; set; }
-
-        [JsonProperty("description")]
-        public string Description { get; set; }
-
-        [JsonProperty("is_public")]
-        public bool IsPublic { get; set; }
-    }
 }

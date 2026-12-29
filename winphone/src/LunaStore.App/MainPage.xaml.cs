@@ -34,6 +34,12 @@ namespace LunaStore.App
         string _docsUrl = "https://docs.lunastore.app/";
         bool _docsReady;
         long _appOfDayId;
+        int _catalogOffset;
+        const int CatalogPageSize = 50;
+        bool _catalogLoading;
+        int _notificationsPage = 1;
+        const int NotificationsPageSize = 20;
+        bool _notificationsLoading;
 
         public MainPage()
         {
@@ -308,23 +314,10 @@ namespace LunaStore.App
         async void HealthUpdate_Click(object sender, RoutedEventArgs e)
         {
             if (_healthUpdate == null || string.IsNullOrWhiteSpace(_healthUpdate.Url)) return;
-            var method = await SelfUpdate.ResolveInstallMethodAsync();
-            if (method == null) return;
-            string code = null;
-            if (method == "4")
-            {
-                var panel = new StackPanel();
-                var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
-                var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
-                passBox.Password = Settings.DevicePortalPassword;
-                panel.Children.Add(urlBox);
-                panel.Children.Add(passBox);
-                var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
-                if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
-                code = passBox.Password ?? string.Empty;
-                Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
-                Settings.DevicePortalPassword = code;
-            }
+            var install = await Ui.ResolveInstallAsync();
+            if (install == null) return;
+            var method = install.Method;
+            var code = install.Code;
             HealthUpdateButton.IsEnabled = false;
             HealthUpdateStatusText.Text = Strings.Get("DownloadingText");
             HealthUpdateStatusText.Visibility = Visibility.Visible;
@@ -806,30 +799,84 @@ namespace LunaStore.App
             await LoadHomeAsync();
         }
 
-        async Task LoadCatalogAsync()
+        async Task LoadCatalogAsync(bool append = false)
         {
+            if (_catalogLoading)
+            {
+                return;
+            }
+            _catalogLoading = true;
             CatalogRing.IsActive = true;
+            if (append)
+            {
+                CatalogMoreButton.IsEnabled = false;
+            }
             try
             {
-                var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 100 });
-                var items = Visible(page.Results);
-                LocalizeApps(items);
+                var offset = append ? _catalogOffset : 0;
+                var page = await App.Client.GetAppsAsync(new AppQuery
+                {
+                    Platform = Settings.Platform,
+                    FreeOnly = CatalogFreeOnlyCheck.IsChecked == true,
+                    Limit = CatalogPageSize,
+                    Offset = offset
+                });
+                var fresh = page.Results ?? new List<V3Application>();
+                _catalogOffset = offset + fresh.Count;
+                var localized = new List<V3Application>(fresh);
+                LocalizeApps(localized);
+
+                List<V3Application> items;
+                if (append)
+                {
+                    items = (CatalogList.ItemsSource as List<V3Application>) ?? new List<V3Application>();
+                    var seen = new HashSet<long>(items.Select(x => x.Id));
+                    foreach (var app in Visible(localized))
+                    {
+                        if (seen.Add(app.Id)) items.Add(app);
+                    }
+                    items = new List<V3Application>(items);
+                }
+                else
+                {
+                    items = Visible(localized);
+                }
+
                 CatalogList.ItemsSource = items;
                 ShowEmpty(CatalogEmpty, items.Count == 0, Strings.Get("CatalogEmpty.Text"));
-                Settings.LastCatalogCheck = DateTimeOffset.Now.ToString("o");
-                Tiles.RememberCatalogChecked(DateTimeOffset.Now);
-                Tiles.SetCatalog(items.Select(x => new AppTileItem { Title = x.Title, Version = x.Version }).ToList());
-                App.Downloads.RefreshLiveTile();
+                CatalogMoreButton.Visibility = string.IsNullOrEmpty(page.Next) ? Visibility.Collapsed : Visibility.Visible;
+                if (!append)
+                {
+                    Settings.LastCatalogCheck = DateTimeOffset.Now.ToString("o");
+                    Tiles.RememberCatalogChecked(DateTimeOffset.Now);
+                    Tiles.SetCatalog(items.Select(x => new AppTileItem { Title = x.Title, Version = x.Version }).ToList());
+                    App.Downloads.RefreshLiveTile();
+                }
             }
             catch (Exception ex)
             {
                 RecordDebug("catalog", ex);
-                ShowEmpty(CatalogEmpty, ex);
+                if (!append)
+                {
+                    ShowEmpty(CatalogEmpty, ex);
+                }
             }
             finally
             {
                 CatalogRing.IsActive = false;
+                CatalogMoreButton.IsEnabled = true;
+                _catalogLoading = false;
             }
+        }
+
+        async void CatalogFilter_Changed(object sender, RoutedEventArgs e)
+        {
+            await LoadCatalogAsync();
+        }
+
+        async void CatalogMore_Click(object sender, RoutedEventArgs e)
+        {
+            await LoadCatalogAsync(true);
         }
 
         static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
@@ -1033,32 +1080,81 @@ namespace LunaStore.App
             Frame.Navigate(typeof(AppDetailPage), item.Id);
         }
 
-        async Task SearchAsync()
+        int _searchOffset;
+        bool _searchLoading;
+        string _searchLastQuery = string.Empty;
+        const int SearchPageSize = 50;
+
+        async Task SearchAsync(bool append = false)
         {
             var text = (SearchInput.Text ?? string.Empty).Trim();
             if (text.Length == 0)
             {
                 SearchList.ItemsSource = null;
+                SearchMoreButton.Visibility = Visibility.Collapsed;
                 SearchEmpty.Text = Strings.Get("SearchEmpty.Text");
                 SearchEmpty.Visibility = Visibility.Visible;
                 return;
             }
 
+            if (append && _searchLoading) return;
+            if (append && !string.Equals(text, _searchLastQuery, StringComparison.Ordinal))
+            {
+                append = false;
+            }
+
+            _searchLoading = true;
+            SearchMoreButton.IsEnabled = false;
             try
             {
                 SearchEmpty.Visibility = Visibility.Collapsed;
-                SearchList.ItemsSource = null;
-                var page = await App.Client.GetAppsAsync(new AppQuery { Q = text, Limit = 100 });
-                LocalizeApps(page.Results);
-                SearchList.ItemsSource = page.Results;
-                ShowEmpty(SearchEmpty, page.Results.Count == 0, Strings.Get("SearchEmpty.Text"));
-                RecordDebug("search", new Exception(text + " -> " + page.Results.Count));
+                var offset = append ? _searchOffset : 0;
+                var page = await App.Client.GetAppsAsync(new AppQuery
+                {
+                    Q = text,
+                    FreeOnly = CatalogFreeOnlyCheck.IsChecked == true,
+                    Limit = SearchPageSize,
+                    Offset = offset
+                });
+                var fresh = new List<V3Application>(page.Results ?? new List<V3Application>());
+                LocalizeApps(fresh);
+                List<V3Application> items;
+                if (append)
+                {
+                    items = new List<V3Application>(SearchList.ItemsSource as List<V3Application> ?? new List<V3Application>());
+                    foreach (var item in fresh)
+                    {
+                        if (!items.Any(x => x.Id == item.Id)) items.Add(item);
+                    }
+                }
+                else
+                {
+                    items = fresh;
+                }
+                _searchLastQuery = text;
+                _searchOffset = offset + fresh.Count;
+                SearchList.ItemsSource = items;
+                SearchMoreButton.Visibility = (!string.IsNullOrEmpty(page.Next) || _searchOffset < page.Count) && fresh.Count > 0
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+                ShowEmpty(SearchEmpty, items.Count == 0, Strings.Get("SearchEmpty.Text"));
+                if (!append) RecordDebug("search", new Exception(text + " -> " + items.Count));
             }
             catch (Exception ex)
             {
                 RecordDebug("search", ex);
-                ShowEmpty(SearchEmpty, ex);
+                if (!append) ShowEmpty(SearchEmpty, ex);
             }
+            finally
+            {
+                SearchMoreButton.IsEnabled = true;
+                _searchLoading = false;
+            }
+        }
+
+        async void SearchMore_Click(object sender, RoutedEventArgs e)
+        {
+            await SearchAsync(true);
         }
 
         async void Search_Click(object sender, RoutedEventArgs e) => await SearchAsync();
@@ -1157,7 +1253,7 @@ namespace LunaStore.App
             {
                 var me = await App.Client.GetMeAsync();
                 var page = await App.Client.GetCollectionsAsync(me.Id, 100);
-                _collections = page.Results;
+                _collections = page.Results ?? new List<V3Collection>();
                 ShowCollections();
             }
             catch (Exception ex)
@@ -1263,7 +1359,7 @@ namespace LunaStore.App
             try
             {
                 var me = await App.Client.GetMeAsync();
-                var notifications = await App.Client.GetNotificationsAsync();
+                var notifications = await App.Client.GetNotificationsAsync(1, 1);
                 UpdateHeaderUser(me.Username, me.AvatarUrl);
                 NotificationsButton.Visibility = Visibility.Visible;
                 UpdateNotificationsBadge(notifications.UnreadCount);
@@ -1297,23 +1393,13 @@ namespace LunaStore.App
 
                 try
                 {
-                    var apps = await App.Client.GetAppsAsync(new AppQuery { Author = me.Id, Limit = 100, IncludePrivate = true });
+                    var apps = await App.Client.GetAppsAsync(new AppQuery { Author = me.Id, Limit = 100 });
                     var list = Visible(apps.Results);
                     ProfileAppsList.ItemsSource = list.Select(a => new AppRow { App = a, Id = a.Id, Title = a.Title, Slogan = a.Slogan, IconUrl = a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Visibility.Visible : Visibility.Collapsed }).ToList();
                 }
                 catch
                 {
                     ProfileAppsList.ItemsSource = null;
-                }
-
-                try
-                {
-                    LunaStore.Core.Models.Page<V3Review> reviews = null; try { reviews = await App.Client.GetMyReviewsAsync(20); } catch { reviews = await App.Client.GetUserReviewsAsync(me.Id, 20); }
-                    ProfileReviewsList.ItemsSource = reviews.Results.Select(r => new { AppTitle = "#" + r.AppId, Text = (new string((char)0x2605, Math.Max(0, Math.Min(5, r.Rating)))) + " " + (string.IsNullOrWhiteSpace(r.Text) ? Strings.Get("EmptyReview1") : r.Text) }).ToList();
-                }
-                catch
-                {
-                    ProfileReviewsList.ItemsSource = null;
                 }
 
                 SignedOut.Visibility = Visibility.Collapsed;
@@ -1410,48 +1496,6 @@ namespace LunaStore.App
             ShowCollections();
         }
 
-        async void EditProfile_Click(object sender, RoutedEventArgs e)
-        {
-            if (!App.Client.IsAuthenticated)
-            {
-                return;
-            }
-
-            try
-            {
-                var me = await App.Client.GetMeAsync();
-                var user = await App.Client.GetUserAsync(me.Id);
-                var username = new TextBox { Text = user.Username ?? string.Empty, Header = Strings.Get("ProfileUsernameLabel") };
-                var desc = new TextBox { Text = user.Description ?? string.Empty, Header = Strings.Get("ProfileDescriptionLabel"), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 80 };
-                var website = new TextBox { Text = user.Website ?? string.Empty, Header = Strings.Get("ProfileWebsiteLabel") };
-                var telegram = new TextBox { Text = user.Telegram ?? string.Empty, Header = "Telegram" };
-                var discord = new TextBox { Text = user.Discord ?? string.Empty, Header = "Discord" };
-                var openvk = new TextBox { Text = user.OpenVk ?? string.Empty, Header = "OpenVK" };
-                var panel = new StackPanel();
-                panel.Children.Add(username);
-                panel.Children.Add(desc);
-                panel.Children.Add(website);
-                panel.Children.Add(telegram);
-                panel.Children.Add(discord);
-                panel.Children.Add(openvk);
-                var dialog = new ContentDialog { Title = Strings.Get("EditProfileTitle"), Content = new ScrollViewer { Content = panel, MaxHeight = 420 }, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
-                var result = await dialog.ShowAsync();
-                if (result != ContentDialogResult.Primary)
-                {
-                    return;
-                }
-
-                await App.Client.UpdateMeAsync(username.Text, desc.Text, website.Text, telegram.Text, discord.Text, openvk.Text);
-                await LoadProfileAsync();
-                await new ContentDialog { Title = Strings.Get("EditProfileTitle"), Content = Strings.Get("ProfileSavedText"), CloseButtonText = "OK" }.ShowAsync();
-            }
-            catch (Exception ex)
-            {
-                RecordDebug("profile-edit", ex);
-                await new ContentDialog { Title = Strings.Get("EditProfileTitle"), Content = ex.Message, CloseButtonText = "OK" }.ShowAsync();
-            }
-        }
-
         async void ProfileRefresh_Click(object sender, RoutedEventArgs e)
         {
             await LoadProfileAsync();
@@ -1506,23 +1550,10 @@ namespace LunaStore.App
             picker.FileTypeFilter.Add(".xap");
             var file = await picker.PickSingleFileAsync();
             if (file == null) return;
-            var method = await SelfUpdate.ResolveInstallMethodAsync();
-            if (method == null) return;
-            string code = null;
-            if (method == "4")
-            {
-                var panel = new StackPanel();
-                var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
-                var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
-                passBox.Password = Settings.DevicePortalPassword;
-                panel.Children.Add(urlBox);
-                panel.Children.Add(passBox);
-                var dlg = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
-                if (await dlg.ShowAsync() != ContentDialogResult.Primary) return;
-                code = passBox.Password ?? string.Empty;
-                Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
-                Settings.DevicePortalPassword = code;
-            }
+            var install = await Ui.ResolveInstallAsync();
+            if (install == null) return;
+            var method = install.Method;
+            var code = install.Code;
             InstallFileButton.IsEnabled = false;
             try
             {
@@ -1622,23 +1653,10 @@ namespace LunaStore.App
                     return;
                 }
 
-                var method = await SelfUpdate.ResolveInstallMethodAsync();
-                if (method == null) return;
-                string code = null;
-                if (method == "4")
-                {
-                    var panel = new StackPanel();
-                    var urlBox = new TextBox { Header = Strings.Get("DevicePortalUrlLabel"), Text = Settings.DevicePortalUrl };
-                    var passBox = new PasswordBox { PlaceholderText = Strings.Get("DevicePortalPasswordPlaceholder") };
-                    passBox.Password = Settings.DevicePortalPassword;
-                    panel.Children.Add(urlBox);
-                    panel.Children.Add(passBox);
-                    var codeDialog = new ContentDialog { Title = Strings.Get("InstallMethod4"), Content = panel, PrimaryButtonText = "OK", CloseButtonText = Strings.Get("CancelText") };
-                    if (await codeDialog.ShowAsync() != ContentDialogResult.Primary) return;
-                    code = passBox.Password ?? string.Empty;
-                    Settings.DevicePortalUrl = string.IsNullOrWhiteSpace(urlBox.Text) ? "http://127.0.0.1:10080" : urlBox.Text.Trim();
-                    Settings.DevicePortalPassword = code;
-                }
+                var install = await Ui.ResolveInstallAsync();
+                if (install == null) return;
+                var method = install.Method;
+                var code = install.Code;
                 try
                 {
                     var result = await SelfUpdate.DownloadAndInstallAsync(update.ActionUrl, method, code, null);
@@ -1699,6 +1717,7 @@ namespace LunaStore.App
 
         async void Notifications_Click(object sender, RoutedEventArgs e)
         {
+            _notificationsPage = 1;
             NotificationsOverlay.Visibility = Visibility.Visible;
             await LoadNotificationsAsync();
         }
@@ -1708,22 +1727,82 @@ namespace LunaStore.App
             NotificationsOverlay.Visibility = Visibility.Collapsed;
         }
 
-        async Task LoadNotificationsAsync()
+        Task LoadNotificationsAsync() => LoadNotificationsAsync(_notificationsPage);
+
+        async Task LoadNotificationsAsync(int targetPage)
         {
+            if (_notificationsLoading || targetPage < 1)
+            {
+                return;
+            }
+            _notificationsLoading = true;
+            NotificationsStatusText.Visibility = Visibility.Collapsed;
             try
             {
-                var page = await App.Client.GetNotificationsAsync();
-                NotificationsList.ItemsSource = page.Results;
+                var page = await App.Client.GetNotificationsAsync(targetPage, NotificationsPageSize);
+                _notificationsPage = targetPage;
+                var results = page.Results ?? new List<Notification>();
+                var rows = results.Select(n => new NotificationRow
+                {
+                    Title = n.Title ?? string.Empty,
+                    Content = n.Content ?? string.Empty,
+                    MetaLine = (n.CreatedAt.HasValue ? n.CreatedAt.Value.ToLocalTime().ToString("g") : string.Empty)
+                        + (n.ReadAt == null ? "  ·  " + Strings.Get("UnreadLabel") : string.Empty),
+                    UnreadDotVisibility = n.ReadAt == null ? Visibility.Visible : Visibility.Collapsed,
+                    ItemOpacity = n.ReadAt == null ? 1.0 : 0.75
+                }).ToList();
+                NotificationsList.ItemsSource = rows;
+                ShowEmpty(NotificationsEmptyText, rows.Count == 0, Strings.Get("NotificationsEmptyText"));
                 UpdateNotificationsBadge(page.UnreadCount);
+
+                var maxPage = Math.Max(_notificationsPage, (int)Math.Ceiling(page.Count / (double)NotificationsPageSize));
+                if (rows.Count == 0 && _notificationsPage > 1)
+                {
+                    maxPage = _notificationsPage - 1;
+                }
+                NotificationsPageText.Text = Strings.Get("PageLabel") + " " + _notificationsPage + " / " + maxPage
+                    + "  ·  " + Strings.Get("UnreadLabel") + ": " + page.UnreadCount;
+                NotificationsPrevButton.IsEnabled = _notificationsPage > 1;
+                NotificationsNextButton.IsEnabled = !string.IsNullOrEmpty(page.Next) || _notificationsPage < maxPage;
             }
             catch (Exception ex)
             {
                 RecordDebug("notifications", ex);
+                NotificationsStatusText.Text = Ui.DescribeError(ex);
+                NotificationsStatusText.Visibility = Visibility.Visible;
+                NotificationsPrevButton.IsEnabled = _notificationsPage > 1;
+                NotificationsNextButton.IsEnabled = true;
             }
+            finally
+            {
+                _notificationsLoading = false;
+            }
+        }
+
+        async void NotificationsPrev_Click(object sender, RoutedEventArgs e)
+        {
+            if (_notificationsPage <= 1) return;
+            await LoadNotificationsAsync(_notificationsPage - 1);
+        }
+
+        async void NotificationsNext_Click(object sender, RoutedEventArgs e)
+        {
+            if (!NotificationsNextButton.IsEnabled) return;
+            await LoadNotificationsAsync(_notificationsPage + 1);
+        }
+
+        public sealed class NotificationRow
+        {
+            public string Title { get; set; }
+            public string Content { get; set; }
+            public string MetaLine { get; set; }
+            public Visibility UnreadDotVisibility { get; set; }
+            public double ItemOpacity { get; set; }
         }
 
         async void MarkAllRead_Click(object sender, RoutedEventArgs e)
         {
+            MarkAllReadButton.IsEnabled = false;
             try
             {
                 await App.Client.MarkAllNotificationsReadAsync();
@@ -1732,6 +1811,12 @@ namespace LunaStore.App
             catch (Exception ex)
             {
                 RecordDebug("notifications-read", ex);
+                NotificationsStatusText.Text = Ui.DescribeError(ex);
+                NotificationsStatusText.Visibility = Visibility.Visible;
+            }
+            finally
+            {
+                MarkAllReadButton.IsEnabled = true;
             }
         }
 
@@ -1928,6 +2013,6 @@ namespace LunaStore.App
             block.Visibility = Visibility.Visible;
         }
 
-        static string Describe(Exception error) => error is LunaStoreException store ? store.Message : error.Message;
+        static string Describe(Exception error) => Ui.DescribeError(error);
     }
 }

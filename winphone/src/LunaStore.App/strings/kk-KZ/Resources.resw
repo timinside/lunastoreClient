@@ -240,5 +240,46 @@ The latest client version is installed</value></data>
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Update client</value></data>
   <data name="InstallCompleted" xml:space="preserve"><value>Installation completed</value></data>
   <data name="UpdateCompleted" xml:space="preserve"><value>Update completed</value></data>
+  <data name="NotificationsUnavailableText" xml:space="preserve"><value>Хабарландырулар уақытша қолжетімсіз. Кейінірек қайталап көріңіз.</value></data>
+  <data name="ReviewRejectedText" xml:space="preserve"><value>Пікір модерациядан өтпеді. Алдыңғы пікір сақталды.</value></data>
+  <data name="ReviewsDisabledText.Text" xml:space="preserve"><value>Бұл қолданба үшін пікірлер өшірілген.</value></data>
+  <data name="SearchUnavailableText" xml:space="preserve"><value>Іздеу уақытша қолжетімсіз. Кейінірек қайталап көріңіз.</value></data>
+  <data name="RateLimitText" xml:space="preserve"><value>Тым көп сұрау жіберілді. Кейінірек қайталап көріңіз.</value></data>
+  <data name="RateLimitRetryText" xml:space="preserve"><value>Қайталау уақыты</value></data>
+  <data name="CatalogFreeOnlyCheck.Content" xml:space="preserve"><value>Тек тегін</value></data>
+  <data name="CatalogMoreButton.Content" xml:space="preserve"><value>Тағы көрсету</value></data>
+  <data name="SearchMoreButton.Content" xml:space="preserve"><value>Тағы көрсету</value></data>
+  <data name="LoadMoreReviewsButton.Content" xml:space="preserve"><value>Тағы көрсету</value></data>
+  <data name="NotificationsEmptyText" xml:space="preserve"><value>Хабарландырулар жоқ</value></data>
+  <data name="UnreadLabel" xml:space="preserve"><value>Оқылмаған</value></data>
+  <data name="PageLabel" xml:space="preserve"><value>Бет</value></data>
+  <data name="CollectionButtonText" xml:space="preserve"><value>Жинаққа</value></data>
+  <data name="LikeButtonText" xml:space="preserve"><value>Ұнайды</value></data>
+  <data name="LikedButtonText" xml:space="preserve"><value>Ұнады</value></data>
+  <data name="SystemCollectionMissingText" xml:space="preserve"><value>Жүйелік «Ұнаған» жинағы серверде әзірге табылмады.</value></data>
+  <data name="DemoBadgeText" xml:space="preserve"><value>Демо</value></data>
+  <data name="ParentAppButtonText" xml:space="preserve"><value>Негізгі қолданба</value></data>
+  <data name="AddonsHeader.Text" xml:space="preserve"><value>Қосымшалар</value></data>
+  <data name="DependenciesLabel" xml:space="preserve"><value>Тәуелділіктер</value></data>
+  <data name="DependencyNoDownloadText" xml:space="preserve"><value>жүктеу файлы жоқ</value></data>
+  <data name="DistributionLanguageLabel" xml:space="preserve"><value>Жинақ тілі</value></data>
+  <data name="DefaultDistributionLabel" xml:space="preserve"><value>әдепкі</value></data>
+  <data name="DependenciesPromptText" xml:space="preserve"><value>Бұл жинақ үшін міндетті тәуелділіктер көрсетілген. Оларды қолданбадан бұрын орнатайық па?</value></data>
+  <data name="InstallWithDependenciesButton" xml:space="preserve"><value>Тәуелділіктерімен</value></data>
+  <data name="InstallWithoutDependenciesButton" xml:space="preserve"><value>Тәуелділіктерінсіз</value></data>
+  <data name="DependencyDownloadingText" xml:space="preserve"><value>Тәуелділік жүктелуде:</value></data>
+  <data name="DeleteReviewButton.Content" xml:space="preserve"><value>Пікірімді жою</value></data>
+  <data name="DeleteReviewConfirmText" xml:space="preserve"><value>Бұл қолданбаға жазған пікіріңізді жояйық па?</value></data>
+  <data name="ReviewDeletedText" xml:space="preserve"><value>Пікір жойылды.</value></data>
+  <data name="NoOwnReviewText" xml:space="preserve"><value>Бұл қолданбаға пікір қалдырмағансыз.</value></data>
+  <data name="ReviewSavedText" xml:space="preserve"><value>Пікір сақталды.</value></data>
+  <data name="ReviewPendingText" xml:space="preserve"><value>Пікір модерацияға жіберілді және тексеруден кейін тізімде шығады.</value></data>
+  <data name="ReviewPendingBadgeText" xml:space="preserve"><value>Модерацияда</value></data>
+  <data name="DeveloperReplyLabel" xml:space="preserve"><value>Әзірлеуші жауабы</value></data>
+  <data name="ReviewSortNewest" xml:space="preserve"><value>Алдымен жаңалары</value></data>
+  <data name="ReviewSortOldest" xml:space="preserve"><value>Алдымен ескілері</value></data>
+  <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Алдымен жоғары баға</value></data>
+  <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Алдымен төмен баға</value></data>
+  <data name="ReviewFilterAllRatings" xml:space="preserve"><value>Барлық бағалар</value></data>
 </root>
 

@@ -52,21 +52,10 @@ namespace LunaStore.App
                 if (((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase)) { foreach (var a in items) { if (!string.IsNullOrWhiteSpace(a.SloganEn)) a.Slogan = a.SloganEn; if (!string.IsNullOrWhiteSpace(a.DescriptionEn)) a.Description = a.DescriptionEn; } }
                 AppsList.ItemsSource = items.Select(a => new AppRow { App = a, Id = a.Id, Title = a.Title, Slogan = a.Slogan, IconUrl = a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed }).ToList();
                 EmptyText.Visibility = items.Count == 0 ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
-
-                try
-                {
-                    var reviews = await App.Client.GetUserReviewsAsync(id, 20);
-                    ReviewsList.ItemsSource = reviews.Results.Select(r => new { AppTitle = "#" + r.AppId, Text = (new string((char)0x2605, Math.Max(0, Math.Min(5, r.Rating)))) + " " + (string.IsNullOrWhiteSpace(r.Text) ? Strings.Get("EmptyReview1") : r.Text) }).ToList();
-                }
-                catch
-                {
-                    ReviewsList.ItemsSource = null;
-                }
             }
             catch (Exception ex)
             {
-                EmptyText.Text = ex.Message;
-                EmptyText.Visibility = Windows.UI.Xaml.Visibility.Visible;
+                EmptyText.Text = ex.Message;                EmptyText.Visibility = Windows.UI.Xaml.Visibility.Visible;
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace LunaStore.Core.Models
 {
@@ -138,6 +139,18 @@ namespace LunaStore.Core.Models
         [JsonProperty("allow_reviews")]
         public bool AllowReviews { get; set; }
 
+        [JsonProperty("is_demo")]
+        public bool IsDemo { get; set; }
+
+        [JsonProperty("is_under_dmca")]
+        public bool IsUnderDmca { get; set; }
+
+        [JsonProperty("has_addons")]
+        public bool HasAddons { get; set; }
+
+        [JsonProperty("parent_app_id")]
+        public long? ParentAppId { get; set; }
+
         [JsonProperty("is_official_publisher")]
         public bool IsOfficialPublisher { get; set; }
 
@@ -188,6 +201,48 @@ namespace LunaStore.Core.Models
 
         [JsonProperty("note")]
         public string Note { get; set; }
+
+        [JsonProperty("package_family_name")]
+        public string PackageFamilyName { get; set; }
+
+        [JsonProperty("dependencies")]
+        public List<V3DistributionDependency> Dependencies { get; set; } = new List<V3DistributionDependency>();
+
+        [JsonProperty("lunabox_manifest")]
+        public JToken LunaboxManifest { get; set; }
+
+        [JsonProperty("language")]
+        public string Language { get; set; }
+
+        [JsonProperty("is_default")]
+        public bool IsDefault { get; set; }
+    }
+
+    public sealed class V3DistributionDependency
+    {
+        [JsonProperty("id")]
+        public long Id { get; set; }
+
+        [JsonProperty("app")]
+        public long App { get; set; }
+
+        [JsonProperty("app_title")]
+        public string AppTitle { get; set; }
+
+        [JsonProperty("version")]
+        public string Version { get; set; }
+
+        [JsonProperty("package_family_name")]
+        public string PackageFamilyName { get; set; }
+
+        [JsonProperty("download_url")]
+        public string DownloadUrl { get; set; }
+
+        [JsonProperty("has_download")]
+        public bool HasDownload { get; set; }
+
+        [JsonProperty("platforms")]
+        public List<V3Platform> Platforms { get; set; } = new List<V3Platform>();
     }
 
     public sealed class V3Review
@@ -311,26 +366,5 @@ namespace LunaStore.Core.Models
 
         [JsonProperty("avatar_url")]
         public string AvatarUrl { get; set; }
-    }
-
-    public sealed class ProfileWrite
-    {
-        [JsonProperty("username")]
-        public string Username { get; set; }
-
-        [JsonProperty("description")]
-        public string Description { get; set; }
-
-        [JsonProperty("website")]
-        public string Website { get; set; }
-
-        [JsonProperty("telegram")]
-        public string Telegram { get; set; }
-
-        [JsonProperty("discord")]
-        public string Discord { get; set; }
-
-        [JsonProperty("open_vk")]
-        public string OpenVk { get; set; }
     }
 }

@@ -124,10 +124,6 @@ namespace LunaStore.Core
             {
                 values["is_free"] = "true";
             }
-            if (query.IncludePrivate)
-            {
-                values["include_private"] = "true";
-            }
             AddLimitOffset(values, query.Limit, query.Offset);
             return SendAsync<Page<V3Application>>(HttpMethod.Get, WithQuery("/v3/apps/", values), null, false, cancellationToken);
         }
@@ -137,7 +133,7 @@ namespace LunaStore.Core
             return SendAsync<V3Application>(HttpMethod.Get, IdPath("/v3/apps/", id), null, false, cancellationToken);
         }
 
-        public Task<Page<V3Distribution>> GetAppDistributionsAsync(
+        public Task<Page<V3Application>> GetAppAddonsAsync(
             long appId,
             int limit = 20,
             int offset = 0,
@@ -145,12 +141,38 @@ namespace LunaStore.Core
         {
             var query = new Dictionary<string, string>();
             AddLimitOffset(query, limit, offset);
+            return SendAsync<Page<V3Application>>(
+                HttpMethod.Get,
+                WithQuery(IdPath("/v3/apps/", appId) + "addons/", query),
+                null,
+                false,
+                cancellationToken);
+        }
+
+        public Task<Page<V3Distribution>> GetAppDistributionsAsync(
+            long appId,
+            int limit = 20,
+            int offset = 0,
+            string language = null,
+            CancellationToken cancellationToken = default)
+        {
+            var query = new Dictionary<string, string>();
+            if (!string.IsNullOrWhiteSpace(language))
+            {
+                query["language"] = language;
+            }
+            AddLimitOffset(query, limit, offset);
             return SendAsync<Page<V3Distribution>>(
                 HttpMethod.Get,
                 WithQuery(IdPath("/v3/apps/", appId) + "distributions/", query),
                 null,
                 false,
                 cancellationToken);
+        }
+
+        public Task<V3Distribution> GetDistributionAsync(long id, CancellationToken cancellationToken = default)
+        {
+            return SendAsync<V3Distribution>(HttpMethod.Get, IdPath("/v3/distributions/", id), null, false, cancellationToken);
         }
 
         public Task<Page<V3Review>> GetAppReviewsAsync(
@@ -221,20 +243,6 @@ namespace LunaStore.Core
             return SendAsync<V3User>(HttpMethod.Get, IdPath("/v3/users/", id), null, false, cancellationToken);
         }
 
-        public Task<Page<V3Review>> GetUserReviewsAsync(long userId, int limit = 20, int offset = 0, CancellationToken cancellationToken = default)
-        {
-            var query = new Dictionary<string, string>();
-            AddLimitOffset(query, limit, offset);
-            return SendAsync<Page<V3Review>>(HttpMethod.Get, WithQuery(IdPath("/v3/users/", userId) + "reviews/", query), null, false, cancellationToken);
-        }
-
-        public Task<Page<V3Review>> GetMyReviewsAsync(int limit = 20, int offset = 0, CancellationToken cancellationToken = default)
-        {
-            var query = new Dictionary<string, string>();
-            AddLimitOffset(query, limit, offset);
-            return SendAsync<Page<V3Review>>(HttpMethod.Get, WithQuery("/v3/me/reviews/", query), null, true, cancellationToken);
-        }
-
         public Task<V3Me> GetMeAsync(CancellationToken cancellationToken = default)
         {
             return SendAsync<V3Me>(HttpMethod.Get, "/v3/me/", null, true, cancellationToken);
@@ -258,17 +266,6 @@ namespace LunaStore.Core
         public Task<V3Collection> GetCollectionAsync(long id, CancellationToken cancellationToken = default)
         {
             return SendAsync<V3Collection>(HttpMethod.Get, IdPath("/v3/collections/", id), null, true, cancellationToken);
-        }
-
-        public Task<V3Collection> CreateCollectionAsync(string title, string description, bool isPublic, CancellationToken cancellationToken = default)
-        {
-            var request = new CollectionWrite
-            {
-                Title = title,
-                Description = description,
-                IsPublic = isPublic
-            };
-            return SendAsync<V3Collection>(HttpMethod.Post, "/v3/collections/", request, true, cancellationToken);
         }
 
         public Task<Page<V3Application>> GetCollectionAppsAsync(
@@ -300,29 +297,14 @@ namespace LunaStore.Core
                 cancellationToken);
         }
 
-        public Task RemoveCollectionAppAsync(long collectionId, long appId, CancellationToken cancellationToken = default)
+        public Task<V3CollectionMembership> RemoveCollectionAppAsync(long collectionId, long appId, CancellationToken cancellationToken = default)
         {
-            return SendAsync(
+            return SendAsync<V3CollectionMembership>(
                 HttpMethod.Delete,
                 IdPath("/v3/collections/", collectionId) + "apps/" + appId.ToString(CultureInfo.InvariantCulture) + "/",
                 null,
                 true,
                 cancellationToken);
-        }
-
-        public Task<V3CollectionMembership> LikeAsync(long appId, CancellationToken cancellationToken = default)
-        {
-            return SendAsync<V3CollectionMembership>(
-                HttpMethod.Put,
-                IdPath("/v3/me/likes/", appId),
-                null,
-                true,
-                cancellationToken);
-        }
-
-        public Task UnlikeAsync(long appId, CancellationToken cancellationToken = default)
-        {
-            return SendAsync(HttpMethod.Delete, IdPath("/v3/me/likes/", appId), null, true, cancellationToken);
         }
 
         public async Task<TokenPair> LoginAsync(
@@ -407,30 +389,24 @@ namespace LunaStore.Core
             return SendAsync(HttpMethod.Post, "/v3/me/notifications/mark-all-read/", null, true, cancellationToken);
         }
 
-        public Task<V3User> UpdateMeAsync(string username, string description, string website, string telegram, string discord, string openVk, CancellationToken cancellationToken = default)
-        {
-            var request = new ProfileWrite
-            {
-                Username = username,
-                Description = description,
-                Website = website,
-                Telegram = telegram,
-                Discord = discord,
-                OpenVk = openVk
-            };
-            return SendAsync<V3User>(new HttpMethod("PATCH"), "/v3/me/", request, true, cancellationToken);
-        }
-
         public Task<V3Review> UpsertReviewAsync(
             long appId,
             int rating,
             string text = null,
             CancellationToken cancellationToken = default)
         {
+            if (rating < 1 || rating > 5)
+            {
+                throw new ArgumentOutOfRangeException(nameof(rating), "Rating must be between 1 and 5.");
+            }
+            if (text != null && text.Length > 2000)
+            {
+                throw new ArgumentException("Review text must not exceed 2000 characters.", nameof(text));
+            }
             var request = new ReviewWrite
             {
                 Rating = rating,
-                Text = text,
+                Text = text ?? string.Empty,
             };
             return SendAsync<V3Review>(
                 HttpMethod.Put,

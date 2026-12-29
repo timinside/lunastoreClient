@@ -240,5 +240,46 @@ The latest client version is installed</value></data>
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Update client</value></data>
   <data name="InstallCompleted" xml:space="preserve"><value>Installation completed</value></data>
   <data name="UpdateCompleted" xml:space="preserve"><value>Update completed</value></data>
+  <data name="NotificationsUnavailableText" xml:space="preserve"><value>Notifications are temporarily unavailable. Please try again later.</value></data>
+  <data name="ReviewRejectedText" xml:space="preserve"><value>The review did not pass moderation. Your previous review was kept.</value></data>
+  <data name="ReviewsDisabledText.Text" xml:space="preserve"><value>Reviews are disabled for this app.</value></data>
+  <data name="SearchUnavailableText" xml:space="preserve"><value>Search is temporarily unavailable. Please try again later.</value></data>
+  <data name="RateLimitText" xml:space="preserve"><value>Too many requests. Please try again later.</value></data>
+  <data name="RateLimitRetryText" xml:space="preserve"><value>Retry in</value></data>
+  <data name="CatalogFreeOnlyCheck.Content" xml:space="preserve"><value>Free only</value></data>
+  <data name="CatalogMoreButton.Content" xml:space="preserve"><value>Load more</value></data>
+  <data name="SearchMoreButton.Content" xml:space="preserve"><value>Load more</value></data>
+  <data name="LoadMoreReviewsButton.Content" xml:space="preserve"><value>Load more</value></data>
+  <data name="NotificationsEmptyText" xml:space="preserve"><value>No notifications</value></data>
+  <data name="UnreadLabel" xml:space="preserve"><value>Unread</value></data>
+  <data name="PageLabel" xml:space="preserve"><value>Page</value></data>
+  <data name="CollectionButtonText" xml:space="preserve"><value>Collections</value></data>
+  <data name="LikeButtonText" xml:space="preserve"><value>Like</value></data>
+  <data name="LikedButtonText" xml:space="preserve"><value>Liked</value></data>
+  <data name="SystemCollectionMissingText" xml:space="preserve"><value>The system Liked collection was not found on the server yet.</value></data>
+  <data name="DemoBadgeText" xml:space="preserve"><value>Demo</value></data>
+  <data name="ParentAppButtonText" xml:space="preserve"><value>Parent app</value></data>
+  <data name="AddonsHeader.Text" xml:space="preserve"><value>Add-ons</value></data>
+  <data name="DependenciesLabel" xml:space="preserve"><value>Dependencies</value></data>
+  <data name="DependencyNoDownloadText" xml:space="preserve"><value>no download available</value></data>
+  <data name="DistributionLanguageLabel" xml:space="preserve"><value>Build language</value></data>
+  <data name="DefaultDistributionLabel" xml:space="preserve"><value>default</value></data>
+  <data name="DependenciesPromptText" xml:space="preserve"><value>This build lists required dependencies. Install them before the app?</value></data>
+  <data name="InstallWithDependenciesButton" xml:space="preserve"><value>With dependencies</value></data>
+  <data name="InstallWithoutDependenciesButton" xml:space="preserve"><value>Without dependencies</value></data>
+  <data name="DependencyDownloadingText" xml:space="preserve"><value>Downloading dependency:</value></data>
+  <data name="DeleteReviewButton.Content" xml:space="preserve"><value>Delete my review</value></data>
+  <data name="DeleteReviewConfirmText" xml:space="preserve"><value>Delete your review for this app?</value></data>
+  <data name="ReviewDeletedText" xml:space="preserve"><value>Review deleted.</value></data>
+  <data name="NoOwnReviewText" xml:space="preserve"><value>You have not reviewed this app.</value></data>
+  <data name="ReviewSavedText" xml:space="preserve"><value>Review saved.</value></data>
+  <data name="ReviewPendingText" xml:space="preserve"><value>Your review was sent for moderation and will appear after approval.</value></data>
+  <data name="ReviewPendingBadgeText" xml:space="preserve"><value>Pending moderation</value></data>
+  <data name="DeveloperReplyLabel" xml:space="preserve"><value>Developer reply</value></data>
+  <data name="ReviewSortNewest" xml:space="preserve"><value>Newest first</value></data>
+  <data name="ReviewSortOldest" xml:space="preserve"><value>Oldest first</value></data>
+  <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Highest rated</value></data>
+  <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Lowest rated</value></data>
+  <data name="ReviewFilterAllRatings" xml:space="preserve"><value>All ratings</value></data>
 </root>
 

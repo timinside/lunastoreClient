@@ -240,5 +240,46 @@
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Обновить клиент</value></data>
   <data name="InstallCompleted" xml:space="preserve"><value>Установка завершена</value></data>
   <data name="UpdateCompleted" xml:space="preserve"><value>Обновление завершено</value></data>
+  <data name="NotificationsUnavailableText" xml:space="preserve"><value>Сповіщення тимчасово недоступні. Спробуйте пізніше.</value></data>
+  <data name="ReviewRejectedText" xml:space="preserve"><value>Відгук не пройшов модерацію. Попередній відгук збережено.</value></data>
+  <data name="ReviewsDisabledText.Text" xml:space="preserve"><value>Відгуки для цього застосунку вимкнено.</value></data>
+  <data name="SearchUnavailableText" xml:space="preserve"><value>Пошук тимчасово недоступний. Спробуйте пізніше.</value></data>
+  <data name="RateLimitText" xml:space="preserve"><value>Забагато запитів. Спробуйте пізніше.</value></data>
+  <data name="RateLimitRetryText" xml:space="preserve"><value>Повторити через</value></data>
+  <data name="CatalogFreeOnlyCheck.Content" xml:space="preserve"><value>Лише безкоштовні</value></data>
+  <data name="CatalogMoreButton.Content" xml:space="preserve"><value>Показати ще</value></data>
+  <data name="SearchMoreButton.Content" xml:space="preserve"><value>Показати ще</value></data>
+  <data name="LoadMoreReviewsButton.Content" xml:space="preserve"><value>Показати ще</value></data>
+  <data name="NotificationsEmptyText" xml:space="preserve"><value>Сповіщень немає</value></data>
+  <data name="UnreadLabel" xml:space="preserve"><value>Непрочитано</value></data>
+  <data name="PageLabel" xml:space="preserve"><value>Сторінка</value></data>
+  <data name="CollectionButtonText" xml:space="preserve"><value>До колекції</value></data>
+  <data name="LikeButtonText" xml:space="preserve"><value>Подобається</value></data>
+  <data name="LikedButtonText" xml:space="preserve"><value>Вподобано</value></data>
+  <data name="SystemCollectionMissingText" xml:space="preserve"><value>Системну колекцію «Вподобане» ще не знайдено на сервері.</value></data>
+  <data name="DemoBadgeText" xml:space="preserve"><value>Демо</value></data>
+  <data name="ParentAppButtonText" xml:space="preserve"><value>Батьківський застосунок</value></data>
+  <data name="AddonsHeader.Text" xml:space="preserve"><value>Додатки</value></data>
+  <data name="DependenciesLabel" xml:space="preserve"><value>Залежності</value></data>
+  <data name="DependencyNoDownloadText" xml:space="preserve"><value>немає файлу для завантаження</value></data>
+  <data name="DistributionLanguageLabel" xml:space="preserve"><value>Мова збірки</value></data>
+  <data name="DefaultDistributionLabel" xml:space="preserve"><value>за замовчуванням</value></data>
+  <data name="DependenciesPromptText" xml:space="preserve"><value>Для цієї збірки вказано обов&apos;язкові залежності. Встановити їх перед застосунком?</value></data>
+  <data name="InstallWithDependenciesButton" xml:space="preserve"><value>Із залежностями</value></data>
+  <data name="InstallWithoutDependenciesButton" xml:space="preserve"><value>Без залежностей</value></data>
+  <data name="DependencyDownloadingText" xml:space="preserve"><value>Завантаження залежності:</value></data>
+  <data name="DeleteReviewButton.Content" xml:space="preserve"><value>Видалити мій відгук</value></data>
+  <data name="DeleteReviewConfirmText" xml:space="preserve"><value>Видалити ваш відгук на цей застосунок?</value></data>
+  <data name="ReviewDeletedText" xml:space="preserve"><value>Відгук видалено.</value></data>
+  <data name="NoOwnReviewText" xml:space="preserve"><value>У вас немає відгуку на цей застосунок.</value></data>
+  <data name="ReviewSavedText" xml:space="preserve"><value>Відгук збережено.</value></data>
+  <data name="ReviewPendingText" xml:space="preserve"><value>Відгук надіслано на модерацію і з&apos;явиться у списку після перевірки.</value></data>
+  <data name="ReviewPendingBadgeText" xml:space="preserve"><value>На модерації</value></data>
+  <data name="DeveloperReplyLabel" xml:space="preserve"><value>Відповідь розробника</value></data>
+  <data name="ReviewSortNewest" xml:space="preserve"><value>Спочатку нові</value></data>
+  <data name="ReviewSortOldest" xml:space="preserve"><value>Спочатку старі</value></data>
+  <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Спочатку високі оцінки</value></data>
+  <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Спочатку низькі оцінки</value></data>
+  <data name="ReviewFilterAllRatings" xml:space="preserve"><value>Усі оцінки</value></data>
 </root>
 
