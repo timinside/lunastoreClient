@@ -312,4 +312,16 @@
   <data name="MarkdownWarningLabel" xml:space="preserve"><value>Предупреждение</value></data>
   <data name="MarkdownCautionLabel" xml:space="preserve"><value>Осторожно</value></data>
   <data name="InstalledOnDeviceText" xml:space="preserve"><value>Установлено на устройстве</value></data>
+  <data name="SetupIncompleteBannerText" xml:space="preserve"><value>Настройка ещё не завершена. Нажмите здесь.</value></data>
+  <data name="SetupScanningText" xml:space="preserve"><value>Сканирование установленных приложений...</value></data>
+  <data name="OpenInstalledButton.Content" xml:space="preserve"><value>Открыть</value></data>
+  <data name="ReinstallButton.Content" xml:space="preserve"><value>Переустановить</value></data>
+  <data name="UninstallButton.Content" xml:space="preserve"><value>Удалить</value></data>
+  <data name="OpenInstalledFailedText" xml:space="preserve"><value>Не удалось открыть приложение.</value></data>
+  <data name="UninstallConfirmTitle" xml:space="preserve"><value>Удаление</value></data>
+  <data name="UninstallConfirmText" xml:space="preserve"><value>Удалить это приложение с устройства?</value></data>
+  <data name="UninstallingText" xml:space="preserve"><value>Удаление...</value></data>
+  <data name="UninstallDoneText" xml:space="preserve"><value>Приложение удалено.</value></data>
+  <data name="PackageNotFoundText" xml:space="preserve"><value>Установленный пакет не найден.</value></data>
+  <data name="UninstallFailedText" xml:space="preserve"><value>Не удалось удалить приложение.</value></data>
 </root>

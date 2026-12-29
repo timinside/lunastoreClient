@@ -23,6 +23,9 @@ namespace LunaStore.App
         V3Distribution _distribution;
         DownloadRecordInfo _record;
         SelfUpdateInfo _selfUpdate;
+
+        string _installedFamilyName = string.Empty;
+        bool _isInstalledBySystem;
         List<V3Distribution> _distributions = new List<V3Distribution>();
         bool _canLaunch;
         bool _hasFile;
@@ -133,9 +136,14 @@ namespace LunaStore.App
                 AlreadyDownloaded.Visibility = Visibility.Collapsed;
                 ClearContentButton.Visibility = Visibility.Collapsed;
                 ShowInFolderButton.Visibility = Visibility.Collapsed;
+                OpenInstalledButton.Visibility = Visibility.Collapsed;
+                ReinstallButton.Visibility = Visibility.Collapsed;
+                UninstallButton.Visibility = Visibility.Collapsed;
                 _canLaunch = false;
                 _distribution = null;
                 _selfUpdate = null;
+                _installedFamilyName = compatibleDistribution?.PackageFamilyName ?? anyDistribution?.PackageFamilyName ?? _record?.PackageFamilyName ?? string.Empty;
+                _isInstalledBySystem = InstalledApps.IsInstalled(_installedFamilyName);
 
                 if (_app.Id == SelfUpdate.AppId)
                 {
@@ -157,7 +165,27 @@ namespace LunaStore.App
                 {
                     _distribution = compatibleDistribution;
                     _canLaunch = true;
-                    if (_hasFile)
+                    if (_isInstalledBySystem)
+                    {
+                        AlreadyDownloaded.Text = Strings.Get("InstalledOnDeviceText");
+                        AlreadyDownloaded.Visibility = Visibility.Visible;
+                        OpenInstalledButton.Visibility = Visibility.Visible;
+                        ReinstallButton.Visibility = Visibility.Visible;
+                        UninstallButton.Visibility = Visibility.Visible;
+                        if (_hasFile && !isPackage)
+                        {
+                            ShowInFolderButton.Content = Strings.Get("ShowInFolderButton.Content");
+                            ShowInFolderButton.Visibility = Visibility.Visible;
+                            ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
+                            ClearContentButton.Visibility = Visibility.Visible;
+                        }
+                        else if (_hasFile)
+                        {
+                            ClearContentButton.Content = Strings.Get("ClearContentButton.Content");
+                            ClearContentButton.Visibility = Visibility.Visible;
+                        }
+                    }
+                    else if (_hasFile)
                     {
                         AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
                         AlreadyDownloaded.Visibility = Visibility.Visible;
@@ -184,12 +212,26 @@ namespace LunaStore.App
                 {
                     Compatibility.Text = Strings.Get("NoContentForDownloadText");
                     Compatibility.Visibility = Visibility.Visible;
+                    if (_isInstalledBySystem)
+                    {
+                        AlreadyDownloaded.Text = Strings.Get("InstalledOnDeviceText");
+                        AlreadyDownloaded.Visibility = Visibility.Visible;
+                        OpenInstalledButton.Visibility = Visibility.Visible;
+                        UninstallButton.Visibility = Visibility.Visible;
+                    }
                 }
                 else
                 {
                     Compatibility.Text = anyDistribution == null ? Strings.Get("NoContentForDownloadText") : Strings.Get("IncompatibleText");
                     Compatibility.Visibility = Visibility.Visible;
-                    if (_hasFile)
+                    if (_isInstalledBySystem)
+                    {
+                        AlreadyDownloaded.Text = Strings.Get("InstalledOnDeviceText");
+                        AlreadyDownloaded.Visibility = Visibility.Visible;
+                        OpenInstalledButton.Visibility = Visibility.Visible;
+                        UninstallButton.Visibility = Visibility.Visible;
+                    }
+                    else if (_hasFile)
                     {
                         AlreadyDownloaded.Text = Strings.Get("AlreadyDownloadedText");
                         AlreadyDownloaded.Visibility = Visibility.Visible;
@@ -204,6 +246,10 @@ namespace LunaStore.App
                         _canLaunch = false;
                         Install.Content = Strings.Get("DownloadOnlyText");
                         Install.Visibility = _hasFile ? Visibility.Collapsed : Visibility.Visible;
+                        if (_isInstalledBySystem)
+                        {
+                            ReinstallButton.Visibility = Visibility.Visible;
+                        }
                     }
                 }
 
@@ -385,6 +431,40 @@ namespace LunaStore.App
             return (lv.SelectedItem as ListViewItem)?.Tag as V3Distribution;
         }
 
+
+        async void OpenInstalled_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(_installedFamilyName)) return;
+            var ok = await InstalledApps.LaunchAsync(_installedFamilyName);
+            if (!ok)
+            {
+                Status.Text = Strings.Get("OpenInstalledFailedText");
+            }
+        }
+
+        async void Reinstall_Click(object sender, RoutedEventArgs e)
+        {
+            Install_Click(sender, e);
+        }
+
+        async void Uninstall_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(_installedFamilyName)) return;
+            var ok = await Ui.ConfirmAsync(Strings.Get("UninstallConfirmTitle"), Strings.Get("UninstallConfirmText"), Strings.Get("UninstallText"));
+            if (!ok) return;
+            Status.Text = Strings.Get("UninstallingText");
+            var error = await InstalledApps.UninstallAsync(_installedFamilyName);
+            if (string.IsNullOrWhiteSpace(error))
+            {
+                Status.Text = Strings.Get("UninstallDoneText");
+                InstalledApps.RemoveCached(_installedFamilyName);
+                await LoadAsync(_app == null ? 0 : _app.Id);
+            }
+            else
+            {
+                Status.Text = error;
+            }
+        }
         async void Install_Click(object sender, RoutedEventArgs e)
         {
             if (_app == null)

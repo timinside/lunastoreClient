@@ -312,4 +312,16 @@
   <data name="MarkdownWarningLabel" xml:space="preserve"><value>Попередження</value></data>
   <data name="MarkdownCautionLabel" xml:space="preserve"><value>Обережно</value></data>
   <data name="InstalledOnDeviceText" xml:space="preserve"><value>Встановлено на пристрої</value></data>
+  <data name="SetupIncompleteBannerText" xml:space="preserve"><value>Налаштування ще не завершено. Натисніть тут.</value></data>
+  <data name="SetupScanningText" xml:space="preserve"><value>Сканування встановлених застосунків...</value></data>
+  <data name="OpenInstalledButton.Content" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="ReinstallButton.Content" xml:space="preserve"><value>Перевстановити</value></data>
+  <data name="UninstallButton.Content" xml:space="preserve"><value>Видалити</value></data>
+  <data name="OpenInstalledFailedText" xml:space="preserve"><value>Не вдалося відкрити застосунок.</value></data>
+  <data name="UninstallConfirmTitle" xml:space="preserve"><value>Видалення</value></data>
+  <data name="UninstallConfirmText" xml:space="preserve"><value>Видалити цей застосунок із пристрою?</value></data>
+  <data name="UninstallingText" xml:space="preserve"><value>Видалення...</value></data>
+  <data name="UninstallDoneText" xml:space="preserve"><value>Застосунок видалено.</value></data>
+  <data name="PackageNotFoundText" xml:space="preserve"><value>Встановлений пакет не знайдено.</value></data>
+  <data name="UninstallFailedText" xml:space="preserve"><value>Не вдалося видалити застосунок.</value></data>
 </root>

@@ -312,4 +312,16 @@
   <data name="MarkdownWarningLabel" xml:space="preserve"><value>Ескерту</value></data>
   <data name="MarkdownCautionLabel" xml:space="preserve"><value>Сақ болыңыз</value></data>
   <data name="InstalledOnDeviceText" xml:space="preserve"><value>Құрылғыда орнатылған</value></data>
+  <data name="SetupIncompleteBannerText" xml:space="preserve"><value>Баптау әлі аяқталмады. Осы жерді түртіңіз.</value></data>
+  <data name="SetupScanningText" xml:space="preserve"><value>Орнатылған қолданбалар сканерленуде...</value></data>
+  <data name="OpenInstalledButton.Content" xml:space="preserve"><value>Ашу</value></data>
+  <data name="ReinstallButton.Content" xml:space="preserve"><value>Қайта орнату</value></data>
+  <data name="UninstallButton.Content" xml:space="preserve"><value>Жою</value></data>
+  <data name="OpenInstalledFailedText" xml:space="preserve"><value>Қолданбаны ашу мүмкін болмады.</value></data>
+  <data name="UninstallConfirmTitle" xml:space="preserve"><value>Жою</value></data>
+  <data name="UninstallConfirmText" xml:space="preserve"><value>Бұл қолданбаны құрылғыдан жою керек пе?</value></data>
+  <data name="UninstallingText" xml:space="preserve"><value>Жойылуда...</value></data>
+  <data name="UninstallDoneText" xml:space="preserve"><value>Қолданба жойылды.</value></data>
+  <data name="PackageNotFoundText" xml:space="preserve"><value>Орнатылған пакет табылмады.</value></data>
+  <data name="UninstallFailedText" xml:space="preserve"><value>Қолданбаны жою мүмкін болмады.</value></data>
 </root>

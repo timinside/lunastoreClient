@@ -24,6 +24,18 @@ namespace LunaStore.App.Services
             set => Store.Values["language_chosen"] = value;
         }
 
+        public static bool InstalledScanCompleted
+        {
+            get => Store.Values.TryGetValue("installed_scan_completed", out var value) && value is bool b && b;
+            set => Store.Values["installed_scan_completed"] = value;
+        }
+
+        public static string InstalledPackagesJson
+        {
+            get => Store.Values.TryGetValue("installed_packages_json", out var value) ? (string)value : string.Empty;
+            set => Store.Values["installed_packages_json"] = value ?? string.Empty;
+        }
+
         public static string LastCatalogCheck
         {
             get => Store.Values.TryGetValue("last_catalog_check", out var value) ? (string)value : string.Empty;

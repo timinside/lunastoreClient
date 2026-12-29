@@ -312,4 +312,16 @@ The latest client version is installed</value></data>
   <data name="MarkdownWarningLabel" xml:space="preserve"><value>Warning</value></data>
   <data name="MarkdownCautionLabel" xml:space="preserve"><value>Caution</value></data>
   <data name="InstalledOnDeviceText" xml:space="preserve"><value>Installed on device</value></data>
+  <data name="SetupIncompleteBannerText" xml:space="preserve"><value>Setup is not complete. Tap here.</value></data>
+  <data name="SetupScanningText" xml:space="preserve"><value>Scanning installed apps...</value></data>
+  <data name="OpenInstalledButton.Content" xml:space="preserve"><value>Open</value></data>
+  <data name="ReinstallButton.Content" xml:space="preserve"><value>Reinstall</value></data>
+  <data name="UninstallButton.Content" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="OpenInstalledFailedText" xml:space="preserve"><value>Could not open the app.</value></data>
+  <data name="UninstallConfirmTitle" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="UninstallConfirmText" xml:space="preserve"><value>Uninstall this app from the device?</value></data>
+  <data name="UninstallingText" xml:space="preserve"><value>Uninstalling...</value></data>
+  <data name="UninstallDoneText" xml:space="preserve"><value>App uninstalled.</value></data>
+  <data name="PackageNotFoundText" xml:space="preserve"><value>Installed package not found.</value></data>
+  <data name="UninstallFailedText" xml:space="preserve"><value>Could not uninstall the app.</value></data>
 </root>

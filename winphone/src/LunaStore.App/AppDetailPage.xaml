@@ -35,11 +35,14 @@
                 <TextBlock x:Name="Meta" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
                 <TextBlock x:Name="Compatibility" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />
                 <TextBlock x:Name="AlreadyDownloaded" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed" />
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                    <Button x:Name="Install" HorizontalAlignment="Left" Visibility="Collapsed" Click="Install_Click" />
-                    <Button x:Name="ShowInFolderButton" x:Uid="ShowInFolderButton" Margin="8,0,0,0" Visibility="Collapsed" Click="ShowInFolder_Click" />
-                    <Button x:Name="ClearContentButton" x:Uid="ClearContentButton" Margin="8,0,0,0" Visibility="Collapsed" Click="ClearContent_Click" />
-                </StackPanel>
+                <local:WrapPanel Margin="0,0,0,12">
+                    <Button x:Name="Install" Margin="0,0,8,8" Visibility="Collapsed" Click="Install_Click" />
+                    <Button x:Name="OpenInstalledButton" x:Uid="OpenInstalledButton" Margin="0,0,8,8" Visibility="Collapsed" Click="OpenInstalled_Click" />
+                    <Button x:Name="ReinstallButton" x:Uid="ReinstallButton" Margin="0,0,8,8" Visibility="Collapsed" Click="Reinstall_Click" />
+                    <Button x:Name="UninstallButton" x:Uid="UninstallButton" Margin="0,0,8,8" Visibility="Collapsed" Click="Uninstall_Click" />
+                    <Button x:Name="ShowInFolderButton" x:Uid="ShowInFolderButton" Margin="0,0,8,8" Visibility="Collapsed" Click="ShowInFolder_Click" />
+                    <Button x:Name="ClearContentButton" x:Uid="ClearContentButton" Margin="0,0,8,8" Visibility="Collapsed" Click="ClearContent_Click" />
+                </local:WrapPanel>
                 <ProgressBar x:Name="Progress" Visibility="Collapsed" Margin="0,0,0,12" />
                 <TextBlock x:Name="Status" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
                 <TextBlock x:Name="DependenciesText" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />

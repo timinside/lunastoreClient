@@ -75,6 +75,33 @@ namespace LunaStore.App
             _logoTapTimer?.Stop();
         }
 
+        void UpdateSetupBanner()
+        {
+            SetupBannerButton.Visibility = Settings.InstalledScanCompleted ? Visibility.Collapsed : Visibility.Visible;
+            SetupBannerText.Text = Strings.Get("SetupIncompleteBannerText");
+        }
+
+        async void SetupBanner_Click(object sender, RoutedEventArgs e)
+        {
+            SetupBannerButton.IsEnabled = false;
+            SetupBannerText.Text = Strings.Get("SetupScanningText");
+            try
+            {
+                await InstalledApps.ScanAsync();
+                UpdateSetupBanner();
+            }
+            catch (Exception ex)
+            {
+                RecordDebug("installed-scan", ex);
+                SetupBannerText.Text = Strings.Get("SetupIncompleteBannerText");
+            }
+            finally
+            {
+                SetupBannerButton.IsEnabled = true;
+                UpdateSetupBanner();
+            }
+        }
+
         async void RefreshTab_Click(object sender, RoutedEventArgs e)
         {
             if (HealthErrorOverlay.Visibility == Visibility.Visible)
@@ -1093,7 +1120,10 @@ namespace LunaStore.App
             if (cat == null)
             {
                 CatalogOverlay.Visibility = Visibility.Visible;
-                await LoadCatalogAsync();
+                if (_catalogItems == null || _catalogItems.Count == 0)
+                {
+                    await LoadCatalogAsync();
+                }
                 return;
             }
             CategoryTitleText.Text = (cat.Name ?? string.Empty);
@@ -1321,7 +1351,10 @@ namespace LunaStore.App
         async void OpenCatalog_Click(object sender, RoutedEventArgs e)
         {
             CatalogOverlay.Visibility = Visibility.Visible;
-            await LoadCatalogAsync();
+            if (_catalogItems == null || _catalogItems.Count == 0)
+            {
+                await LoadCatalogAsync();
+            }
         }
 
         void CatalogClose_Click(object sender, RoutedEventArgs e)
