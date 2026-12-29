@@ -324,4 +324,8 @@
   <data name="UninstallDoneText" xml:space="preserve"><value>Приложение удалено.</value></data>
   <data name="PackageNotFoundText" xml:space="preserve"><value>Установленный пакет не найден.</value></data>
   <data name="UninstallFailedText" xml:space="preserve"><value>Не удалось удалить приложение.</value></data>
+  <data name="QuickCategoryGames" xml:space="preserve"><value>Игры и развлечения</value></data>
+  <data name="QuickCategoryInternet" xml:space="preserve"><value>Интернет и сети</value></data>
+  <data name="QuickCategoryTools" xml:space="preserve"><value>Инструменты</value></data>
+  <data name="QuickCategorySystem" xml:space="preserve"><value>Система и дополнения</value></data>
 </root>

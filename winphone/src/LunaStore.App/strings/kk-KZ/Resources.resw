@@ -324,4 +324,8 @@
   <data name="UninstallDoneText" xml:space="preserve"><value>Қолданба жойылды.</value></data>
   <data name="PackageNotFoundText" xml:space="preserve"><value>Орнатылған пакет табылмады.</value></data>
   <data name="UninstallFailedText" xml:space="preserve"><value>Қолданбаны жою мүмкін болмады.</value></data>
+  <data name="QuickCategoryGames" xml:space="preserve"><value>Ойындар және ойын-сауық</value></data>
+  <data name="QuickCategoryInternet" xml:space="preserve"><value>Интернет және желілер</value></data>
+  <data name="QuickCategoryTools" xml:space="preserve"><value>Құралдар</value></data>
+  <data name="QuickCategorySystem" xml:space="preserve"><value>Жүйе және қосымшалар</value></data>
 </root>

@@ -324,4 +324,8 @@ The latest client version is installed</value></data>
   <data name="UninstallDoneText" xml:space="preserve"><value>App uninstalled.</value></data>
   <data name="PackageNotFoundText" xml:space="preserve"><value>Installed package not found.</value></data>
   <data name="UninstallFailedText" xml:space="preserve"><value>Could not uninstall the app.</value></data>
+  <data name="QuickCategoryGames" xml:space="preserve"><value>Games and entertainment</value></data>
+  <data name="QuickCategoryInternet" xml:space="preserve"><value>Internet and networks</value></data>
+  <data name="QuickCategoryTools" xml:space="preserve"><value>Tools</value></data>
+  <data name="QuickCategorySystem" xml:space="preserve"><value>System and add-ons</value></data>
 </root>
