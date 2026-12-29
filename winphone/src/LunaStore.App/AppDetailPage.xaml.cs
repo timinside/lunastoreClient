@@ -435,8 +435,8 @@ namespace LunaStore.App
             _distribution = pick;
             UpdateDependenciesText();
 
-            InstallCredentials cachedInstall = null;
-            async Task<InstallCredentials> GetInstallAsync()
+            Ui.InstallCredentials cachedInstall = null;
+            async Task<Ui.InstallCredentials> GetInstallAsync()
             {
                 if (cachedInstall == null)
                 {
