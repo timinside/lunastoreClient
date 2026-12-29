@@ -1068,14 +1068,14 @@ namespace LunaStore.App
         {
             var list = new List<QuickCategoryItem>();
             list.Add(new QuickCategoryItem { Title = Strings.Get("CatalogTitle"), Glyph = "\uE71D", Category = null });
-            list.Add(MakeQuickCategory("games", "\uE7FC", new[] { "игры и развлечения", "games and entertainment", "ігри та розваги", "гульні і забавы", "ойындар және ойын-сауық" }));
-            list.Add(MakeQuickCategory("internet", "\uE909", new[] { "интернет и сети", "internet and networks", "інтернет і мережі", "інтэрнэт і сеткі", "интернет және желілер" }));
-            list.Add(MakeQuickCategory("tools", "\uE90F", new[] { "инструменты", "tools", "інструменти", "інструменты", "құралдар" }));
-            list.Add(MakeQuickCategory("system", "\uE770", new[] { "система и дополнения", "system and add-ons", "system and addons", "система і доповнення", "сістэма і дапаўненні", "жүйе және қосымшалар" }));
+            list.Add(MakeQuickCategory("games", "\uE7FC", Strings.Get("QuickCategoryGames"), new[] { "игры и развлечения", "игры", "games and entertainment", "games", "ігри та розваги", "ігри", "гульні і забавы", "гульні", "ойындар және ойын-сауық", "ойындар" }));
+            list.Add(MakeQuickCategory("internet", "\uE909", Strings.Get("QuickCategoryInternet"), new[] { "интернет и сети", "интернет", "internet and networks", "internet", "інтернет і мережі", "інтернет", "інтэрнэт і сеткі", "інтэрнэт", "интернет және желілер", "интернет" }));
+            list.Add(MakeQuickCategory("tools", "\uE90F", Strings.Get("QuickCategoryTools"), new[] { "инструменты", "tools", "інструменти", "інструменты", "құралдар" }));
+            list.Add(MakeQuickCategory("system", "\uE770", Strings.Get("QuickCategorySystem"), new[] { "система и дополнения", "system and add-ons", "system and addons", "система і доповнення", "сістэма і дапаўненні", "жүйе және қосымшалар" }));
             return list.Where(x => x != null).ToList();
         }
 
-        QuickCategoryItem MakeQuickCategory(string key, string glyph, string[] names)
+        QuickCategoryItem MakeQuickCategory(string key, string glyph, string fallbackTitle, string[] names)
         {
             V3Category found = null;
             var cats = _categories ?? new List<V3Category>();
@@ -1101,7 +1101,8 @@ namespace LunaStore.App
                     var name = (c.Name ?? string.Empty).Trim().ToLowerInvariant();
                     for (var i = 0; i < names.Length; i++)
                     {
-                        if (name.Length > 0 && names[i].Length > 0 && (name.Contains(names[i]) || names[i].Contains(name)))
+                        var n = names[i];
+                        if (name.Length > 0 && n.Length > 0 && (name.Contains(n) || n.Contains(name)))
                         {
                             found = c;
                             break;
@@ -1110,7 +1111,10 @@ namespace LunaStore.App
                     if (found != null) break;
                 }
             }
-            if (found == null) return null;
+            if (found == null)
+            {
+                return new QuickCategoryItem { Title = fallbackTitle, Glyph = glyph, Category = null };
+            }
             return new QuickCategoryItem { Title = found.Name ?? string.Empty, Glyph = glyph, Category = found };
         }
 
