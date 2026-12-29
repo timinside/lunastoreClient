@@ -4,282 +4,312 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="PlatformLabel.Text" xml:space="preserve"><value>Platform</value></data>
-  <data name="CatalogTab.Header" xml:space="preserve"><value>Catalog</value></data>
-  <data name="CatalogEmpty.Text" xml:space="preserve"><value>No applications</value></data>
-  <data name="SearchTab.Header" xml:space="preserve"><value>Search</value></data>
-  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Application name</value></data>
-  <data name="SearchButton.Content" xml:space="preserve"><value>Search</value></data>
-  <data name="SearchEmpty.Text" xml:space="preserve"><value>Nothing found</value></data>
-  <data name="CollectionsTab.Header" xml:space="preserve"><value>Collections</value></data>
-  <data name="CollectionsEmpty.Text" xml:space="preserve"><value>No collections</value></data>
-  <data name="CollectionsSignIn" xml:space="preserve"><value>Sign in to open your collections</value></data>
-  <data name="ProfileTab.Header" xml:space="preserve"><value>Profile</value></data>
-  <data name="ProfileGuest.Text" xml:space="preserve"><value>Sign in to like applications and build collections.</value></data>
-  <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Username</value></data>
-  <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Password</value></data>
-  <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Two-factor code</value></data>
-  <data name="LoginButton.Content" xml:space="preserve"><value>Sign in</value></data>
-  <data name="LogoutButton.Content" xml:space="preserve"><value>Sign out</value></data>
-  <data name="RefreshButton.Content" xml:space="preserve"><value>Refresh</value></data>
-  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Notifications</value></data>
-  <data name="MarkAllReadButton.Content" xml:space="preserve"><value>Mark all read</value></data>
-  <data name="SettingsTab.Header" xml:space="preserve"><value>Settings</value></data>
-  <data name="LanguageLabel.Text" xml:space="preserve"><value>Interface language</value></data>
-  <data name="LangSystem" xml:space="preserve"><value>System default</value></data>
+  <data name="PlatformLabel.Text" xml:space="preserve"><value>Платформа</value></data>
+  <data name="CatalogTab.Header" xml:space="preserve"><value>Каталог</value></data>
+  <data name="CatalogEmpty.Text" xml:space="preserve"><value>Қолданбалар жоқ</value></data>
+  <data name="SearchTab.Header" xml:space="preserve"><value>Іздеу</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Қолданба атауы</value></data>
+  <data name="SearchButton.Content" xml:space="preserve"><value>Табу</value></data>
+  <data name="SearchEmpty.Text" xml:space="preserve"><value>Ештеңе табылмады</value></data>
+  <data name="CollectionsTab.Header" xml:space="preserve"><value>Жинақтар</value></data>
+  <data name="CollectionsEmpty.Text" xml:space="preserve"><value>Жинақтар жоқ</value></data>
+  <data name="CollectionsSignIn" xml:space="preserve"><value>Жинақтарды ашу үшін профильге кіріңіз</value></data>
+  <data name="ProfileTab.Header" xml:space="preserve"><value>Профиль</value></data>
+  <data name="ProfileGuest.Text" xml:space="preserve"><value>Қолданбаларды сақтау және жинақтар құру үшін кіріңіз.</value></data>
+  <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Пайдаланушы аты</value></data>
+  <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Пароль</value></data>
+  <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Екі факторлы тексеру коды</value></data>
+  <data name="LoginButton.Content" xml:space="preserve"><value>Кіру</value></data>
+  <data name="LogoutButton.Content" xml:space="preserve"><value>Шығу</value></data>
+  <data name="RefreshButton.Content" xml:space="preserve"><value>Жаңарту</value></data>
+  <data name="NotificationsLabel.Text" xml:space="preserve"><value>Хабарландырулар</value></data>
+  <data name="MarkAllReadButton.Content" xml:space="preserve"><value>Барлығын оқу</value></data>
+  <data name="SettingsTab.Header" xml:space="preserve"><value>Параметрлер</value></data>
+  <data name="LanguageLabel.Text" xml:space="preserve"><value>Интерфейс тілі</value></data>
+  <data name="LangSystem" xml:space="preserve"><value>Жүйедегі сияқты</value></data>
   <data name="LangRu" xml:space="preserve"><value>Русский</value></data>
   <data name="LangEn" xml:space="preserve"><value>English</value></data>
   <data name="LangUk" xml:space="preserve"><value>Українська</value></data>
   <data name="LangBe" xml:space="preserve"><value>Беларуская</value></data>
   <data name="LangKk" xml:space="preserve"><value>Қазақша</value></data>
-  <data name="RestartHint.Text" xml:space="preserve"><value>The language change applies after the application restarts.</value></data>
-  <data name="AboutText.Text" xml:space="preserve"><value>LunaStore for Windows 10 Mobile. Applications, builds and downloads of LunaStore.</value></data>
-  <data name="LoginRequired" xml:space="preserve"><value>Enter username and password</value></data>
-  <data name="InstallButton.Content" xml:space="preserve"><value>Download</value></data>
-  <data name="ReviewsHeader.Text" xml:space="preserve"><value>Reviews</value></data>
-  <data name="NoReviewsText.Text" xml:space="preserve"><value>No reviews yet</value></data>
-  <data name="FreeText" xml:space="preserve"><value>Free</value></data>
-  <data name="PlatformsText" xml:space="preserve"><value>Platforms</value></data>
-  <data name="IncompatibleText" xml:space="preserve"><value>Not available on this phone</value></data>
-  <data name="NoFilesText" xml:space="preserve"><value>Compatible with this phone, but there are no files</value></data>
-  <data name="DownloadingText" xml:space="preserve"><value>Downloading…</value></data>
-  <data name="SavedText" xml:space="preserve"><value>Saved file:</value></data>
-  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Pending downloads</value></data>
-  <data name="DownloadsActive.Text" xml:space="preserve"><value>Current downloads</value></data>
-  <data name="DownloadsRecent.Text" xml:space="preserve"><value>Recently downloaded</value></data>
-  <data name="DownloadsEmpty.Text" xml:space="preserve"><value>No downloads yet</value></data>
-  <data name="UpdatesTitle.Text" xml:space="preserve"><value>Available updates</value></data>
-  <data name="UpdatesEmpty.Text" xml:space="preserve"><value>No updates</value></data>
-  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Check for updates</value></data>
-  <data name="InstallFileButton.Content" xml:space="preserve"><value>Install from file</value></data>
-  <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Check for updates on launch</value></data>
-  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Background update check</value></data>
-  <data name="UpdateCheckNever" xml:space="preserve"><value>Never</value></data>
-  <data name="UpdateCheckHour" xml:space="preserve"><value>{0} hour</value></data>
-  <data name="UpdateCheckHours" xml:space="preserve"><value>{0} hours</value></data>
-  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Notification check interval</value></data>
-  <data name="NotificationCheckNever" xml:space="preserve"><value>Never</value></data>
-  <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} min</value></data>
-  <data name="NotificationReadAction" xml:space="preserve"><value>Read</value></data>
-  <data name="InstallUnsupportedFile" xml:space="preserve"><value>Install failed: this file type cannot be installed on this device.</value></data>
-  <data name="DevicePortalUrlLabel" xml:space="preserve"><value>Device Portal URL</value></data>
-  <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Device Portal password</value></data>
-  <data name="UpdateButton.Content" xml:space="preserve"><value>Update</value></data>
-  <data name="DevTab.Header" xml:space="preserve"><value>Development</value></data>
-  <data name="DevUnavailable.Text" xml:space="preserve"><value>This feature is not available at the moment when using the official LunaStore API.</value></data>
-  <data name="DebugLabel.Text" xml:space="preserve"><value>Debug</value></data>
-  <data name="DebugToggle.Header" xml:space="preserve"><value>Show debug information</value></data>
-  <data name="AllowIncompatibleToggle.Header" xml:space="preserve"><value>Allow downloading incompatible content</value></data>
-  <data name="AllowIncompatibleHint.Text" xml:space="preserve"><value>The file will be downloaded but will not be installed or launched automatically.</value></data>
-  <data name="StorageLabel.Text" xml:space="preserve"><value>Storage</value></data>
-  <data name="ClearCacheButton.Content" xml:space="preserve"><value>Clear cache</value></data>
-  <data name="StorageUsedText" xml:space="preserve"><value>Used</value></data>
-  <data name="CacheClearedText" xml:space="preserve"><value>Cache cleared</value></data>
-  <data name="DownloadAndInstallText" xml:space="preserve"><value>Download and install</value></data>
-  <data name="DownloadOnlyText" xml:space="preserve"><value>Download</value></data>
-  <data name="DeveloperBadge" xml:space="preserve"><value>Developer</value></data>
-  <data name="DeveloperStatusText" xml:space="preserve"><value>Developer</value></data>
-  <data name="PrivateBadgeText" xml:space="preserve"><value>Private</value></data>
-  <data name="ThemeLabel.Text" xml:space="preserve"><value>App theme</value></data>
-  <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
-  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
-  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
-  <data name="ProfileDisplayLabel.Text" xml:space="preserve"><value>Profile display</value></data>
-  <data name="ProfileDisplayDynamic" xml:space="preserve"><value>Dynamic show</value></data>
-  <data name="ProfileDisplayAvatarName" xml:space="preserve"><value>Avatar and name</value></data>
-  <data name="ProfileDisplayAvatarOnly" xml:space="preserve"><value>Avatar only</value></data>
-  <data name="ProfileDisplayNameOnly" xml:space="preserve"><value>Name only</value></data>
-  <data name="RestartButton.Content" xml:space="preserve"><value>Restart app</value></data>
-  <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Self-update (not configured)</value></data>
-  <data name="SelfUpdateHint.Text" xml:space="preserve"><value>When configured, LunaStore will appear in the updates list.</value></data>
-  <data name="AppTestLabel.Text" xml:space="preserve"><value>App Test</value></data>
-  <data name="TestDownloadNotificationButton.Content" xml:space="preserve"><value>Test download notification</value></data>
-  <data name="TestUpdateNotificationButton.Content" xml:space="preserve"><value>Test update notification</value></data>
-  <data name="TestErrorButton.Content" xml:space="preserve"><value>Test error</value></data>
-  <data name="AlreadyDownloadedText" xml:space="preserve"><value>Content already downloaded to your device</value></data>
-  <data name="InstallText" xml:space="preserve"><value>Install</value></data>
-  <data name="LaunchText" xml:space="preserve"><value>Launch</value></data>
-  <data name="UninstallText" xml:space="preserve"><value>Uninstall</value></data>
-  <data name="ShowInFolderButton.Content" xml:space="preserve"><value>Show in folder</value></data>
-  <data name="ClearContentButton.Content" xml:space="preserve"><value>Clear content</value></data>
-  <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Other content from developer</value></data>
-  <data name="ReportButton.Content" xml:space="preserve"><value>Report</value></data>
-  <data name="DeveloperSiteButton.Content" xml:space="preserve"><value>Developer official site</value></data>
-  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Save</value></data>
-  <data name="DoneText" xml:space="preserve"><value>Done</value></data>
-  <data name="OriginalAuthorText" xml:space="preserve"><value>Original author</value></data>
-  <data name="SystemRequirementsHeader.Text" xml:space="preserve"><value>System requirements</value></data>
-  <data name="SupportedPlatformsText" xml:space="preserve"><value>Supported platforms</value></data>
-  <data name="ScreenshotsHeader.Text" xml:space="preserve"><value>Screenshots</value></data>
-  <data name="MoreInfoHeader.Text" xml:space="preserve"><value>Additional information</value></data>
-  <data name="ExpandText" xml:space="preserve"><value>More</value></data>
-  <data name="CollapseText" xml:space="preserve"><value>Less</value></data>
-  <data name="EmptyReview1" xml:space="preserve"><value>User is silent</value></data>
-  <data name="EmptyReview2" xml:space="preserve"><value>This review is empty</value></data>
-  <data name="EmptyReview3" xml:space="preserve"><value>I don't know how to write</value></data>
-  <data name="ReportSentText" xml:space="preserve"><value>Report is not available in this client yet</value></data>
-  <data name="NoDeveloperSiteText" xml:space="preserve"><value>No developer site</value></data>
-  <data name="AddedToCollectionText" xml:space="preserve"><value>Added to collection</value></data>
-  <data name="SignInToCollectText" xml:space="preserve"><value>Sign in to use collections</value></data>
-  <data name="WelcomePopupTitle" xml:space="preserve"><value>Welcome!</value></data>
-  <data name="RateUsTitle" xml:space="preserve"><value>Please rate us</value></data>
-  <data name="GotSomethingToSayButton" xml:space="preserve"><value>Got something to say?</value></data>
-  <data name="WelcomePopupText" xml:space="preserve"><value>Please rate our client on LunaStore</value></data>
-  <data name="RateButton" xml:space="preserve"><value>Rate</value></data>
-  <data name="NoThanksButton" xml:space="preserve"><value>No, thanks</value></data>
-  <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (self-update)</value></data>
-  <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Not configured</value></data>
-  <data name="NoScreenshotsText.Text" xml:space="preserve"><value>No screenshots here yet</value></data>
-  <data name="OpenLinkTitle" xml:space="preserve"><value>Open link?</value></data>
-  <data name="OpenLinkButton" xml:space="preserve"><value>Open</value></data>
-  <data name="CancelText" xml:space="preserve"><value>Cancel</value></data>
-  <data name="ChooseCollectionTitle" xml:space="preserve"><value>Choose collection</value></data>
-  <data name="CreateCollectionButton" xml:space="preserve"><value>Create collection</value></data>
-  <data name="CreateCollectionTitle" xml:space="preserve"><value>New collection</value></data>
-  <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Collection name</value></data>
-  <data name="HomeTab.Header" xml:space="preserve"><value>Home</value></data>
-  <data name="WelcomeTitle.Text" xml:space="preserve"><value>Welcome to LunaStore!</value></data>
-  <data name="WelcomeText.Text" xml:space="preserve"><value>A collection of apps and extensions for a comfortable experience.</value></data>
-  <data name="AppOfDayHeader.Text" xml:space="preserve"><value>App of the day</value></data>
-  <data name="EditorsChoiceHeader.Text" xml:space="preserve"><value>Editor's choice</value></data>
-  <data name="QuickCategoriesHeader.Text" xml:space="preserve"><value>Quick category selection</value></data>
-  <data name="ContactInfoHeader.Text" xml:space="preserve"><value>Contact information</value></data>
-  <data name="PublishedAppsHeader.Text" xml:space="preserve"><value>Published applications</value></data>
-  <data name="MyAppsHeader.Text" xml:space="preserve"><value>My apps</value></data>
-  <data name="WebsiteLabel" xml:space="preserve"><value>Website</value></data>
-  <data name="WriteReviewHeader.Text" xml:space="preserve"><value>Write a review</value></data>
-  <data name="ReviewInput.PlaceholderText" xml:space="preserve"><value>Your review (optional)</value></data>
-  <data name="SendReviewButton.Content" xml:space="preserve"><value>Send</value></data>
-  <data name="PublishedByText" xml:space="preserve"><value>Published by:</value></data>
-  <data name="OfficialPublisherBadge" xml:space="preserve"><value>Official publisher</value></data>
-  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Install / update method</value></data>
-  <data name="DebugButton.Content" xml:space="preserve"><value>Debug</value></data>
-  <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Cancel</value></data>
-  <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Remove from collection</value></data>
-  <data name="RemovedFromCollectionText" xml:space="preserve"><value>Removed from collection</value></data>
-  <data name="InstallMethodHint" xml:space="preserve"><value>&quot;Normal (recommended)&quot; installs through the app and can show missing package names. &quot;Normal, with reinstall allowed&quot; is useful when the package is already installed. &quot;Device Portal&quot; and &quot;Advanced&quot; are for special cases only.</value></data>
-  <data name="InstallMethod1" xml:space="preserve"><value>Rebuild with higher version (CI)</value></data>
-  <data name="InstallMethod2" xml:space="preserve"><value>Normal, with reinstall allowed</value></data>
-  <data name="InstallMethod2Desc" xml:space="preserve"><value>Downloads the package and installs it the normal way. Use this when the app is already installed and you need to reinstall it.</value></data>
-  <data name="InstallMethod3" xml:space="preserve"><value>Normal (recommended)</value></data>
-  <data name="InstallMethod3Desc" xml:space="preserve"><value>Downloads the package and installs it inside LunaStore. If a dependency is missing, the app shows which package is not installed.</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>Интерфейс тілі қолданбаны қайта іске қоспастан-ақ дереу ауысады.</value></data>
+  <data name="AboutText.Text" xml:space="preserve"><value>Windows 10 Mobile үшін LunaStore. LunaStore қолданбаларының каталогы, жинақтары мен жүктеулері.</value></data>
+  <data name="LoginRequired" xml:space="preserve"><value>Пайдаланушы аты мен парольді енгізіңіз</value></data>
+  <data name="InstallButton.Content" xml:space="preserve"><value>Жүктеу</value></data>
+  <data name="ReviewsHeader.Text" xml:space="preserve"><value>Пікірлер</value></data>
+  <data name="NoReviewsText.Text" xml:space="preserve"><value>Әзірге пікірлер жоқ</value></data>
+  <data name="FreeText" xml:space="preserve"><value>Тегін</value></data>
+  <data name="PlatformsText" xml:space="preserve"><value>Платформалар</value></data>
+  <data name="IncompatibleText" xml:space="preserve"><value>Бұл телефонда қолжетімсіз</value></data>
+  <data name="NoFilesText" xml:space="preserve"><value>Бұл телефонмен үйлесімді, бірақ файлдар жоқ</value></data>
+  <data name="DownloadingText" xml:space="preserve"><value>Жүктеуде…</value></data>
+  <data name="SavedText" xml:space="preserve"><value>Файл сақталды:</value></data>
+  <data name="DownloadsTitle.Text" xml:space="preserve"><value>Күтіліп тұрған жүктеулер</value></data>
+  <data name="DownloadsActive.Text" xml:space="preserve"><value>Ағымдағы жүктеулер</value></data>
+  <data name="DownloadsRecent.Text" xml:space="preserve"><value>Жақында жүктелгендер</value></data>
+  <data name="DownloadsEmpty.Text" xml:space="preserve"><value>Әзірге жүктеулер жоқ</value></data>
+  <data name="UpdatesTitle.Text" xml:space="preserve"><value>Қолжетімді жаңартулар</value></data>
+  <data name="UpdatesEmpty.Text" xml:space="preserve"><value>Жаңартулар жоқ</value></data>
+  <data name="CheckUpdatesButton.Content" xml:space="preserve"><value>Жаңартуларды тексеру</value></data>
+  <data name="InstallFileButton.Content" xml:space="preserve"><value>Файлдан орнату</value></data>
+  <data name="CheckUpdatesOnLaunchToggle.Header" xml:space="preserve"><value>Іске қосқанда жаңартуларды тексеру</value></data>
+  <data name="UpdateCheckIntervalLabel.Text" xml:space="preserve"><value>Фондық жаңартуларды тексеру</value></data>
+  <data name="UpdateCheckNever" xml:space="preserve"><value>Ешқашан</value></data>
+  <data name="UpdateCheckHour" xml:space="preserve"><value>{0} сағ</value></data>
+  <data name="UpdateCheckHours" xml:space="preserve"><value>{0} сағ</value></data>
+  <data name="UpdateButton.Content" xml:space="preserve"><value>Жаңарту</value></data>
+  <data name="DevTab.Header" xml:space="preserve"><value>Әзірлеу</value></data>
+  <data name="DevUnavailable.Text" xml:space="preserve"><value>Ресми LunaStore API-ін пайдаланғанда бұл мүмкіндік әзірге қолжетімсіз.</value></data>
+  <data name="DebugLabel.Text" xml:space="preserve"><value>Жөндеу</value></data>
+  <data name="DebugToggle.Header" xml:space="preserve"><value>Жөндеу ақпаратын көрсету</value></data>
+  <data name="AllowIncompatibleToggle.Header" xml:space="preserve"><value>Үйлесімсіз мазмұнды жүктеуге рұқсат беру</value></data>
+  <data name="AllowIncompatibleHint.Text" xml:space="preserve"><value>Файл жүктеледі, бірақ автоматты түрде орнатылмайды немесе іске қосылмайды.</value></data>
+  <data name="StorageLabel.Text" xml:space="preserve"><value>Сақтау орны</value></data>
+  <data name="ClearCacheButton.Content" xml:space="preserve"><value>Кэшті тазалау</value></data>
+  <data name="StorageUsedText" xml:space="preserve"><value>Пайдаланылған</value></data>
+  <data name="CacheClearedText" xml:space="preserve"><value>Кэш тазартылды</value></data>
+  <data name="DownloadAndInstallText" xml:space="preserve"><value>Жүктеп орнату</value></data>
+  <data name="DownloadOnlyText" xml:space="preserve"><value>Жүктеу</value></data>
+  <data name="DeveloperBadge" xml:space="preserve"><value>Әзірлеуші</value></data>
+  <data name="ThemeLabel.Text" xml:space="preserve"><value>Қолданба тақырыбы</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Жүйелік</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Қараңғы</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Ашық</value></data>
+  <data name="ProfileDisplayLabel.Text" xml:space="preserve"><value>Профильді көрсету</value></data>
+  <data name="ProfileDisplayDynamic" xml:space="preserve"><value>Динамикалық</value></data>
+  <data name="ProfileDisplayAvatarName" xml:space="preserve"><value>Аватар мен аты</value></data>
+  <data name="ProfileDisplayAvatarOnly" xml:space="preserve"><value>Тек аватар</value></data>
+  <data name="ProfileDisplayNameOnly" xml:space="preserve"><value>Тек аты</value></data>
+  <data name="RestartButton.Content" xml:space="preserve"><value>Қолданбаны қайта іске қосу</value></data>
+  <data name="SelfUpdateToggle.Header" xml:space="preserve"><value>Өзін-өзі жаңарту (бапталмаған)</value></data>
+  <data name="SelfUpdateHint.Text" xml:space="preserve"><value>Бапталған соң LunaStore жаңартулар тізімінде пайда болады.</value></data>
+  <data name="AppTestLabel.Text" xml:space="preserve"><value>Қолданба сынағы</value></data>
+  <data name="TestDownloadNotificationButton.Content" xml:space="preserve"><value>Жүктеу хабарландыруының сынағы</value></data>
+  <data name="TestUpdateNotificationButton.Content" xml:space="preserve"><value>Жаңарту хабарландыруының сынағы</value></data>
+  <data name="TestErrorButton.Content" xml:space="preserve"><value>Қате сынағы</value></data>
+  <data name="AlreadyDownloadedText" xml:space="preserve"><value>Мазмұн сіздің құрылғыңызға жүктелген</value></data>
+  <data name="InstallText" xml:space="preserve"><value>Орнату</value></data>
+  <data name="LaunchText" xml:space="preserve"><value>Іске қосу</value></data>
+  <data name="UninstallText" xml:space="preserve"><value>Жою</value></data>
+  <data name="ShowInFolderButton.Content" xml:space="preserve"><value>Зерттеушіде көрсету</value></data>
+  <data name="ClearContentButton.Content" xml:space="preserve"><value>Мазмұнды тазалау</value></data>
+  <data name="OtherDeveloperContentButton.Content" xml:space="preserve"><value>Әзірлеушінің басқа мазмұны</value></data>
+  <data name="ReportButton.Content" xml:space="preserve"><value>Шағым</value></data>
+  <data name="DeveloperSiteButton.Content" xml:space="preserve"><value>Әзірлеушінің ресми сайты</value></data>
+  <data name="AddToCollectionButton.Content" xml:space="preserve"><value>Сақтау</value></data>
+  <data name="DoneText" xml:space="preserve"><value>Дайын</value></data>
+  <data name="OriginalAuthorText" xml:space="preserve"><value>Түпнұсқа авторы</value></data>
+  <data name="SystemRequirementsHeader.Text" xml:space="preserve"><value>Жүйе талаптары</value></data>
+  <data name="SupportedPlatformsText" xml:space="preserve"><value>Қолдау көрсетілетін платформалар</value></data>
+  <data name="ScreenshotsHeader.Text" xml:space="preserve"><value>Экран суреттері</value></data>
+  <data name="MoreInfoHeader.Text" xml:space="preserve"><value>Қосымша ақпарат</value></data>
+  <data name="ExpandText" xml:space="preserve"><value>Кеңейту</value></data>
+  <data name="CollapseText" xml:space="preserve"><value>Жию</value></data>
+  <data name="EmptyReview1" xml:space="preserve"><value>Пайдаланушы үндемеді</value></data>
+  <data name="EmptyReview2" xml:space="preserve"><value>Бұл пікір бос</value></data>
+  <data name="EmptyReview3" xml:space="preserve"><value>Мен жазуды білмеймін</value></data>
+  <data name="ReportSentText" xml:space="preserve"><value>Шағым бұл клиентте әзірге қолжетімсіз</value></data>
+  <data name="NoDeveloperSiteText" xml:space="preserve"><value>Әзірлеушінің сайты көрсетілмеген</value></data>
+  <data name="AddedToCollectionText" xml:space="preserve"><value>Жинаққа қосылды</value></data>
+  <data name="SignInToCollectText" xml:space="preserve"><value>Жинақтарды пайдалану үшін кіріңіз</value></data>
+  <data name="WelcomePopupTitle" xml:space="preserve"><value>Қош келдіңіз!</value></data>
+  <data name="RateUsTitle" xml:space="preserve"><value>Бізді бағалауды сұраймыз</value></data>
+  <data name="GotSomethingToSayButton" xml:space="preserve"><value>Айтар пікір бар ма?</value></data>
+  <data name="WelcomePopupText" xml:space="preserve"><value>Біздің клиентті LunaStore-да бағалауды сұраймыз</value></data>
+  <data name="RateButton" xml:space="preserve"><value>Бағалау</value></data>
+  <data name="NoThanksButton" xml:space="preserve"><value>Жоқ, рақмет</value></data>
+  <data name="SelfUpdateItemTitle" xml:space="preserve"><value>LunaStore (өзін-өзі жаңарту)</value></data>
+  <data name="SelfUpdateNotConfigured" xml:space="preserve"><value>Бапталмаған</value></data>
+  <data name="NoScreenshotsText.Text" xml:space="preserve"><value>Бұл жерде әзірге экран суреттері жоқ</value></data>
+  <data name="OpenLinkTitle" xml:space="preserve"><value>Сілтеме ашылсын ба?</value></data>
+  <data name="OpenLinkButton" xml:space="preserve"><value>Ашу</value></data>
+  <data name="CancelText" xml:space="preserve"><value>Болдырмау</value></data>
+  <data name="ChooseCollectionTitle" xml:space="preserve"><value>Жинақты таңдаңыз</value></data>
+  <data name="CreateCollectionButton" xml:space="preserve"><value>Жинақ жасау</value></data>
+  <data name="CreateCollectionTitle" xml:space="preserve"><value>Жаңа жинақ</value></data>
+  <data name="CollectionNamePlaceholder" xml:space="preserve"><value>Жинақ атауы</value></data>
+  <data name="HomeTab.Header" xml:space="preserve"><value>Басты бет</value></data>
+  <data name="WelcomeTitle.Text" xml:space="preserve"><value>LunaStore-ға қош келдіңіз!</value></data>
+  <data name="WelcomeText.Text" xml:space="preserve"><value>Бұл ОЖ-мен ыңғайлы жұмыс істеуге арналған қолданбалар мен кеңейтімдер жинағы.</value></data>
+  <data name="AppOfDayHeader.Text" xml:space="preserve"><value>Күн қолданбасы</value></data>
+  <data name="EditorsChoiceHeader.Text" xml:space="preserve"><value>Редакцияның таңдауы</value></data>
+  <data name="QuickCategoriesHeader.Text" xml:space="preserve"><value>Санатты жылдам таңдау</value></data>
+  <data name="ContactInfoHeader.Text" xml:space="preserve"><value>Байланыс ақпараты</value></data>
+  <data name="PublishedAppsHeader.Text" xml:space="preserve"><value>Жарияланған қолданбалар</value></data>
+  <data name="WebsiteLabel" xml:space="preserve"><value>Веб-сайт</value></data>
+  <data name="WriteReviewHeader.Text" xml:space="preserve"><value>Пікір жазу</value></data>
+  <data name="ReviewInput.PlaceholderText" xml:space="preserve"><value>Сіздің пікіріңіз (міндетті емес)</value></data>
+  <data name="SendReviewButton.Content" xml:space="preserve"><value>Жіберу</value></data>
+  <data name="PublishedByText" xml:space="preserve"><value>Жариялаушы:</value></data>
+  <data name="OfficialPublisherBadge" xml:space="preserve"><value>Ресми жариялаушы</value></data>
+  <data name="ForceUpdateMethodLabel.Text" xml:space="preserve"><value>Орнату / жаңарту әдісі</value></data>
+  <data name="DebugButton.Content" xml:space="preserve"><value>Жөндеу</value></data>
+  <data name="CancelDownloadsButton.Content" xml:space="preserve"><value>Болдырмау</value></data>
+  <data name="RemoveFromCollectionButton.Content" xml:space="preserve"><value>Жинақтан жою</value></data>
+  <data name="RemovedFromCollectionText" xml:space="preserve"><value>Жинақтан жойылды</value></data>
+  <data name="InstallMethodHint" xml:space="preserve"><value>«Қарапайым (ұсынылады)» пакетті қолданба арқылы орнатады және қандай пакет жетіспейтінін көрсетеді. «Қарапайым, қайта орнатуға рұқсатпен» пакет бұрын орнатылған болса пайдалы. «Device Portal» және «Кеңейтілген» тек ерекше жағдайларда керек.</value></data>
+  <data name="InstallMethod1" xml:space="preserve"><value>Жоғарырақ нұсқамен қайта құрастыру (CI)</value></data>
+  <data name="InstallMethod2" xml:space="preserve"><value>Қарапайым, қайта орнатуға рұқсатпен</value></data>
+  <data name="InstallMethod3" xml:space="preserve"><value>Қарапайым (ұсынылады)</value></data>
   <data name="InstallMethod4" xml:space="preserve"><value>Device Portal</value></data>
-  <data name="InstallMethod4Desc" xml:space="preserve"><value>Sends the downloaded package to Device Portal for installation. Requires Device Portal to be enabled and its URL/password.</value></data>
-  <data name="InstallMethod5" xml:space="preserve"><value>Repack/sign with higher version</value></data>
-  <data name="InstallMethod6" xml:space="preserve"><value>Advanced</value></data>
-  <data name="InstallMethod6Desc" xml:space="preserve"><value>Opens the package with the system installer. Use this only if the normal methods do not work.</value></data>
-  <data name="InstallMethodAsk" xml:space="preserve"><value>Ask every time</value></data>
-  <data name="InstallMethodaskDesc" xml:space="preserve"><value>Shows a method choice before each install.</value></data>
-  <data name="SelfUpdateReady" xml:space="preserve"><value>Update ready to install</value></data>
-  <data name="SelfUpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
-  <data name="SelfUpdateInstalling" xml:space="preserve"><value>Installing update...</value></data>
-  <data name="SelfUpdateInstalled" xml:space="preserve"><value>Update installed. Restart the app.</value></data>
-  <data name="SelfUpdateNoAsset" xml:space="preserve"><value>No update package found for this device.</value></data>
-  <data name="EditProfileButton.Content" xml:space="preserve"><value>Edit profile</value></data>
-  <data name="EditProfileTitle" xml:space="preserve"><value>Edit profile</value></data>
-  <data name="ProfileSavedText" xml:space="preserve"><value>Profile saved</value></data>
-  <data name="ProfileUsernameLabel" xml:space="preserve"><value>Username</value></data>
-  <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Description</value></data>
-  <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Website</value></data>
-  <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Device Portal pairing code</value></data>
-  <data name="NoContentForDownloadText" xml:space="preserve"><value>No content for download available</value></data>
-  <data name="TileUpdatesAvailable" xml:space="preserve"><value>Updates available for your apps =1</value></data>
-  <data name="PendingText" xml:space="preserve"><value>Pending...</value></data>
-  <data name="InstallingText" xml:space="preserve"><value>Installing...</value></data>
-  <data name="AllSetTitle.Text" xml:space="preserve"><value>You're all set.</value></data>
-  <data name="AllSetSubtitle.Text" xml:space="preserve"><value>All your apps are up to date.</value></data>
-  <data name="UpdateAllButton.Content" xml:space="preserve"><value>Update all</value></data>
-  <data name="CancelAllButton.Content" xml:space="preserve"><value>Cancel all</value></data>
-  <data name="AppsCountText" xml:space="preserve"><value>Apps</value></data>
-  <data name="VersionSelectTitle" xml:space="preserve"><value>Select version</value></data>
-  <data name="VersionChangelogLabel" xml:space="preserve"><value>Changelog</value></data>
-  <data name="InstallErrorHint" xml:space="preserve"><value>If install fails, install LunaStore.cer, check dependencies, and make sure the package matches your device.</value></data>
-  <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Install method</value></data>
-  <data name="InstallMethodLaunch" xml:space="preserve"><value>Run installer file</value></data>
-  <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Download only</value></data>
-  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
-  <data name="HealthTitle.Text" xml:space="preserve"><value>Diagnostics</value></data>
-  <data name="HealthRetryButton.Content" xml:space="preserve"><value>Retry</value></data>
-  <data name="HealthCheckingText" xml:space="preserve"><value>Checking connection...</value></data>
-  <data name="HealthErrorText" xml:space="preserve"><value>Could not connect to LunaStore. Check your internet connection and try again.</value></data>
-  <data name="HealthOkText" xml:space="preserve"><value>Connection is OK</value></data>
-  <data name="LoadingText" xml:space="preserve"><value>Loading...</value></data>
-  <data name="PlatformAll" xml:space="preserve"><value>All platforms</value></data>
-  <data name="HealthExitButton.Content" xml:space="preserve"><value>Exit</value></data>
-  <data name="TimeFormatLabel.Text" xml:space="preserve"><value>Time format</value></data>
-  <data name="TimeFormatSystem" xml:space="preserve"><value>System</value></data>
-  <data name="TimeFormat24" xml:space="preserve"><value>24-hour</value></data>
-  <data name="TimeFormat12" xml:space="preserve"><value>12-hour</value></data>
-  <data name="ServerLabel.Text" xml:space="preserve"><value>Server</value></data>
-  <data name="ConnectionCheckLabel.Text" xml:space="preserve"><value>Connection</value></data>
-  <data name="SelfUpdateCheckLabel.Text" xml:space="preserve"><value>Self-update</value></data>
-  <data name="SelfUpdateCheckButton.Content" xml:space="preserve"><value>Check update</value></data>
-  <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Current version: {0}</value></data>
-  <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Latest version: {0}</value></data>
-  <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Latest version: not available</value></data>
-  <data name="InstallAccessDenied" xml:space="preserve"><value>Install failed: access denied. Allow app installation on this device or choose another install method.</value></data>
-  <data name="InstallWrongArchitecture" xml:space="preserve"><value>Install failed: this package targets a different processor architecture (ARM/x86) and cannot be installed on this device.</value></data>
-  <data name="X86WarningTitle" xml:space="preserve"><value>x86 client</value></data>
-  <data name="X86WarningText" xml:space="preserve"><value>Most LunaStore apps are built for ARM and may not install on an x86 device.</value></data>
-  <data name="DocumentationButton.Content" xml:space="preserve"><value>LunaStore Documentation</value></data>
-  <data name="DocsTitle.Text" xml:space="preserve"><value>LunaStore Documentation</value></data>
-  <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 Documentation</value></data>
-  <data name="AutoClearCacheToggle.Header" xml:space="preserve"><value>Auto-clear cache</value></data>
-  <data name="SettingsGroupAppearance.Text" xml:space="preserve"><value>Appearance and language</value></data>
-  <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Platform and downloads</value></data>
-  <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Connection</value></data>
-  <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Storage</value></data>
-  <data name="MaxDownloadsLabel.Text" xml:space="preserve"><value>Concurrent downloads</value></data>
-  <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Updates and notifications</value></data>
-  <data name="ServerResetButton.Content" xml:space="preserve"><value>Default</value></data>
-  <data name="ServerInvalidText" xml:space="preserve"><value>Invalid server address</value></data>
-
-
-  <data name="SelfAppPageText" xml:space="preserve"><value>You're viewing the page for the client you're using
-The latest client version is installed</value></data>
-  <data name="SelfAppUpdateText" xml:space="preserve"><value>Update client</value></data>
-  <data name="InstallCompleted" xml:space="preserve"><value>Installation completed</value></data>
-  <data name="UpdateCompleted" xml:space="preserve"><value>Update completed</value></data>
-  <data name="NotificationsUnavailableText" xml:space="preserve"><value>Хабарландырулар уақытша қолжетімсіз. Кейінірек қайталап көріңіз.</value></data>
+  <data name="InstallMethod5" xml:space="preserve"><value>Жаңа нұсқамен қайта орау/қолтаңбалау</value></data>
+  <data name="InstallMethod6" xml:space="preserve"><value>Кеңейтілген</value></data>
+  <data name="SelfUpdateReady" xml:space="preserve"><value>Жаңарту орнатуға дайын</value></data>
+  <data name="SelfUpdateDownloading" xml:space="preserve"><value>Жаңарту жүктелуде...</value></data>
+  <data name="SelfUpdateInstalling" xml:space="preserve"><value>Жаңарту орнатылуда...</value></data>
+  <data name="SelfUpdateInstalled" xml:space="preserve"><value>Жаңарту орнатылды. Қолданбаны қайта іске қосыңыз.</value></data>
+  <data name="SelfUpdateNoAsset" xml:space="preserve"><value>Бұл құрылғыға арналған жаңарту пакеті табылмады.</value></data>
+  <data name="EditProfileButton.Content" xml:space="preserve"><value>Профильді өңдеу</value></data>
+  <data name="EditProfileTitle" xml:space="preserve"><value>Профильді өңдеу</value></data>
+  <data name="ProfileSavedText" xml:space="preserve"><value>Профиль сақталды</value></data>
+  <data name="ProfileUsernameLabel" xml:space="preserve"><value>Пайдаланушы аты</value></data>
+  <data name="ProfileDescriptionLabel" xml:space="preserve"><value>Сипаттама</value></data>
+  <data name="ProfileWebsiteLabel" xml:space="preserve"><value>Веб-сайт</value></data>
+  <data name="DevicePortalCodePlaceholder" xml:space="preserve"><value>Device Portal қосылу коды</value></data>
+  <data name="NoContentForDownloadText" xml:space="preserve"><value>Жүктеуге арналған файлдар жоқ</value></data>
+  <data name="TileUpdatesAvailable" xml:space="preserve"><value>Қолданбаларыңыз үшін жаңартулар бар</value></data>
+  <data name="PendingText" xml:space="preserve"><value>Кезектеде...</value></data>
+  <data name="InstallingText" xml:space="preserve"><value>Орнатылуда...</value></data>
+  <data name="AllSetTitle.Text" xml:space="preserve"><value>Бәрі дайын.</value></data>
+  <data name="AllSetSubtitle.Text" xml:space="preserve"><value>Барлық қолданбалар жаңартылған.</value></data>
+  <data name="UpdateAllButton.Content" xml:space="preserve"><value>Барлығын жаңарту</value></data>
+  <data name="CancelAllButton.Content" xml:space="preserve"><value>Барлығын болдырмау</value></data>
+  <data name="AppsCountText" xml:space="preserve"><value>Қолданбалар</value></data>
+  <data name="VersionSelectTitle" xml:space="preserve"><value>Нұсқаны таңдаңыз</value></data>
+  <data name="VersionChangelogLabel" xml:space="preserve"><value>Ескертпе</value></data>
+  <data name="InstallErrorHint" xml:space="preserve"><value>Орнату сәтсіз болса, LunaStore.cer файлын орнатып, тәуелділіктерді тексеріңіз және пакет сіздің құрылғыңызға сәйкес келетініне көз жеткізіңіз.</value></data>
+  <data name="InstallMethodLabel.Text" xml:space="preserve"><value>Орнату әдісі</value></data>
+  <data name="InstallMethodLaunch" xml:space="preserve"><value>Орнату файлын іске қосу</value></data>
+  <data name="InstallMethodDownloadOnly" xml:space="preserve"><value>Тек жүктеу</value></data>
+  <data name="InstallMethod2Desc" xml:space="preserve"><value>Пакетті жүктеп, оны әдеттегідей орнатады. Қолданба бұрын орнатылған және оны қайта орнату керек болғанда пайдалы.</value></data>
+  <data name="InstallMethod3Desc" xml:space="preserve"><value>Пакетті жүктеп, оны LunaStore ішінде орнатады. Тәуелділік жетіспесе, қолданба қай пакет орнатылмағанын көрсетеді.</value></data>
+  <data name="InstallMethod4Desc" xml:space="preserve"><value>Жүктелген пакетті Device Portal арқылы орнатуға жібереді. Device Portal қосулы және оның адресі мен паролі белгілі болуы керек.</value></data>
+  <data name="InstallMethod6Desc" xml:space="preserve"><value>Пакетті жүйелік орнатушымен ашады. Қарапайым әдістер жұмыс істемесе қолданыңыз.</value></data>
+  <data name="InstallMethodAsk" xml:space="preserve"><value>Әр жолы сұрау</value></data>
+  <data name="InstallMethodaskDesc" xml:space="preserve"><value>Әр орнату алдында әдісті таңдауды көрсетеді.</value></data>
+  <data name="DeveloperStatusText" xml:space="preserve"><value>Әзірлеуші</value></data>
+  <data name="PrivateBadgeText" xml:space="preserve"><value>Жеке</value></data>
+  <data name="MyAppsHeader.Text" xml:space="preserve"><value>Менің қолданбаларым</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Параметрлер</value></data>
+  <data name="HealthTitle.Text" xml:space="preserve"><value>Диагностика</value></data>
+  <data name="HealthRetryButton.Content" xml:space="preserve"><value>Қайталау</value></data>
+  <data name="HealthCheckingText" xml:space="preserve"><value>Байланыс тексерілуде...</value></data>
+  <data name="HealthErrorText" xml:space="preserve"><value>LunaStore-ға қосылу мүмкін болмады. Интернет байланысын тексеріп, қайта көріңіз.</value></data>
+  <data name="HealthOkText" xml:space="preserve"><value>Байланыс жақсы</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Жүктелуде...</value></data>
+  <data name="PlatformAll" xml:space="preserve"><value>Барлық платформалар</value></data>
+  <data name="HealthExitButton.Content" xml:space="preserve"><value>Шығу</value></data>
+  <data name="TimeFormatLabel.Text" xml:space="preserve"><value>Уақыт форматы</value></data>
+  <data name="TimeFormatSystem" xml:space="preserve"><value>Жүйелік</value></data>
+  <data name="TimeFormat24" xml:space="preserve"><value>24 сағаттық</value></data>
+  <data name="TimeFormat12" xml:space="preserve"><value>12 сағаттық</value></data>
+  <data name="ServerLabel.Text" xml:space="preserve"><value>Сервер</value></data>
+  <data name="ConnectionCheckLabel.Text" xml:space="preserve"><value>Байланыс</value></data>
+  <data name="SelfUpdateCheckLabel.Text" xml:space="preserve"><value>Өзін-өзі жаңарту</value></data>
+  <data name="SelfUpdateCheckButton.Content" xml:space="preserve"><value>Жаңартуды тексеру</value></data>
+  <data name="SelfUpdateCurrentVersionText" xml:space="preserve"><value>Ағымдағы нұсқа: {0}</value></data>
+  <data name="SelfUpdateLatestVersionText" xml:space="preserve"><value>Соңғы нұсқа: {0}</value></data>
+  <data name="SelfUpdateLatestUnknownText" xml:space="preserve"><value>Соңғы нұсқа: қолжетімсіз</value></data>
+  <data name="InstallAccessDenied" xml:space="preserve"><value>Орнату сәтсіз аяқталды: рұқсат жоқ. Құрылғыда қолданбаларды орнатуға рұқсат беріңіз немесе басқа орнату әдісін таңдаңыз.</value></data>
+  <data name="InstallWrongArchitecture" xml:space="preserve"><value>Орнату сәтсіз аяқталды: пакет басқа процессор архитектурасына (ARM/x86) арналған және осы құрылғыға орнатылмайды.</value></data>
+  <data name="X86WarningTitle" xml:space="preserve"><value>x86 клиенті</value></data>
+  <data name="X86WarningText" xml:space="preserve"><value>LunaStore қолданбаларының көпшілігі ARM үшін жасалған және x86 процессоры бар құрылғыда орнатылмауы мүмкін.</value></data>
+  <data name="NotificationCheckIntervalLabel.Text" xml:space="preserve"><value>Хабарландыруларды тексеру аралығы</value></data>
+  <data name="NotificationCheckNever" xml:space="preserve"><value>Ешқашан</value></data>
+  <data name="NotificationCheckMinutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="NotificationReadAction" xml:space="preserve"><value>Оқылды</value></data>
+  <data name="InstallUnsupportedFile" xml:space="preserve"><value>Орнату сәтсіз аяқталды: осы файл түрін осы құрылғыға орнату мүмкін емес.</value></data>
+  <data name="DevicePortalUrlLabel" xml:space="preserve"><value>Device Portal URL</value></data>
+  <data name="DevicePortalPasswordPlaceholder" xml:space="preserve"><value>Device Portal паролі</value></data>
+  <data name="DocumentationButton.Content" xml:space="preserve"><value>LunaStore құжаттамасы</value></data>
+  <data name="DocsTitle.Text" xml:space="preserve"><value>LunaStore құжаттамасы</value></data>
+  <data name="ApiDocsButton.Content" xml:space="preserve"><value>API v3 құжаттамасы</value></data>
+  <data name="AutoClearCacheToggle.Header" xml:space="preserve"><value>Кэшті авто-тазалау</value></data>
+  <data name="SettingsGroupAppearance.Text" xml:space="preserve"><value>Сыртқы түрі және тіл</value></data>
+  <data name="SettingsGroupPlatform.Text" xml:space="preserve"><value>Платформа және жүктеулер</value></data>
+  <data name="SettingsGroupConnection.Text" xml:space="preserve"><value>Байланыс</value></data>
+  <data name="SettingsGroupStorage.Text" xml:space="preserve"><value>Сақтау орны</value></data>
+  <data name="MaxDownloadsLabel.Text" xml:space="preserve"><value>Бір мезгілдегі жүктеулер</value></data>
+  <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Жаңартулар және хабарландырулар</value></data>
+  <data name="ServerResetButton.Content" xml:space="preserve"><value>Әдепкі бойынша</value></data>
+  <data name="ServerInvalidText" xml:space="preserve"><value>Сервер адресі дұрыс емес</value></data>
+  <data name="SelfAppPageText" xml:space="preserve"><value>Сіз пайдаланып жатқан клиенттің бетін көріп тұрсыз
+Клиенттің соңғы нұсқасы орнатылған</value></data>
+  <data name="SelfAppUpdateText" xml:space="preserve"><value>Клиентті жаңарту</value></data>
+  <data name="InstallCompleted" xml:space="preserve"><value>Орнату аяқталды</value></data>
+  <data name="UpdateCompleted" xml:space="preserve"><value>Жаңарту аяқталды</value></data>
+  <data name="NotificationsUnavailableText" xml:space="preserve"><value>Хабарландырулар уақытша қолжетімсіз. Кейінірек көріңіз.</value></data>
   <data name="ReviewRejectedText" xml:space="preserve"><value>Пікір модерациядан өтпеді. Алдыңғы пікір сақталды.</value></data>
   <data name="ReviewsDisabledText.Text" xml:space="preserve"><value>Бұл қолданба үшін пікірлер өшірілген.</value></data>
-  <data name="SearchUnavailableText" xml:space="preserve"><value>Іздеу уақытша қолжетімсіз. Кейінірек қайталап көріңіз.</value></data>
-  <data name="RateLimitText" xml:space="preserve"><value>Тым көп сұрау жіберілді. Кейінірек қайталап көріңіз.</value></data>
-  <data name="RateLimitRetryText" xml:space="preserve"><value>Қайталау уақыты</value></data>
+  <data name="SearchUnavailableText" xml:space="preserve"><value>Іздеу уақытша қолжетімсіз. Кейінірек көріңіз.</value></data>
+  <data name="RateLimitText" xml:space="preserve"><value>Сұраулар тым көп. Кейінірек қайталаңыз.</value></data>
+  <data name="RateLimitRetryText" xml:space="preserve"><value>Қайталауға дейін</value></data>
   <data name="CatalogFreeOnlyCheck.Content" xml:space="preserve"><value>Тек тегін</value></data>
-  <data name="CatalogMoreButton.Content" xml:space="preserve"><value>Тағы көрсету</value></data>
-  <data name="SearchMoreButton.Content" xml:space="preserve"><value>Тағы көрсету</value></data>
-  <data name="LoadMoreReviewsButton.Content" xml:space="preserve"><value>Тағы көрсету</value></data>
+  <data name="CatalogMoreButton.Content" xml:space="preserve"><value>Көбірек көрсету</value></data>
+  <data name="SearchMoreButton.Content" xml:space="preserve"><value>Көбірек көрсету</value></data>
+  <data name="LoadMoreReviewsButton.Content" xml:space="preserve"><value>Көбірек көрсету</value></data>
   <data name="NotificationsEmptyText" xml:space="preserve"><value>Хабарландырулар жоқ</value></data>
   <data name="UnreadLabel" xml:space="preserve"><value>Оқылмаған</value></data>
   <data name="PageLabel" xml:space="preserve"><value>Бет</value></data>
   <data name="CollectionButtonText" xml:space="preserve"><value>Жинаққа</value></data>
   <data name="LikeButtonText" xml:space="preserve"><value>Ұнайды</value></data>
   <data name="LikedButtonText" xml:space="preserve"><value>Ұнады</value></data>
-  <data name="SystemCollectionMissingText" xml:space="preserve"><value>Жүйелік «Ұнаған» жинағы серверде әзірге табылмады.</value></data>
+  <data name="SystemCollectionMissingText" xml:space="preserve"><value>Жүйелік «Ұнаған» жинағы әзірге серверден табылмады.</value></data>
   <data name="DemoBadgeText" xml:space="preserve"><value>Демо</value></data>
-  <data name="ParentAppButtonText" xml:space="preserve"><value>Негізгі қолданба</value></data>
+  <data name="ParentAppButtonText" xml:space="preserve"><value>Бастапқы қолданба</value></data>
   <data name="AddonsHeader.Text" xml:space="preserve"><value>Қосымшалар</value></data>
   <data name="DependenciesLabel" xml:space="preserve"><value>Тәуелділіктер</value></data>
   <data name="DependencyNoDownloadText" xml:space="preserve"><value>жүктеу файлы жоқ</value></data>
-  <data name="DistributionLanguageLabel" xml:space="preserve"><value>Жинақ тілі</value></data>
+  <data name="DistributionLanguageLabel" xml:space="preserve"><value>Пакет тілі</value></data>
   <data name="DefaultDistributionLabel" xml:space="preserve"><value>әдепкі</value></data>
-  <data name="DependenciesPromptText" xml:space="preserve"><value>Бұл жинақ үшін міндетті тәуелділіктер көрсетілген. Оларды қолданбадан бұрын орнатайық па?</value></data>
-  <data name="InstallWithDependenciesButton" xml:space="preserve"><value>Тәуелділіктерімен</value></data>
-  <data name="InstallWithoutDependenciesButton" xml:space="preserve"><value>Тәуелділіктерінсіз</value></data>
+  <data name="DependenciesPromptText" xml:space="preserve"><value>Бұл пакетте міндетті тәуелділіктер көрсетілген. Оларды қолданбадан бұрын орнату керек пе?</value></data>
+  <data name="InstallWithDependenciesButton" xml:space="preserve"><value>Тәуелділіктермен</value></data>
+  <data name="InstallWithoutDependenciesButton" xml:space="preserve"><value>Тәуелділіктерсыз</value></data>
   <data name="DependencyDownloadingText" xml:space="preserve"><value>Тәуелділік жүктелуде:</value></data>
-  <data name="DeleteReviewButton.Content" xml:space="preserve"><value>Пікірімді жою</value></data>
-  <data name="DeleteReviewConfirmText" xml:space="preserve"><value>Бұл қолданбаға жазған пікіріңізді жояйық па?</value></data>
+  <data name="DeleteReviewButton.Content" xml:space="preserve"><value>Менің пікірімді жою</value></data>
+  <data name="DeleteReviewConfirmText" xml:space="preserve"><value>Осы қолданбаға арналған пікіріңізді жою керек пе?</value></data>
   <data name="ReviewDeletedText" xml:space="preserve"><value>Пікір жойылды.</value></data>
-  <data name="NoOwnReviewText" xml:space="preserve"><value>Бұл қолданбаға пікір қалдырмағансыз.</value></data>
+  <data name="NoOwnReviewText" xml:space="preserve"><value>Сізде осы қолданбаға пікір жоқ.</value></data>
   <data name="ReviewSavedText" xml:space="preserve"><value>Пікір сақталды.</value></data>
-  <data name="ReviewPendingText" xml:space="preserve"><value>Пікір модерацияға жіберілді және тексеруден кейін тізімде шығады.</value></data>
+  <data name="ReviewPendingText" xml:space="preserve"><value>Пікір модерацияға жіберілді және тексеруден кейін тізімде пайда болады.</value></data>
   <data name="ReviewPendingBadgeText" xml:space="preserve"><value>Модерацияда</value></data>
-  <data name="DeveloperReplyLabel" xml:space="preserve"><value>Әзірлеуші жауабы</value></data>
+  <data name="DeveloperReplyLabel" xml:space="preserve"><value>Әзірлеушінің жауабы</value></data>
   <data name="ReviewSortNewest" xml:space="preserve"><value>Алдымен жаңалары</value></data>
   <data name="ReviewSortOldest" xml:space="preserve"><value>Алдымен ескілері</value></data>
-  <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Алдымен жоғары баға</value></data>
-  <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Алдымен төмен баға</value></data>
+  <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Алдымен жоғары бағалар</value></data>
+  <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Алдымен төмен бағалар</value></data>
   <data name="ReviewFilterAllRatings" xml:space="preserve"><value>Барлық бағалар</value></data>
+  <data name="OkButtonText" xml:space="preserve"><value>Жарайды</value></data>
+  <data name="GuestText" xml:space="preserve"><value>Қонақ</value></data>
+  <data name="ChooseLanguageTitle" xml:space="preserve"><value>Интерфейс тілін таңдаңыз</value></data>
+  <data name="HeaderSearchBox.PlaceholderText" xml:space="preserve"><value>Қолданбаларды іздеу</value></data>
+  <data name="SearchPreviewMore.Content" xml:space="preserve"><value>Көбірек көрсету</value></data>
+  <data name="SearchResultsTitle" xml:space="preserve"><value>Іздеу нәтижелері</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Windows 10 Mobile үшін LunaStore. LunaStore қолданбаларының каталогы, жинақтары мен жүктеулері.</value></data>
+  <data name="SizeUnitB" xml:space="preserve"><value>Б</value></data>
+  <data name="SizeUnitKb" xml:space="preserve"><value>КБ</value></data>
+  <data name="SizeUnitMb" xml:space="preserve"><value>МБ</value></data>
+  <data name="DownloadProgressOfFormat" xml:space="preserve"><value>{1} ішінен {0}%</value></data>
+  <data name="InstallMissingDependenciesFormat" xml:space="preserve"><value>Орнату қатесі: жүйеде келесі компоненттер орнатылмаған: {0}.</value></data>
+  <data name="InstallFailedText" xml:space="preserve"><value>Орнату сәтсіз аяқталды.</value></data>
+  <data name="SecondsShort" xml:space="preserve"><value>сек</value></data>
+  <data name="LanguageAllText" xml:space="preserve"><value>Барлық тілдер</value></data>
+  <data name="MyCollectionsHeader.Text" xml:space="preserve"><value>Менің жинақтарым</value></data>
+  <data name="TileDownloading" xml:space="preserve"><value>Қолданбаларды жүктеу</value></data>
+  <data name="TileMoreWaitingFormat" xml:space="preserve"><value>Кезекте тағы: {0}</value></data>
+  <data name="TileDownloadActive" xml:space="preserve"><value>Жүктеу жүруде</value></data>
+  <data name="TileUpdatesFormat" xml:space="preserve"><value>Жаңартулар: {0}</value></data>
+  <data name="TileOpenApp" xml:space="preserve"><value>LunaStore ашыңыз</value></data>
+  <data name="TileCheckedFormat" xml:space="preserve"><value>Тексерілді: {0}</value></data>
+  <data name="TileUpToDate" xml:space="preserve"><value>Барлық қолданбалар жаңартылған</value></data>
+  <data name="HomeEndText.Text" xml:space="preserve"><value>Әзірге барлығы осы. Көбірек қолданбаларды көру үшін каталогты ашыңыз.</value></data>
+  <data name="OpenCatalogButton.Content" xml:space="preserve"><value>Каталогты ашу</value></data>
+  <data name="CatalogTitle.Text" xml:space="preserve"><value>Каталог</value></data>
+  <data name="FirstRunRestartText" xml:space="preserve"><value>Жаңарту орнатылды. Қолдану үшін қолданбаны қайта іске қосыңыз.</value></data>
+  <data name="MarkdownNoteLabel" xml:space="preserve"><value>Ескертпе</value></data>
+  <data name="MarkdownTipLabel" xml:space="preserve"><value>Кеңес</value></data>
+  <data name="MarkdownImportantLabel" xml:space="preserve"><value>Маңызды</value></data>
+  <data name="MarkdownWarningLabel" xml:space="preserve"><value>Ескерту</value></data>
+  <data name="MarkdownCautionLabel" xml:space="preserve"><value>Сақ болыңыз</value></data>
+  <data name="InstalledOnDeviceText" xml:space="preserve"><value>Құрылғыда орнатылған</value></data>
 </root>
-

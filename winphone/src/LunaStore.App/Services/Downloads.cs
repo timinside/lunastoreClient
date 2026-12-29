@@ -115,20 +115,14 @@ namespace LunaStore.App.Services
                 if (IsDownloading)
                 {
                     var percent = (int)(Progress * 100);
-                    if (TotalBytes > 0) return percent + "% of " + FormatSize(TotalBytes);
-                    return percent + "%";
+                    if (TotalBytes > 0) return string.Format(App.UiCulture, Strings.Get("DownloadProgressOfFormat"), percent, FormatSize(TotalBytes));
+                    return percent.ToString(App.UiCulture) + "%";
                 }
                 if (IsPending) return (TotalBytes > 0 ? FormatSize(TotalBytes) + " \u2022 " : string.Empty) + Strings.Get("PendingText");
                 return Status ?? string.Empty;
             }
         }
-        public static string FormatSize(long bytes)
-        {
-            if (bytes >= 1024 * 1024) return (bytes / 1024d / 1024d).ToString("0.#") + " MB";
-            if (bytes >= 1024) return (bytes / 1024d).ToString("0.#") + " KB";
-            if (bytes > 0) return bytes + " Б";
-            return "0 Б";
-        }
+        public static string FormatSize(long bytes) => Ui.FormatSize(bytes);
         public event PropertyChangedEventHandler PropertyChanged;
         void Changed(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
@@ -157,6 +151,7 @@ namespace LunaStore.App.Services
         public DateTimeOffset DownloadedAt { get; set; }
         public bool CountInStorage { get; set; }
         public bool Installed { get; set; }
+        public string PackageFamilyName { get; set; }
     }
 
     public sealed class DownloadRecordInfo
@@ -169,8 +164,8 @@ namespace LunaStore.App.Services
         public string FileName { get; set; }
         public bool CountInStorage { get; set; }
         public bool Installed { get; set; }
+        public string PackageFamilyName { get; set; }
     }
-
     public sealed class DownloadManager
     {
         readonly HttpClient _http = new HttpClient();
@@ -242,7 +237,7 @@ namespace LunaStore.App.Services
             }
         }
 
-        public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId, bool countInStorage)
+        public async Task<StorageFile> DownloadAsync(long appId, string title, string iconUrl, string version, long distributionId, bool countInStorage, string packageFamilyName = null)
         {
             var item = new DownloadItem
             {
@@ -325,7 +320,8 @@ namespace LunaStore.App.Services
                         DistributionId = distributionId,
                         FileName = file.Name,
                         DownloadedAt = DateTimeOffset.UtcNow,
-                        CountInStorage = managed
+                        CountInStorage = managed,
+                        PackageFamilyName = packageFamilyName
                     });
                     await RunOnUi(() =>
                     {
@@ -510,26 +506,48 @@ namespace LunaStore.App.Services
         {
             lock (_gate)
             {
-                var r = _records.FirstOrDefault(x => x.AppId == appId);
-                if (r == null)
-                {
-                    return null;
-                }
-
-                return new DownloadRecordInfo
-                {
-                    AppId = r.AppId,
-                    Title = r.Title,
-                    IconUrl = r.IconUrl,
-                    Version = r.Version,
-                    DistributionId = r.DistributionId,
-                    FileName = r.FileName,
-                    CountInStorage = r.CountInStorage,
-                    Installed = r.Installed
-                };
+                var r = _records.Where(x => x.AppId == appId).OrderByDescending(x => x.DownloadedAt).FirstOrDefault();
+                if (r == null) return null;
+                return new DownloadRecordInfo { AppId = r.AppId, Title = r.Title, IconUrl = r.IconUrl, Version = r.Version, DistributionId = r.DistributionId, FileName = r.FileName, CountInStorage = r.CountInStorage, Installed = r.Installed, PackageFamilyName = r.PackageFamilyName };
             }
         }
 
+        public static string GetInstalledPackageVersion(string packageFamilyName)
+        {
+            var name = (packageFamilyName ?? string.Empty).Trim();
+            if (name.Length == 0) return null;
+            try
+            {
+                var pm = new Windows.Management.Deployment.PackageManager();
+                var packages = pm.FindPackagesForUser(string.Empty, name);
+                Windows.ApplicationModel.Package best = null;
+                foreach (var p in packages)
+                {
+                    if (p == null || p.Id == null) continue;
+                    if (best == null || ComparePackageVersion(p.Id.Version, best.Id.Version) > 0) best = p;
+                }
+                if (best == null) return null;
+                var v = best.Id.Version;
+                return v.Major + "." + v.Minor + "." + v.Build + "." + v.Revision;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public static bool IsPackageInstalled(string packageFamilyName)
+        {
+            return !string.IsNullOrWhiteSpace(GetInstalledPackageVersion(packageFamilyName));
+        }
+
+        static int ComparePackageVersion(Windows.ApplicationModel.PackageVersion a, Windows.ApplicationModel.PackageVersion b)
+        {
+            if (a.Major != b.Major) return a.Major.CompareTo(b.Major);
+            if (a.Minor != b.Minor) return a.Minor.CompareTo(b.Minor);
+            if (a.Build != b.Build) return a.Build.CompareTo(b.Build);
+            return a.Revision.CompareTo(b.Revision);
+        }
         public async Task RemoveRecordForAppAsync(long appId)
         {
             DownloadRecord record;

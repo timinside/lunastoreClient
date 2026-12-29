@@ -27,7 +27,7 @@ namespace LunaStore.App.Services
             Add("4", "InstallMethod4");
             Add("2", "InstallMethod2");
             box.SelectedIndex = 0;
-            var dlg = new Windows.UI.Xaml.Controls.ContentDialog { Title = Strings.Get("InstallMethodAsk"), Content = box, PrimaryButtonText = "OK", SecondaryButtonText = Strings.Get("CancelText") };
+            var dlg = new Windows.UI.Xaml.Controls.ContentDialog { Title = Strings.Get("InstallMethodAsk"), Content = box, PrimaryButtonText = Strings.Get("OkButtonText"), SecondaryButtonText = Strings.Get("CancelText") };
             if (await dlg.ShowAsync() != Windows.UI.Xaml.Controls.ContentDialogResult.Primary) return null;
             var item = box.SelectedItem as Windows.UI.Xaml.Controls.ComboBoxItem;
             return item == null ? null : (string)item.Tag;
@@ -221,10 +221,10 @@ namespace LunaStore.App.Services
                     if (!installed) missing.Add(n);
                 }
                 if (missing.Count > 0)
-                    return "Install failed: " + string.Join(", ", missing) + (missing.Count == 1 ? " is not installed in system." : " are not installed in system.");
+                    return string.Format(Strings.Get("InstallMissingDependenciesFormat"), string.Join(", ", missing));
             }
             if (text.Length == 0 && extended != null) text = extended.Message;
-            return text.Length > 0 ? text : "Install failed.";
+            return text.Length > 0 ? text : Strings.Get("InstallFailedText");
         }
     }
 

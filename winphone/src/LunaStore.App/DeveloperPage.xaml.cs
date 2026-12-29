@@ -49,13 +49,13 @@ namespace LunaStore.App
 
                 var page = await App.Client.GetAppsAsync(new LunaStore.Core.AppQuery { Author = id, Limit = 100 });
                 var items = page.Results.Where(a => a.Id != SelfUpdate.AppId).ToList();
-                if (((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase)) { foreach (var a in items) { if (!string.IsNullOrWhiteSpace(a.SloganEn)) a.Slogan = a.SloganEn; if (!string.IsNullOrWhiteSpace(a.DescriptionEn)) a.Description = a.DescriptionEn; } }
                 AppsList.ItemsSource = items.Select(a => new AppRow { App = a, Id = a.Id, Title = a.Title, Slogan = a.Slogan, IconUrl = a.IconUrl, PrivateLabel = Strings.Get("PrivateBadgeText"), PrivateVisibility = a.IsPrivate ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed }).ToList();
                 EmptyText.Visibility = items.Count == 0 ? Windows.UI.Xaml.Visibility.Visible : Windows.UI.Xaml.Visibility.Collapsed;
             }
             catch (Exception ex)
             {
-                EmptyText.Text = ex.Message;                EmptyText.Visibility = Windows.UI.Xaml.Visibility.Visible;
+                EmptyText.Text = Ui.DescribeError(ex);
+                EmptyText.Visibility = Windows.UI.Xaml.Visibility.Visible;
             }
         }
 

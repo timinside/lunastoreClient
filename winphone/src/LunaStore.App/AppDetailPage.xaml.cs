@@ -35,7 +35,6 @@ namespace LunaStore.App
         bool _reviewsLoading;
         long? _myUserId;
         bool _meLoaded;
-        long? _systemCollectionId;
 
         public AppDetailPage()
         {
@@ -107,8 +106,10 @@ namespace LunaStore.App
                 ScreenshotsList.ItemsSource = _app.ScreenshotUrls ?? new List<string>();
                 NoScreenshotsText.Visibility = _app.ScreenshotUrls != null && _app.ScreenshotUrls.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
 
-                Markdown.Render(DescriptionBlock, PickLocalized(_app.Description, _app.DescriptionEn));
-                Markdown.Render(RequirementsBlock, string.IsNullOrWhiteSpace(PickLocalized(_app.Requirements, _app.RequirementsEn)) ? "-" : PickLocalized(_app.Requirements, _app.RequirementsEn));
+                var description = !string.IsNullOrWhiteSpace(_app.Description) ? _app.Description : _app.DescriptionEn;
+                var requirements = !string.IsNullOrWhiteSpace(_app.Requirements) ? _app.Requirements : _app.RequirementsEn;
+                Markdown.Render(DescriptionBlock, description ?? string.Empty);
+                Markdown.Render(RequirementsBlock, string.IsNullOrWhiteSpace(requirements) ? "-" : requirements);
                 SupportedPlatformsText.Text = Strings.Get("SupportedPlatformsText") + ": " + string.Join(", ", (_app.Platforms ?? new List<V3Platform>()).Select(p => p.Name));
 
                 ParentAppButton.Content = Strings.Get("ParentAppButtonText");
@@ -238,8 +239,8 @@ namespace LunaStore.App
             var meta = new List<string>();
             if (_app.Id > 0) meta.Add("#" + _app.Id);
             if (!string.IsNullOrWhiteSpace(_app.Version)) meta.Add(_app.Version);
-            meta.Add((char)0x2605 + " " + _app.Rating.ToString("0.0", CultureInfo.CurrentCulture) + " (" + _app.ReviewsCount.ToString(CultureInfo.InvariantCulture) + ")");
-            Meta.Text = string.Join("  ·  ", meta);
+            meta.Add((char)0x2605 + " " + _app.Rating.ToString("0.0", App.UiCulture) + " (" + _app.ReviewsCount.ToString(App.UiCulture) + ")");
+            Meta.Text = string.Join("  \u00B7  ", meta);
         }
 
         void UpdateReviewPanels()
@@ -294,7 +295,7 @@ namespace LunaStore.App
             var lines = new List<string> { Strings.Get("DependenciesLabel") + ":" };
             foreach (var d in deps)
             {
-                var line = "• " + (d.AppTitle ?? string.Empty) + (string.IsNullOrWhiteSpace(d.Version) ? string.Empty : " " + d.Version);
+                var line = "\u2022 " + (d.AppTitle ?? string.Empty) + (string.IsNullOrWhiteSpace(d.Version) ? string.Empty : " " + d.Version);
                 if (!d.HasDownload) line += " (" + Strings.Get("DependencyNoDownloadText") + ")";
                 lines.Add(line);
             }
@@ -322,9 +323,9 @@ namespace LunaStore.App
                 var name = string.IsNullOrWhiteSpace(d.Version) ? ("#" + d.Id) : d.Version;
                 var platform = d.Platform == null ? string.Empty : (d.Platform.Name ?? d.Platform.Code ?? string.Empty);
                 var text = string.IsNullOrWhiteSpace(platform) ? name : (name + " - " + platform);
-                if (!string.IsNullOrWhiteSpace(d.Language) && d.Language != "all")
+                if (!string.IsNullOrWhiteSpace(d.Language))
                 {
-                    text += " [" + d.Language + "]";
+                    text += " [" + FormatDistributionLanguage(d.Language) + "]";
                 }
                 if (d.IsDefault)
                 {
@@ -344,7 +345,7 @@ namespace LunaStore.App
                     return;
                 }
                 var meta = new List<string>();
-                if (!string.IsNullOrWhiteSpace(d.Language)) meta.Add(Strings.Get("DistributionLanguageLabel") + ": " + d.Language + (d.IsDefault ? " (" + Strings.Get("DefaultDistributionLabel") + ")" : string.Empty));
+                if (!string.IsNullOrWhiteSpace(d.Language)) meta.Add(Strings.Get("DistributionLanguageLabel") + ": " + FormatDistributionLanguage(d.Language) + (d.IsDefault ? " (" + Strings.Get("DefaultDistributionLabel") + ")" : string.Empty));
                 if (!string.IsNullOrWhiteSpace(d.PackageFamilyName)) meta.Add("PFN: " + d.PackageFamilyName);
                 var deps = d.Dependencies ?? new List<V3DistributionDependency>();
                 if (deps.Count > 0)
@@ -352,7 +353,7 @@ namespace LunaStore.App
                     meta.Add(Strings.Get("DependenciesLabel") + ":");
                     foreach (var dep in deps)
                     {
-                        meta.Add("  • " + dep.AppTitle + (string.IsNullOrWhiteSpace(dep.Version) ? string.Empty : " " + dep.Version) + (dep.HasDownload ? string.Empty : " (" + Strings.Get("DependencyNoDownloadText") + ")"));
+                        meta.Add("  \u2022 " + dep.AppTitle + (string.IsNullOrWhiteSpace(dep.Version) ? string.Empty : " " + dep.Version) + (dep.HasDownload ? string.Empty : " (" + Strings.Get("DependencyNoDownloadText") + ")"));
                     }
                 }
                 metaText.Text = string.Join("\n", meta);
@@ -376,7 +377,7 @@ namespace LunaStore.App
             {
                 Title = Strings.Get("VersionSelectTitle"),
                 Content = panel,
-                PrimaryButtonText = "OK",
+                PrimaryButtonText = Strings.Get("OkButtonText"),
                 CloseButtonText = Strings.Get("CancelText")
             };
             var res = await dialog.ShowAsync();
@@ -445,14 +446,14 @@ namespace LunaStore.App
                 return cachedInstall;
             }
 
-            var deps = (_distribution.Dependencies ?? new List<V3DistributionDependency>()).Where(d => d.HasDownload && d.Id > 0).ToList();
+            var deps = SelectDependencies(_distribution.Dependencies, CurrentArchWant());
             var installDeps = false;
             if (_canLaunch && deps.Count > 0)
             {
                 var lines = new List<string> { Strings.Get("DependenciesPromptText") };
                 foreach (var d in deps)
                 {
-                    lines.Add("• " + d.AppTitle + (string.IsNullOrWhiteSpace(d.Version) ? string.Empty : " " + d.Version));
+                    lines.Add("\u2022 " + d.AppTitle + (string.IsNullOrWhiteSpace(d.Version) ? string.Empty : " " + d.Version));
                 }
                 var ask = new ContentDialog
                 {
@@ -477,7 +478,7 @@ namespace LunaStore.App
                     foreach (var dep in deps)
                     {
                         Status.Text = Strings.Get("DependencyDownloadingText") + " " + dep.AppTitle;
-                        var depFile = await App.Downloads.DownloadAsync(dep.App, dep.AppTitle, null, dep.Version, dep.Id, false);
+                        var depFile = await App.Downloads.DownloadAsync(dep.App, dep.AppTitle, null, dep.Version, dep.Id, false, dep.PackageFamilyName);
                         if (_canLaunch && DownloadManager.IsPackageFile(depFile.Name))
                         {
                             var depInstall = await GetInstallAsync();
@@ -489,7 +490,7 @@ namespace LunaStore.App
                 }
 
                 Status.Text = Strings.Get("DownloadingText");
-                var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id, _canLaunch);
+                var file = await App.Downloads.DownloadAsync(_app.Id, _app.Title, _app.IconUrl, _distribution.Version, _distribution.Id, _canLaunch, _distribution.PackageFamilyName);
                 Status.Text = Strings.Get("SavedText") + " " + file.Path;
                 _hasFile = true;
                 if (_canLaunch && DownloadManager.IsPackageFile(file.Name))
@@ -609,35 +610,12 @@ namespace LunaStore.App
             }
         }
 
-        async Task<long?> GetSystemCollectionIdAsync()
-        {
-            if (_systemCollectionId.HasValue) return _systemCollectionId;
-            await EnsureMeLoadedAsync();
-            if (!_myUserId.HasValue) return null;
-
-            var own = await App.Client.GetCollectionsAsync(_myUserId.Value, 100);
-            var system = (own.Results ?? new List<V3Collection>()).FirstOrDefault(c => c.IsSystem);
-            if (system == null)
-            {
-                var fallback = await App.Client.GetCollectionsAsync(null, 100);
-                system = (fallback.Results ?? new List<V3Collection>()).FirstOrDefault(c => c.IsSystem && (c.Owner == null || c.Owner.Id == _myUserId.Value));
-            }
-            if (system != null)
-            {
-                _systemCollectionId = system.Id;
-            }
-            return _systemCollectionId;
-        }
-
         Task UpdateCollectionActionAsync()
         {
             if (_app == null) return Task.CompletedTask;
             var count = _app.CollectionIds?.Count ?? 0;
             var label = Strings.Get("CollectionButtonText");
-            CollectionActionButton.Content = count > 0 ? label + " (" + count.ToString(CultureInfo.InvariantCulture) + ")" : label;
-            LikeButton.Content = _app.IsLiked
-                ? "\u2665 " + Strings.Get("LikedButtonText")
-                : "\u2661 " + Strings.Get("LikeButtonText");
+            CollectionActionButton.Content = count > 0 ? label + " (" + count.ToString(App.UiCulture) + ")" : label;
             return Task.CompletedTask;
         }
 
@@ -648,7 +626,6 @@ namespace LunaStore.App
             {
                 _app.CollectionIds = membership.CollectionIds ?? new List<long>();
                 _app.InCollection = membership.InCollection;
-                _app.IsLiked = membership.IsLiked;
                 return;
             }
 
@@ -657,51 +634,6 @@ namespace LunaStore.App
             if (!added) ids.RemoveAll(x => x == collectionId);
             _app.CollectionIds = ids;
             _app.InCollection = ids.Count > 0;
-            if (_systemCollectionId.HasValue && _systemCollectionId.Value == collectionId)
-            {
-                _app.IsLiked = added;
-            }
-        }
-
-        async void LikeButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (_app == null) return;
-            if (!App.Client.IsAuthenticated)
-            {
-                Status.Text = Strings.Get("SignInToCollectText");
-                return;
-            }
-
-            LikeButton.IsEnabled = false;
-            try
-            {
-                var systemId = await GetSystemCollectionIdAsync();
-                if (!systemId.HasValue)
-                {
-                    Status.Text = Strings.Get("SystemCollectionMissingText");
-                    return;
-                }
-
-                V3CollectionMembership membership;
-                if (_app.IsLiked)
-                {
-                    membership = await App.Client.RemoveCollectionAppAsync(systemId.Value, _app.Id);
-                }
-                else
-                {
-                    membership = await App.Client.AddCollectionAppAsync(systemId.Value, _app.Id);
-                }
-                ApplyMembership(membership, systemId.Value, !_app.IsLiked);
-                await UpdateCollectionActionAsync();
-            }
-            catch (Exception ex)
-            {
-                Status.Text = Ui.DescribeError(ex);
-            }
-            finally
-            {
-                LikeButton.IsEnabled = true;
-            }
         }
 
         async void CollectionAction_Click(object sender, RoutedEventArgs e)
@@ -722,12 +654,16 @@ namespace LunaStore.App
                 var ids = new HashSet<long>(_app.CollectionIds ?? new List<long>());
                 foreach (var collection in collections.Results ?? new List<V3Collection>())
                 {
+                    if (collection == null || collection.IsSystem) continue;
                     var has = ids.Contains(collection.Id);
                     var title = string.IsNullOrWhiteSpace(collection.Title) ? ("#" + collection.Id) : collection.Title;
-                    if (collection.IsSystem) title += " \u2665";
                     var cb = new CheckBox { Content = title, IsChecked = has, Tag = collection };
                     panel.Children.Add(cb);
                     items.Add(Tuple.Create(collection, cb, has));
+                }
+                if (items.Count == 0)
+                {
+                    panel.Children.Add(new TextBlock { Text = Strings.Get("CollectionsEmpty.Text"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 4) });
                 }
 
                 var dialog = new ContentDialog
@@ -986,10 +922,88 @@ namespace LunaStore.App
             }
         }
 
-        static string PickLocalized(string ru, string en)
+        static string CurrentArchWant()
         {
-            if (((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(en)) return en;
-            return ru ?? string.Empty;
+            var arch = Windows.ApplicationModel.Package.Current.Id.Architecture.ToString().ToLowerInvariant();
+            return arch.Contains("arm") ? "arm" : "x86";
+        }
+
+        static bool DependencyMatchesArch(V3DistributionDependency d, string want)
+        {
+            var hay = ((d == null ? string.Empty : d.Version) ?? string.Empty) + " " + ((d == null ? string.Empty : d.DownloadUrl) ?? string.Empty);
+            hay = hay.ToLowerInvariant();
+            var hasArm = hay.Contains("arm");
+            var hasX86 = hay.Contains("x86") || hay.Contains("x64") || hay.Contains("amd64");
+            if (!hasArm && !hasX86) return true;
+            if (want == "arm") return hasArm;
+            return hasX86 && !hasArm;
+        }
+
+        static int DependencyArchScore(V3DistributionDependency d, string want)
+        {
+            var hay = ((d == null ? string.Empty : d.Version) ?? string.Empty) + " " + ((d == null ? string.Empty : d.DownloadUrl) ?? string.Empty);
+            hay = hay.ToLowerInvariant();
+            var hasArm = hay.Contains("arm");
+            var hasX86 = hay.Contains("x86") || hay.Contains("x64") || hay.Contains("amd64");
+            if (want == "arm")
+            {
+                if (hasArm && !hasX86) return 3;
+                if (hasArm) return 2;
+                if (!hasArm && !hasX86) return 1;
+                return 0;
+            }
+            if (hasX86 && !hasArm) return 3;
+            if (hasX86) return 2;
+            if (!hasArm && !hasX86) return 1;
+            return 0;
+        }
+
+        static List<V3DistributionDependency> SelectDependencies(IEnumerable<V3DistributionDependency> deps, string want)
+        {
+            var list = (deps ?? new List<V3DistributionDependency>()).Where(d => d != null && d.HasDownload && d.Id > 0).ToList();
+            var groups = new Dictionary<string, V3DistributionDependency>(StringComparer.OrdinalIgnoreCase);
+            var order = new List<string>();
+            foreach (var d in list)
+            {
+                if (!DependencyMatchesArch(d, want))
+                {
+                    continue;
+                }
+                var key = !string.IsNullOrWhiteSpace(d.PackageFamilyName)
+                    ? "pfn:" + d.PackageFamilyName.Trim()
+                    : (d.App > 0 ? "app:" + d.App.ToString(CultureInfo.InvariantCulture) : "id:" + d.Id.ToString(CultureInfo.InvariantCulture));
+                V3DistributionDependency existing;
+                if (!groups.TryGetValue(key, out existing))
+                {
+                    groups[key] = d;
+                    order.Add(key);
+                    continue;
+                }
+                if (DependencyArchScore(d, want) > DependencyArchScore(existing, want))
+                {
+                    groups[key] = d;
+                }
+            }
+            var result = new List<V3DistributionDependency>();
+            foreach (var key in order)
+            {
+                V3DistributionDependency value;
+                if (groups.TryGetValue(key, out value)) result.Add(value);
+            }
+            return result;
+        }
+        static string FormatDistributionLanguage(string code)
+        {
+            switch ((code ?? string.Empty).Trim().ToLowerInvariant())
+            {
+                case "all": return Strings.Get("LanguageAllText");
+                case "ru": return Strings.Get("LangRu");
+                case "en": return Strings.Get("LangEn");
+                case "uk": return Strings.Get("LangUk");
+                case "be": return Strings.Get("LangBe");
+                case "kk": return Strings.Get("LangKk");
+                default: return code;
+            }
         }
 
         sealed class ReviewView
@@ -1005,7 +1019,7 @@ namespace LunaStore.App
                 var text = (review.Text ?? string.Empty).Trim();
                 DisplayText = text;
                 DisplayTextVisibility = string.IsNullOrWhiteSpace(text) ? Visibility.Collapsed : Visibility.Visible;
-                CreatedAtText = review.CreatedAt.HasValue ? review.CreatedAt.Value.ToLocalTime().ToString("g") : string.Empty;
+                CreatedAtText = review.CreatedAt.HasValue ? App.FormatDateTime(review.CreatedAt.Value) : string.Empty;
                 CreatedAtVisibility = review.CreatedAt.HasValue ? Visibility.Visible : Visibility.Collapsed;
 
                 var pending = string.Equals(review.Status, "pending", StringComparison.OrdinalIgnoreCase);
@@ -1016,8 +1030,8 @@ namespace LunaStore.App
                 ReplyVisibility = string.IsNullOrWhiteSpace(ReplyText) ? Visibility.Collapsed : Visibility.Visible;
                 var replyParts = new List<string> { Strings.Get("DeveloperReplyLabel") };
                 if (!string.IsNullOrWhiteSpace(review.DeveloperReplyBy?.Username)) replyParts.Add(review.DeveloperReplyBy.Username);
-                if (review.DeveloperReplyAt.HasValue) replyParts.Add(review.DeveloperReplyAt.Value.ToLocalTime().ToString("g"));
-                ReplyHeader = string.Join(" · ", replyParts);
+                if (review.DeveloperReplyAt.HasValue) replyParts.Add(App.FormatDateTime(review.DeveloperReplyAt.Value));
+                ReplyHeader = string.Join(" \u00B7 ", replyParts);
             }
 
             public long Id { get; }

@@ -122,24 +122,36 @@ namespace LunaStore.App.Services
             }
 
             var first = lines[0];
-            var m = Regex.Match(first, @"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$", RegexOptions.IgnoreCase);
+            var m = Regex.Match(first, @"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", RegexOptions.IgnoreCase);
             string label = null;
             var start = 0;
+            string sameLine = null;
             if (m.Success)
             {
                 label = m.Groups[1].Value.ToUpperInvariant();
+                sameLine = m.Groups[2].Value.Trim();
                 start = 1;
             }
 
-            var p = new Paragraph { Margin = new Thickness(8, 4, 0, 4) };
+            var p = new Paragraph { Margin = new Thickness(10, 6, 0, 8) };
             if (label != null)
             {
+                var icon = AlertIcon(label);
+                if (!string.IsNullOrEmpty(icon))
+                {
+                    p.Inlines.Add(new Run { Text = icon + " ", FontFamily = new Windows.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets") });
+                }
                 var b = new Bold();
-                b.Inlines.Add(new Run { Text = label });
+                b.Inlines.Add(new Run { Text = AlertLabel(label) });
                 p.Inlines.Add(b);
+                if (!string.IsNullOrWhiteSpace(sameLine))
+                {
+                    p.Inlines.Add(new LineBreak());
+                    AddInlines(p.Inlines, sameLine, false);
+                }
             }
 
-            var hasContent = false;
+            var hasContent = !string.IsNullOrWhiteSpace(sameLine);
             for (var i = start; i < lines.Count; i++)
             {
                 var line = lines[i];
@@ -161,6 +173,32 @@ namespace LunaStore.App.Services
             }
 
             lines.Clear();
+        }
+
+        static string AlertIcon(string label)
+        {
+            switch ((label ?? string.Empty).ToUpperInvariant())
+            {
+                case "NOTE": return "\uE946";
+                case "TIP": return "\uE82F";
+                case "IMPORTANT": return "\uE946";
+                case "WARNING": return "\uE7BA";
+                case "CAUTION": return "\uEA39";
+                default: return "\uE946";
+            }
+        }
+
+        static string AlertLabel(string label)
+        {
+            switch ((label ?? string.Empty).ToUpperInvariant())
+            {
+                case "NOTE": return Strings.Get("MarkdownNoteLabel");
+                case "TIP": return Strings.Get("MarkdownTipLabel");
+                case "IMPORTANT": return Strings.Get("MarkdownImportantLabel");
+                case "WARNING": return Strings.Get("MarkdownWarningLabel");
+                case "CAUTION": return Strings.Get("MarkdownCautionLabel");
+                default: return label;
+            }
         }
 
         static void FlushList(RichTextBlock block, List<string> items)

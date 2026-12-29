@@ -47,7 +47,6 @@
                 <local:WrapPanel Margin="0,0,0,4">
                     <Button x:Uid="OtherDeveloperContentButton" Margin="0,0,8,8" Click="OtherDeveloper_Click" />
                     <Button x:Name="CollectionActionButton" Margin="0,0,8,8" Click="CollectionAction_Click" />
-                    <Button x:Name="LikeButton" Margin="0,0,8,8" Click="LikeButton_Click" />
                     <Button x:Name="ParentAppButton" Margin="0,0,8,8" Visibility="Collapsed" Click="ParentApp_Click" />
                 </local:WrapPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">

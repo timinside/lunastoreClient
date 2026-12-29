@@ -19,6 +19,7 @@ namespace LunaStore.App
     public sealed partial class MainPage : Page
     {
         List<V3Platform> _platforms;
+        List<V3Category> _categories = new List<V3Category>();
         List<V3Collection> _collections;
         bool _loadingPlatforms;
         bool _languageReady;
@@ -26,12 +27,13 @@ namespace LunaStore.App
         bool _initialized;
         bool _startupReady;
         int _logoTaps;
-        Windows.UI.Xaml.DispatcherTimer _searchTimer;
+        Windows.UI.Xaml.DispatcherTimer _headerSearchTimer;
         Windows.UI.Xaml.DispatcherTimer _downloadsTimer;
         Windows.UI.Xaml.DispatcherTimer _updateTimer;
         Windows.UI.Xaml.DispatcherTimer _logoTapTimer;
-        string _searchPending = string.Empty;
-        string _docsUrl = "https://docs.lunastore.app/";
+        int _searchRequestSeq;
+        string _docsUrl = App.DocsBaseUrl;
+        internal static bool ReopenSettingsOnNextMain;
         bool _docsReady;
         long _appOfDayId;
         int _catalogOffset;
@@ -50,8 +52,25 @@ namespace LunaStore.App
             SizeChanged += MainPage_SizeChanged;
             _downloadsTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             _downloadsTimer.Tick += (s, e) => { if (DownloadsOverlay.Visibility == Visibility.Visible && App.Downloads.Active.Count > 0) RefreshDownloads(); };
-            App.Downloads.Active.CollectionChanged += (s, e) => { UpdateDownloadsBadge(); if (DownloadsOverlay.Visibility == Visibility.Visible) RefreshDownloads(); };
-            App.Downloads.Updates.CollectionChanged += (s, e) => { UpdateDownloadsBadge(); if (DownloadsOverlay.Visibility == Visibility.Visible) RefreshDownloads(); };
+            App.Downloads.Active.CollectionChanged += Downloads_CollectionChanged;
+            App.Downloads.Updates.CollectionChanged += Downloads_CollectionChanged;
+            Unloaded += MainPage_Unloaded;
+        }
+
+        void Downloads_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            UpdateDownloadsBadge();
+            if (DownloadsOverlay.Visibility == Visibility.Visible) RefreshDownloads();
+        }
+
+        void MainPage_Unloaded(object sender, RoutedEventArgs e)
+        {
+            App.Downloads.Active.CollectionChanged -= Downloads_CollectionChanged;
+            App.Downloads.Updates.CollectionChanged -= Downloads_CollectionChanged;
+            _headerSearchTimer?.Stop();
+            _downloadsTimer?.Stop();
+            _updateTimer?.Stop();
+            _logoTapTimer?.Stop();
         }
 
         async void RefreshTab_Click(object sender, RoutedEventArgs e)
@@ -67,10 +86,8 @@ namespace LunaStore.App
                 RefreshDownloads();
                 return;
             }
-            if (Tabs.SelectedIndex == 0) await LoadHomeAsync();
-            else if (Tabs.SelectedIndex == 1) await LoadCatalogAsync();
-            else if (Tabs.SelectedIndex == 2) await SearchAsync();
-            else if (Tabs.SelectedIndex == 3) await LoadCollectionsAsync();
+            if (CatalogOverlay.Visibility == Visibility.Visible) await LoadCatalogAsync();
+            else await LoadHomeAsync();
         }
 
         async void ProfileHeader_Click(object sender, RoutedEventArgs e)
@@ -118,7 +135,8 @@ namespace LunaStore.App
         async void Documentation_Click(object sender, RoutedEventArgs e)
         {
             ProfileOverlay.Visibility = Visibility.Collapsed;
-            await Launcher.LaunchUriAsync(new Uri("https://docs.lunastore.app/"));
+            SettingsOverlay.Visibility = Visibility.Collapsed;
+            await Launcher.LaunchUriAsync(new Uri(App.DocsBaseUrl));
         }
 
 
@@ -148,26 +166,34 @@ namespace LunaStore.App
                     {
                         foreach (var link in Markdown.DocsLinks(text))
                         {
-                            DocsPageBox.Items.Add(new ComboBoxItem { Content = link, Tag = link });
+                            DocsPageBox.Items.Add(new ComboBoxItem { Content = link, Tag = ResolveDocsUrl(link) });
                         }
-                        var path = new Uri(url).AbsolutePath;
-                        DocsPageBox.SelectedItem = DocsPageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == path);
+                        var path = new Uri(_docsUrl).AbsolutePath;
+                        DocsPageBox.SelectedItem = DocsPageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => string.Equals(new Uri((string)i.Tag).AbsolutePath, path, StringComparison.OrdinalIgnoreCase));
                     }
                 }
             }
             catch (Exception ex)
             {
-                Markdown.Render(DocsContent, ex.Message);
+                Markdown.Render(DocsContent, Ui.DescribeError(ex));
             }
             _docsReady = true;
+        }
+
+        static string ResolveDocsUrl(string link)
+        {
+            if (string.IsNullOrWhiteSpace(link)) return App.DocsBaseUrl;
+            if (link.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || link.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) return link;
+            var origin = new Uri(App.DocsBaseUrl).GetLeftPart(UriPartial.Authority);
+            return origin + (link.StartsWith("/", StringComparison.Ordinal) ? link : "/" + link);
         }
 
         void DocsPageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (!_docsReady || !(DocsPageBox.SelectedItem is ComboBoxItem item)) return;
-            var link = (string)item.Tag;
-            if (string.IsNullOrWhiteSpace(link) || link == new Uri(_docsUrl).AbsolutePath) return;
-            _ = OpenDocsAsync("https://docs.lunastore.app" + link);
+            var url = item.Tag as string;
+            if (string.IsNullOrWhiteSpace(url) || string.Equals(url, _docsUrl, StringComparison.OrdinalIgnoreCase)) return;
+            _ = OpenDocsAsync(url);
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -179,7 +205,11 @@ namespace LunaStore.App
             {
                 _initialized = true;
                 SplashOverlay.Visibility = Visibility.Visible;
-                if (await EnsureLanguageChosenAsync()) return;
+                if (await EnsureLanguageChosenAsync())
+                {
+                    SystemNavigationManager.GetForCurrentView().BackRequested -= MainPage_BackRequested;
+                    return;
+                }
                 SetupLanguages();
                 SplashStatusText.Text = Strings.Get("HealthCheckingText");
                 var ok = await CheckHealthAsync();
@@ -210,7 +240,7 @@ namespace LunaStore.App
                     {
                         Title = Strings.Get("X86WarningTitle"),
                         Content = new TextBlock { Text = Strings.Get("X86WarningText"), TextWrapping = TextWrapping.Wrap },
-                        CloseButtonText = "OK"
+                        CloseButtonText = Strings.Get("OkButtonText")
                     }.ShowAsync();
                 }
                 OpenDocsFromActivation();
@@ -227,36 +257,61 @@ namespace LunaStore.App
 
             RefreshDownloads();
             await RefreshStorageAsync();
+            if (ReopenSettingsOnNextMain)
+            {
+                ReopenSettingsOnNextMain = false;
+                ApplySettingsMode();
+                SettingsOverlay.Visibility = Visibility.Visible;
+            }
         }
 
         async Task<bool> EnsureLanguageChosenAsync()
         {
             if (Settings.LanguageChosen) return false;
+            var effective = App.EffectiveLocaleTag();
             var panel = new StackPanel();
-            panel.Children.Add(new TextBlock { Text = "Choose language", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
-            var en = new RadioButton { Content = "English", Tag = "en-US", IsChecked = true };
-            var ru = new RadioButton { Content = "Русский", Tag = "ru-RU" };
-            var uk = new RadioButton { Content = "Українська", Tag = "uk-UA" };
-            var be = new RadioButton { Content = "Беларуская", Tag = "be-BY" };
-            var kk = new RadioButton { Content = "Қазақша", Tag = "kk-KZ" };
-            panel.Children.Add(en);
-            panel.Children.Add(ru);
-            panel.Children.Add(uk);
-            panel.Children.Add(be);
-            panel.Children.Add(kk);
-            var dialog = new ContentDialog { Title = "LunaStore", Content = panel, PrimaryButtonText = "OK" };
+            panel.Children.Add(new TextBlock { Text = Strings.Get("ChooseLanguageTitle"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
+            var options = new[]
+            {
+                new RadioButton { Content = Strings.Get("LangEn"), Tag = "en-US" },
+                new RadioButton { Content = Strings.Get("LangRu"), Tag = "ru-RU" },
+                new RadioButton { Content = Strings.Get("LangUk"), Tag = "uk-UA" },
+                new RadioButton { Content = Strings.Get("LangBe"), Tag = "be-BY" },
+                new RadioButton { Content = Strings.Get("LangKk"), Tag = "kk-KZ" }
+            };
+            var preselected = options.FirstOrDefault(r => string.Equals((string)r.Tag, effective, StringComparison.OrdinalIgnoreCase)) ?? options[0];
+            preselected.IsChecked = true;
+            foreach (var rb in options)
+            {
+                rb.Margin = new Thickness(0, 2, 0, 2);
+                panel.Children.Add(rb);
+            }
+            var dialog = new ContentDialog { Title = Strings.Get("LanguageLabel"), Content = panel, PrimaryButtonText = Strings.Get("OkButtonText") };
             await dialog.ShowAsync();
-            var lang = "en-US";
-            foreach (var rb in new[] { en, ru, uk, be, kk })
+            var lang = effective;
+            foreach (var rb in options)
             {
                 if (rb.IsChecked == true) { lang = (string)rb.Tag; break; }
             }
-            Settings.Language = lang;
             Settings.LanguageChosen = true;
-            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = lang;
-            App.ApplyApiLanguage();
-            App.Restart();
+            App.ApplyLanguage(lang, false);
+            SplashOverlay.Visibility = Visibility.Visible;
+            SplashRing.IsActive = true;
+            SplashRing.Visibility = Visibility.Visible;
+            SplashExitButton.Visibility = Visibility.Collapsed;
+            SplashStatusText.Text = Strings.Get("SelfUpdateInstalling");
+            await Task.Delay(3000);
+            SplashRing.IsActive = false;
+            SplashRing.Visibility = Visibility.Collapsed;
+            SplashStatusText.Text = Strings.Get("FirstRunRestartText");
+            SplashExitButton.Content = Strings.Get("HealthExitButton.Content");
+            SplashExitButton.Visibility = Visibility.Visible;
             return true;
+        }
+
+        void SplashExit_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Exit();
         }
 
         async Task<bool> CheckHealthAsync()
@@ -348,6 +403,8 @@ namespace LunaStore.App
         void UpdateOfflineHeader()
         {
             var offline = HealthErrorOverlay.Visibility == Visibility.Visible;
+            if (offline && SearchHeaderPanel.Visibility == Visibility.Visible) ExitHeaderSearch();
+            SearchHeaderButton.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;
             ProfileHeaderButton.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;
             NotificationsButton.Visibility = (!offline && App.Client.IsAuthenticated) ? Visibility.Visible : Visibility.Collapsed;
             DownloadsButton.Visibility = offline ? Visibility.Collapsed : Visibility.Visible;
@@ -462,21 +519,22 @@ namespace LunaStore.App
 
         void SetupLanguages()
         {
+            _languageReady = false;
+            LanguageBox.Items.Clear();
+            ThemeBox.Items.Clear();
+            ProfileDisplayBox.Items.Clear();
+            TimeFormatBox.Items.Clear();
+            InstallMethodBox.Items.Clear();
+            UpdateCheckIntervalBox.Items.Clear();
+            NotificationCheckIntervalBox.Items.Clear();
+            MaxDownloadsBox.Items.Clear();
+            ForceUpdateMethodBox.Items.Clear();
             LanguageBox.Items.Add(Item("en-US", Strings.Get("LangEn")));
             LanguageBox.Items.Add(Item("ru-RU", Strings.Get("LangRu")));
             LanguageBox.Items.Add(Item("uk-UA", Strings.Get("LangUk")));
             LanguageBox.Items.Add(Item("be-BY", Strings.Get("LangBe")));
             LanguageBox.Items.Add(Item("kk-KZ", Strings.Get("LangKk")));
-            var current = Settings.Language;
-            if (string.IsNullOrWhiteSpace(current))
-            {
-                var name = System.Globalization.CultureInfo.CurrentUICulture.Name;
-                if (name.StartsWith("ru", StringComparison.OrdinalIgnoreCase)) current = "ru-RU";
-                else if (name.StartsWith("uk", StringComparison.OrdinalIgnoreCase)) current = "uk-UA";
-                else if (name.StartsWith("be", StringComparison.OrdinalIgnoreCase)) current = "be-BY";
-                else if (name.StartsWith("kk", StringComparison.OrdinalIgnoreCase)) current = "kk-KZ";
-                else current = "en-US";
-            }
+            var current = App.EffectiveLocaleTag();
             LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == current) ?? LanguageBox.Items[0];
             ThemeBox.Items.Add(Item("system", Strings.Get("ThemeSystem")));
             ThemeBox.Items.Add(Item("dark", Strings.Get("ThemeDark")));
@@ -500,7 +558,7 @@ namespace LunaStore.App
             int[] hours = { 0, 1, 2, 4, 6, 8, 12, 24, 48 };
             foreach (var h in hours)
             {
-                var label = h == 0 ? Strings.Get("UpdateCheckNever") : string.Format(Strings.Get(h == 1 ? "UpdateCheckHour" : "UpdateCheckHours"), h);
+                var label = h == 0 ? Strings.Get("UpdateCheckNever") : string.Format(App.UiCulture, Strings.Get(h == 1 ? "UpdateCheckHour" : "UpdateCheckHours"), h);
                 UpdateCheckIntervalBox.Items.Add(Item(h.ToString(), label));
             }
             var curH = Settings.UpdateCheckIntervalHours;
@@ -509,7 +567,7 @@ namespace LunaStore.App
             int[] notifMins = { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 120 };
             foreach (var m in notifMins)
             {
-                var label = m == 0 ? Strings.Get("NotificationCheckNever") : string.Format(Strings.Get("NotificationCheckMinutes"), m);
+                var label = m == 0 ? Strings.Get("NotificationCheckNever") : string.Format(App.UiCulture, Strings.Get("NotificationCheckMinutes"), m);
                 NotificationCheckIntervalBox.Items.Add(Item(m.ToString(), label));
             }
             var curN = Settings.NotificationCheckIntervalMinutes;
@@ -546,10 +604,10 @@ namespace LunaStore.App
                 return;
             }
 
-            Settings.Language = (string)item.Tag;
-            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Settings.Language ?? string.Empty;
-            App.ApplyApiLanguage();
-            App.Restart();
+            var tag = item.Tag as string;
+            if (string.IsNullOrWhiteSpace(tag)) return;
+            ReopenSettingsOnNextMain = true;
+            App.ApplyLanguage(tag, true);
         }
 
         void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -677,13 +735,32 @@ namespace LunaStore.App
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             base.OnNavigatedFrom(e);
+            _headerSearchTimer?.Stop();
+            _searchRequestSeq++;
             SystemNavigationManager.GetForCurrentView().BackRequested -= MainPage_BackRequested;
         }
 
         void MainPage_BackRequested(object sender, BackRequestedEventArgs e)
         {
+            if (App.RootFrame != null && !ReferenceEquals(App.RootFrame.Content, this))
+            {
+                SystemNavigationManager.GetForCurrentView().BackRequested -= MainPage_BackRequested;
+                return;
+            }
             if (SplashOverlay.Visibility == Visibility.Visible || HealthErrorOverlay.Visibility == Visibility.Visible)
             {
+                e.Handled = true;
+                return;
+            }
+            if (SearchHeaderPanel.Visibility == Visibility.Visible)
+            {
+                ExitHeaderSearch();
+                e.Handled = true;
+                return;
+            }
+            if (CatalogOverlay.Visibility == Visibility.Visible)
+            {
+                CatalogOverlay.Visibility = Visibility.Collapsed;
                 e.Handled = true;
                 return;
             }
@@ -718,29 +795,29 @@ namespace LunaStore.App
                 e.Handled = true;
                 return;
             }
-            if (ProfileOverlay.Visibility == Visibility.Visible)
-            {
-                ProfileOverlay.Visibility = Visibility.Collapsed;
-                e.Handled = true;
-                return;
-            }
             if (DocsOverlay.Visibility == Visibility.Visible)
             {
                 DocsOverlay.Visibility = Visibility.Collapsed;
                 e.Handled = true;
                 return;
             }
-            if (SettingsOverlay.Visibility == Visibility.Visible)
+            if (ProfileOverlay.Visibility == Visibility.Visible)
             {
-                SettingsOverlay.Visibility = Visibility.Collapsed;
+                if (!_collectionsMode)
+                {
+                    ShowCollections();
+                }
+                else
+                {
+                    ProfileOverlay.Visibility = Visibility.Collapsed;
+                }
                 e.Handled = true;
                 return;
             }
-            if (ProfileOverlay.Visibility == Visibility.Visible)
+            if (Frame != null && Frame.CanGoBack)
             {
-                ProfileOverlay.Visibility = Visibility.Collapsed;
+                Frame.GoBack();
                 e.Handled = true;
-                return;
             }
         }
 
@@ -801,155 +878,92 @@ namespace LunaStore.App
 
         async Task LoadCatalogAsync(bool append = false)
         {
-            if (_catalogLoading)
-            {
-                return;
-            }
+            if (_catalogLoading) return;
             _catalogLoading = true;
-            CatalogRing.IsActive = true;
-            if (append)
-            {
-                CatalogMoreButton.IsEnabled = false;
-            }
+            CatalogMoreButton.IsEnabled = false;
+            var scroll = FindScrollViewer(CatalogList);
+            var oldOffset = scroll != null ? scroll.VerticalOffset : 0d;
             try
             {
-                var offset = append ? _catalogOffset : 0;
-                var page = await App.Client.GetAppsAsync(new AppQuery
-                {
-                    Platform = Settings.Platform,
-                    FreeOnly = CatalogFreeOnlyCheck.IsChecked == true,
-                    Limit = CatalogPageSize,
-                    Offset = offset
-                });
-                var fresh = page.Results ?? new List<V3Application>();
-                _catalogOffset = offset + fresh.Count;
-                var localized = new List<V3Application>(fresh);
-                LocalizeApps(localized);
-
-                List<V3Application> items;
-                if (append)
-                {
-                    items = (CatalogList.ItemsSource as List<V3Application>) ?? new List<V3Application>();
-                    var seen = new HashSet<long>(items.Select(x => x.Id));
-                    foreach (var app in Visible(localized))
-                    {
-                        if (seen.Add(app.Id)) items.Add(app);
-                    }
-                    items = new List<V3Application>(items);
-                }
-                else
-                {
-                    items = Visible(localized);
-                }
-
-                CatalogList.ItemsSource = items;
-                ShowEmpty(CatalogEmpty, items.Count == 0, Strings.Get("CatalogEmpty.Text"));
-                CatalogMoreButton.Visibility = string.IsNullOrEmpty(page.Next) ? Visibility.Collapsed : Visibility.Visible;
+                CatalogRing.IsActive = true;
+                CatalogRing.Visibility = Visibility.Visible;
                 if (!append)
                 {
-                    Settings.LastCatalogCheck = DateTimeOffset.Now.ToString("o");
-                    Tiles.RememberCatalogChecked(DateTimeOffset.Now);
-                    Tiles.SetCatalog(items.Select(x => new AppTileItem { Title = x.Title, Version = x.Version }).ToList());
-                    App.Downloads.RefreshLiveTile();
+                    _catalogOffset = 0;
+                    _catalogItems.Clear();
                 }
+                var page = await App.Client.GetAppsAsync(new AppQuery
+                {
+                    Q = null,
+                    Platform = GetSelectedPlatform(),
+                    FreeOnly = CatalogFreeOnlyCheck.IsChecked == true,
+                    Limit = CatalogPageSize,
+                    Offset = _catalogOffset
+                });
+                var raw = page.Results ?? new List<V3Application>();
+                var fresh = Visible(page.Results);
+                _catalogOffset += raw.Count;
+                _catalogItems.AddRange(fresh);
+                CatalogList.ItemsSource = null;
+                CatalogList.ItemsSource = _catalogItems;
+                if (append)
+                {
+                    await Dispatcher.RunAsync(Windows.UI.Core.CoreDispatcherPriority.Normal, () =>
+                    {
+                        var sv = FindScrollViewer(CatalogList);
+                        if (sv != null) sv.ChangeView(null, oldOffset, null, true);
+                    });
+                }
+                var hasMore = (!string.IsNullOrEmpty(page.Next) || _catalogOffset < page.Count) && raw.Count > 0;
+                CatalogMoreButton.Visibility = hasMore ? Visibility.Visible : Visibility.Collapsed;
+                ShowEmpty(CatalogEmpty, _catalogItems.Count == 0, Strings.Get("CatalogEmpty.Text"));
             }
             catch (Exception ex)
             {
                 RecordDebug("catalog", ex);
                 if (!append)
                 {
+                    CatalogList.ItemsSource = null;
                     ShowEmpty(CatalogEmpty, ex);
                 }
+                CatalogMoreButton.Visibility = Visibility.Collapsed;
             }
             finally
             {
                 CatalogRing.IsActive = false;
+                CatalogRing.Visibility = Visibility.Collapsed;
                 CatalogMoreButton.IsEnabled = true;
                 _catalogLoading = false;
             }
         }
 
-        async void CatalogFilter_Changed(object sender, RoutedEventArgs e)
+        static ScrollViewer FindScrollViewer(DependencyObject root)
         {
-            await LoadCatalogAsync();
-        }
-
-        async void CatalogMore_Click(object sender, RoutedEventArgs e)
-        {
-            await LoadCatalogAsync(true);
-        }
-
-        static void LocalizeApps(System.Collections.Generic.IEnumerable<V3Application> apps)
-        {
-            if (!((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase) || apps == null) return;
-            foreach (var app in apps)
+            if (root == null) return null;
+            var count = VisualTreeHelper.GetChildrenCount(root);
+            for (var i = 0; i < count; i++)
             {
-                if (!string.IsNullOrWhiteSpace(app.SloganEn)) app.Slogan = app.SloganEn;
-                if (!string.IsNullOrWhiteSpace(app.DescriptionEn)) app.Description = app.DescriptionEn;
+                var child = VisualTreeHelper.GetChild(root, i);
+                var sv = child as ScrollViewer;
+                if (sv != null) return sv;
+                var found = FindScrollViewer(child);
+                if (found != null) return found;
             }
-        }
-
-        static List<V3Application> Visible(IEnumerable<V3Application> apps)
-        {
-            if (apps == null) return new List<V3Application>();
-            return apps.Where(a => a.Id != SelfUpdate.AppId).ToList();
-        }
-
-        static string CategoryName(V3Category cat)
-        {
-            var name = cat == null ? string.Empty : (cat.Name ?? string.Empty);
-            if (!((Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name) ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase)) return name;
-            var key = name.Trim().ToLowerInvariant();
-            if (key == "\u043e\u0444\u0438\u0441\u043d\u044b\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f" || key == "\u043e\u0444\u0438\u0441") return "Office apps";
-            if (key == "\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435" || key == "\u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430" || key == "\u0434\u043b\u044f \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u043e\u0432") return "Development";
-            if (key == "\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0438 \u0434\u043e\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f" || key == "\u0441\u0438\u0441\u0442\u0435\u043c\u0430" || key == "\u0441\u0438\u0441\u0442\u0435\u043c\u043d\u044b\u0435") return "System & add-ons";
-            if (key == "\u0442\u0435\u043c\u044b \u043e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u044f" || key == "\u0442\u0435\u043c\u044b" || key == "\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f") return "Themes";
-            if (key == "\u0438\u0433\u0440\u044b" || key == "\u0438\u0433\u0440\u0430") return "Games";
-            if (key == "\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442" || key == "\u0441\u0435\u0442\u044c") return "Internet";
-            if (key == "\u043c\u0443\u043b\u044c\u0442\u0438\u043c\u0435\u0434\u0438\u0430" || key == "\u0430\u0443\u0434\u0438\u043e \u0438 \u0432\u0438\u0434\u0435\u043e" || key == "\u043c\u0443\u0437\u044b\u043a\u0430 \u0438 \u0432\u0438\u0434\u0435\u043e") return "Multimedia";
-            if (key == "\u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044f" || key == "\u043a\u0430\u0440\u0442\u044b") return "Navigation";
-            if (key == "\u043f\u0440\u043e\u0447\u0435\u0435" || key == "\u0434\u0440\u0443\u0433\u043e\u0435") return "Other";
-            if (key == "\u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u043e\u0441\u0442\u044c") return "Security";
-            if (key == "\u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435" || key == "\u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0441\u0435\u0442\u0438" || key == "\u0441\u043e\u0446\u0441\u0435\u0442\u0438") return "Social";
-            if (key == "\u0443\u0442\u0438\u043b\u0438\u0442\u044b" || key == "\u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b") return "Utilities";
-            if (key == "\u0444\u043e\u0442\u043e \u0438 \u0432\u0438\u0434\u0435\u043e" || key == "\u0444\u043e\u0442\u043e" || key == "\u0432\u0438\u0434\u0435\u043e") return "Photo & video";
-            if (key == "\u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 \u0438 \u0444\u0438\u0442\u043d\u0435\u0441" || key == "\u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435") return "Health & fitness";
-            if (key == "\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435") return "Education";
-            if (key == "\u0431\u0438\u0437\u043d\u0435\u0441") return "Business";
-            if (key == "\u0440\u0430\u0437\u0432\u043b\u0435\u0447\u0435\u043d\u0438\u044f") return "Entertainment";
-            if (key == "\u0441\u0432\u044f\u0437\u044c") return "Communication";
-            if (key == "\u043d\u043e\u0432\u043e\u0441\u0442\u0438") return "News";
-            if (key == "\u043f\u043e\u0433\u043e\u0434\u0430") return "Weather";
-            if (key == "\u043f\u0443\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u0438\u044f") return "Travel";
-            if (key == "\u0441\u043f\u043e\u0440\u0442") return "Sports";
-            if (key == "\u0444\u0438\u043d\u0430\u043d\u0441\u044b") return "Finance";
-            if (key == "\u043f\u043e\u043a\u0443\u043f\u043a\u0438") return "Shopping";
-            if (key == "\u043a\u043d\u0438\u0433\u0438") return "Books";
-            if (key == "\u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f") return "Apps";
-            if (key.Contains("\u044d\u043c\u0443\u043b")) return "Emulators & VMs";
-            if (key.Contains("\u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442") && key.Contains("\u0441\u0435\u0442")) return "Internet & networks";
-            if (key.Contains("\u0438\u0433\u0440") && key.Contains("\u0440\u0430\u0437\u0432\u043b\u0435\u0447")) return "Games & entertainment";
-            if (key.Contains("\u0433\u0440\u0430\u0444\u0438\u043a")) return "Graphics & 3D";
-            if (key.Contains("\u0432\u044b\u0431\u043e\u0440") && key.Contains("\u0440\u0435\u0434\u0430\u043a\u0446")) return "Editors choice";
-            return name;
+            return null;
         }
         async Task LoadCategoriesAsync()
         {
             try
             {
                 var page = await App.Client.GetCategoriesAsync(100);
-                HomeCategoriesPanel.Children.Clear();
-                foreach (var cat in page.Results)
-                {
-                    var tb = new TextBlock { Text = CategoryName(cat), TextWrapping = TextWrapping.Wrap, MaxWidth = 180 };
-                    var b = new Button { Content = tb, Tag = cat, Margin = new Thickness(0,0,8,8) };
-                    b.Click += CategoryQuick_Click;
-                    HomeCategoriesPanel.Children.Add(b);
-                }
+                _categories = (page.Results ?? new List<V3Category>()).Where(c => c != null).ToList();
             }
-            catch
+            catch (Exception ex)
             {
+                RecordDebug("categories", ex);
+                _categories = _categories ?? new List<V3Category>();
             }
+            RenderHomeCategories();
         }
 
         async Task LoadHomeAsync()
@@ -958,19 +972,7 @@ namespace LunaStore.App
             {
                 var page = await App.Client.GetAppsAsync(new AppQuery { Platform = Settings.Platform, Limit = 20 });
                 var items = Visible(page.Results);
-                LocalizeApps(items);
                 HomeList.ItemsSource = items;
-                var first = items.FirstOrDefault();
-                if (first != null)
-                {
-                    _appOfDayId = first.Id;
-                    AppOfDayTitle.Text = first.Title;
-                    AppOfDaySlogan.Text = first.Slogan ?? string.Empty;
-                    if (!string.IsNullOrEmpty(first.IconUrl))
-                    {
-                        AppOfDayIcon.Source = new BitmapImage(new Uri(first.IconUrl));
-                    }
-                }
             }
             catch (Exception ex)
             {
@@ -978,26 +980,104 @@ namespace LunaStore.App
             }
         }
 
-        void AppOfDay_Tapped(object sender, TappedRoutedEventArgs e)
+        void RenderHomeCategories()
         {
-            if (_appOfDayId > 0)
+            HomeCategoriesPanel.Children.Clear();
+            var items = BuildQuickCategories();
+            foreach (var item in items)
             {
-                Frame.Navigate(typeof(AppDetailPage), _appOfDayId);
+                var icon = new FontIcon { Glyph = item.Glyph, FontSize = 18, VerticalAlignment = Windows.UI.Xaml.VerticalAlignment.Center };
+                var text = new TextBlock { Text = item.Title, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = Windows.UI.Xaml.VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                row.Children.Add(icon);
+                row.Children.Add(text);
+                var btn = new Button
+                {
+                    Content = row,
+                    Tag = item.Category,
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    Margin = new Thickness(0, 0, 0, 8),
+                    Padding = new Thickness(12, 10, 12, 10)
+                };
+                btn.Click += CategoryQuick_Click;
+                HomeCategoriesPanel.Children.Add(btn);
             }
+        }
+
+        sealed class QuickCategoryItem
+        {
+            public string Title { get; set; }
+            public string Glyph { get; set; }
+            public V3Category Category { get; set; }
+        }
+
+        List<QuickCategoryItem> BuildQuickCategories()
+        {
+            var list = new List<QuickCategoryItem>();
+            list.Add(new QuickCategoryItem { Title = Strings.Get("CatalogTitle"), Glyph = "\uE71D", Category = null });
+            list.Add(MakeQuickCategory("games", "\uE7FC", new[] { "игры и развлечения", "games and entertainment", "ігри та розваги", "гульні і забавы", "ойындар және ойын-сауық" }));
+            list.Add(MakeQuickCategory("internet", "\uE909", new[] { "интернет и сети", "internet and networks", "інтернет і мережі", "інтэрнэт і сеткі", "интернет және желілер" }));
+            list.Add(MakeQuickCategory("tools", "\uE90F", new[] { "инструменты", "tools", "інструменти", "інструменты", "құралдар" }));
+            list.Add(MakeQuickCategory("system", "\uE770", new[] { "система и дополнения", "system and add-ons", "system and addons", "система і доповнення", "сістэма і дапаўненні", "жүйе және қосымшалар" }));
+            return list.Where(x => x != null).ToList();
+        }
+
+        QuickCategoryItem MakeQuickCategory(string key, string glyph, string[] names)
+        {
+            V3Category found = null;
+            var cats = _categories ?? new List<V3Category>();
+            foreach (var c in cats)
+            {
+                if (c == null) continue;
+                var name = (c.Name ?? string.Empty).Trim().ToLowerInvariant();
+                for (var i = 0; i < names.Length; i++)
+                {
+                    if (name == names[i])
+                    {
+                        found = c;
+                        break;
+                    }
+                }
+                if (found != null) break;
+            }
+            if (found == null)
+            {
+                foreach (var c in cats)
+                {
+                    if (c == null) continue;
+                    var name = (c.Name ?? string.Empty).Trim().ToLowerInvariant();
+                    for (var i = 0; i < names.Length; i++)
+                    {
+                        if (name.Length > 0 && names[i].Length > 0 && (name.Contains(names[i]) || names[i].Contains(name)))
+                        {
+                            found = c;
+                            break;
+                        }
+                    }
+                    if (found != null) break;
+                }
+            }
+            if (found == null) return null;
+            return new QuickCategoryItem { Title = found.Name ?? string.Empty, Glyph = glyph, Category = found };
         }
 
         async void CategoryQuick_Click(object sender, RoutedEventArgs e)
         {
             var cat = (sender as FrameworkElement)?.Tag as V3Category;
-            if (cat == null) return;
-            CategoryTitleText.Text = CategoryName(cat);
+            if (cat == null)
+            {
+                CatalogOverlay.Visibility = Visibility.Visible;
+                await LoadCatalogAsync();
+                return;
+            }
+            CategoryTitleText.Text = (cat.Name ?? string.Empty);
             CategoryAppsList.ItemsSource = null;
             CategoryOverlay.Visibility = Visibility.Visible;
             try
             {
                 var page = await App.Client.GetAppsAsync(new AppQuery { Category = cat.Id, Platform = Settings.Platform, Limit = 100 });
                 var items = Visible(page.Results);
-                LocalizeApps(items);
                 CategoryAppsList.ItemsSource = items;
                 UpdateCategoryItemWidth();
             }
@@ -1025,148 +1105,145 @@ namespace LunaStore.App
             if (w > 0) panel.ItemWidth = Math.Floor(w / 2);
         }
 
-        void SearchInput_TextChanged(object sender, TextChangedEventArgs e)
+        void SearchHeader_Click(object sender, RoutedEventArgs e)
         {
-            _searchPending = SearchInput.Text ?? string.Empty;
-            if (_searchTimer == null)
+            if (HealthErrorOverlay.Visibility == Visibility.Visible) return;
+            if (_headerSearchTimer == null)
             {
-                _searchTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-                _searchTimer.Tick += SearchTimer_Tick;
+                _headerSearchTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+                _headerSearchTimer.Tick += HeaderSearchTimer_Tick;
             }
-
-            _searchTimer.Stop();
-            if (string.IsNullOrWhiteSpace(_searchPending))
-            {
-                SuggestionsList.Visibility = Visibility.Collapsed;
-                return;
-            }
-
-            _searchTimer.Start();
+            _headerSearchTimer.Stop();
+            ++_searchRequestSeq;
+            NormalHeaderPanel.Visibility = Visibility.Collapsed;
+            SearchHeaderPanel.Visibility = Visibility.Visible;
+            HeaderSearchInput.Text = string.Empty;
+            SearchPreviewList.ItemsSource = null;
+            SearchPreviewPanel.Visibility = Visibility.Collapsed;
+            HeaderSearchInput.Focus(FocusState.Programmatic);
         }
 
-        async void SearchTimer_Tick(object sender, object e)
+        void SearchHeaderClose_Click(object sender, RoutedEventArgs e)
         {
-            _searchTimer.Stop();
-            var text = (_searchPending ?? string.Empty).Trim();
-            if (text.Length < 2)
-            {
-                SuggestionsList.Visibility = Visibility.Collapsed;
-                return;
-            }
-
-            try
-            {
-                var suggestions = await App.Client.GetSuggestionsAsync(text, "apps", 8);
-                var items = suggestions.Apps.Where(a => a != null && !string.IsNullOrWhiteSpace(a.Title)).Take(8).ToList();
-                SuggestionsList.ItemsSource = items;
-                SuggestionsList.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            }
-            catch
-            {
-                SuggestionsList.Visibility = Visibility.Collapsed;
-            }
+            ExitHeaderSearch();
         }
 
-        void SuggestionsList_ItemClick(object sender, ItemClickEventArgs e)
+        void ExitHeaderSearch()
         {
-            var item = e.ClickedItem as AppSuggestion;
-            if (item == null)
-            {
-                return;
-            }
-
-            SuggestionsList.Visibility = Visibility.Collapsed;
-            SearchInput.Text = string.Empty;
-            Frame.Navigate(typeof(AppDetailPage), item.Id);
+            _headerSearchTimer?.Stop();
+            ++_searchRequestSeq;
+            if (HeaderSearchInput != null) HeaderSearchInput.Text = string.Empty;
+            if (SearchPreviewList != null) SearchPreviewList.ItemsSource = null;
+            if (SearchPreviewPanel != null) SearchPreviewPanel.Visibility = Visibility.Collapsed;
+            if (SearchHeaderPanel != null) SearchHeaderPanel.Visibility = Visibility.Collapsed;
+            if (NormalHeaderPanel != null) NormalHeaderPanel.Visibility = Visibility.Visible;
         }
 
-        int _searchOffset;
-        bool _searchLoading;
-        string _searchLastQuery = string.Empty;
-        const int SearchPageSize = 50;
-
-        async Task SearchAsync(bool append = false)
+        void HeaderSearchInput_TextChanged(object sender, TextChangedEventArgs e)
         {
-            var text = (SearchInput.Text ?? string.Empty).Trim();
+            _headerSearchTimer?.Stop();
+            ++_searchRequestSeq;
+            var text = (HeaderSearchInput.Text ?? string.Empty).Trim();
             if (text.Length == 0)
             {
-                SearchList.ItemsSource = null;
-                SearchMoreButton.Visibility = Visibility.Collapsed;
-                SearchEmpty.Text = Strings.Get("SearchEmpty.Text");
-                SearchEmpty.Visibility = Visibility.Visible;
+                SearchPreviewPanel.Visibility = Visibility.Collapsed;
+                SearchPreviewList.ItemsSource = null;
+                SearchPreviewMoreButton.Visibility = Visibility.Collapsed;
+                SearchPreviewStatus.Visibility = Visibility.Collapsed;
                 return;
             }
 
-            if (append && _searchLoading) return;
-            if (append && !string.Equals(text, _searchLastQuery, StringComparison.Ordinal))
+            if (_headerSearchTimer == null)
             {
-                append = false;
+                _headerSearchTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+                _headerSearchTimer.Tick += HeaderSearchTimer_Tick;
             }
+            _headerSearchTimer.Interval = TimeSpan.FromSeconds(3);
+            _headerSearchTimer.Start();
+        }
 
-            _searchLoading = true;
-            SearchMoreButton.IsEnabled = false;
+        async void HeaderSearchTimer_Tick(object sender, object e)
+        {
+            _headerSearchTimer?.Stop();
+            if (SearchHeaderPanel.Visibility != Visibility.Visible) return;
+            var text = (HeaderSearchInput.Text ?? string.Empty).Trim();
+            if (text.Length == 0) return;
+
+            var seq = ++_searchRequestSeq;
+            SearchPreviewPanel.Visibility = Visibility.Visible;
+            SearchPreviewRing.Visibility = Visibility.Visible;
+            SearchPreviewRing.IsActive = true;
+            SearchPreviewStatus.Visibility = Visibility.Collapsed;
+            SearchPreviewMoreButton.Visibility = Visibility.Collapsed;
+            SearchPreviewList.ItemsSource = null;
             try
             {
-                SearchEmpty.Visibility = Visibility.Collapsed;
-                var offset = append ? _searchOffset : 0;
                 var page = await App.Client.GetAppsAsync(new AppQuery
                 {
                     Q = text,
-                    FreeOnly = CatalogFreeOnlyCheck.IsChecked == true,
-                    Limit = SearchPageSize,
-                    Offset = offset
+                    Limit = 4,
+                    Offset = 0
                 });
-                var fresh = new List<V3Application>(page.Results ?? new List<V3Application>());
-                LocalizeApps(fresh);
-                List<V3Application> items;
-                if (append)
+                if (seq != _searchRequestSeq || SearchHeaderPanel.Visibility != Visibility.Visible) return;
+                var visible = Visible(page.Results);
+                var top = visible.Take(2).ToList();
+                SearchPreviewList.ItemsSource = top;
+                var hasMore = page.Count > 2 || visible.Count > 2 || !string.IsNullOrEmpty(page.Next);
+                SearchPreviewMoreButton.Visibility = hasMore ? Visibility.Visible : Visibility.Collapsed;
+                if (top.Count == 0)
                 {
-                    items = new List<V3Application>(SearchList.ItemsSource as List<V3Application> ?? new List<V3Application>());
-                    foreach (var item in fresh)
-                    {
-                        if (!items.Any(x => x.Id == item.Id)) items.Add(item);
-                    }
+                    SearchPreviewStatus.Text = Strings.Get("SearchEmpty.Text");
+                    SearchPreviewStatus.Visibility = Visibility.Visible;
                 }
-                else
-                {
-                    items = fresh;
-                }
-                _searchLastQuery = text;
-                _searchOffset = offset + fresh.Count;
-                SearchList.ItemsSource = items;
-                SearchMoreButton.Visibility = (!string.IsNullOrEmpty(page.Next) || _searchOffset < page.Count) && fresh.Count > 0
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
-                ShowEmpty(SearchEmpty, items.Count == 0, Strings.Get("SearchEmpty.Text"));
-                if (!append) RecordDebug("search", new Exception(text + " -> " + items.Count));
             }
             catch (Exception ex)
             {
-                RecordDebug("search", ex);
-                if (!append) ShowEmpty(SearchEmpty, ex);
+                if (seq != _searchRequestSeq || SearchHeaderPanel.Visibility != Visibility.Visible) return;
+                RecordDebug("search-preview", ex);
+                SearchPreviewStatus.Text = Ui.DescribeError(ex);
+                SearchPreviewStatus.Visibility = Visibility.Visible;
             }
             finally
             {
-                SearchMoreButton.IsEnabled = true;
-                _searchLoading = false;
+                if (seq == _searchRequestSeq)
+                {
+                    SearchPreviewRing.IsActive = false;
+                    SearchPreviewRing.Visibility = Visibility.Collapsed;
+                }
             }
         }
 
-        async void SearchMore_Click(object sender, RoutedEventArgs e)
-        {
-            await SearchAsync(true);
-        }
-
-        async void Search_Click(object sender, RoutedEventArgs e) => await SearchAsync();
-
-        async void SearchInput_KeyDown(object sender, KeyRoutedEventArgs e)
+        void HeaderSearchInput_KeyDown(object sender, KeyRoutedEventArgs e)
         {
             if (e.Key == VirtualKey.Enter)
             {
-                await SearchAsync();
+                e.Handled = true;
+                OpenFullSearchResults();
             }
         }
 
+        void SearchPreviewMore_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFullSearchResults();
+        }
+
+        void OpenFullSearchResults()
+        {
+            var q = (HeaderSearchInput.Text ?? string.Empty).Trim();
+            ExitHeaderSearch();
+            if (!string.IsNullOrEmpty(q) && Frame != null)
+            {
+                Frame.Navigate(typeof(SearchResultsPage), q);
+            }
+        }
+
+        void SearchPreviewList_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var app = e.ClickedItem as V3Application;
+            if (app == null || app.Id <= 0) return;
+            ExitHeaderSearch();
+            Frame.Navigate(typeof(AppDetailPage), app.Id);
+        }
         DateTimeOffset _suppressNavUntil;
 
         void OnAppClick(object sender, ItemClickEventArgs e)
@@ -1216,60 +1293,34 @@ namespace LunaStore.App
             }
         }
 
-        async void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        async void OpenCatalog_Click(object sender, RoutedEventArgs e)
         {
-            if (Tabs.SelectedIndex == 3)
-            {
-                await LoadCollectionsAsync();
-            }
-            else if (Tabs.SelectedIndex == 4)
-            {
-                await LoadProfileAsync();
-            }
-            else if (Tabs.SelectedIndex == 6)
-            {
-                await RefreshStorageAsync();
-            }
-            else if (Tabs.SelectedIndex == 0)
-            {
-                await LoadHomeAsync();
-            }
+            CatalogOverlay.Visibility = Visibility.Visible;
+            await LoadCatalogAsync();
         }
 
-        async Task LoadCollectionsAsync()
+        void CatalogClose_Click(object sender, RoutedEventArgs e)
         {
-            if (!App.Client.IsAuthenticated)
-            {
-                _collectionsMode = true;
-                CollectionsList.ItemTemplate = (DataTemplate)Resources["CollectionTemplate"];
-                CollectionsList.ItemsSource = null;
-                CollectionsBack.Visibility = Visibility.Collapsed;
-                CollectionsTitle.Text = string.Empty;
-                ShowEmpty(CollectionsEmpty, Strings.Get("CollectionsSignIn"));
-                return;
-            }
-
-            try
-            {
-                var me = await App.Client.GetMeAsync();
-                var page = await App.Client.GetCollectionsAsync(me.Id, 100);
-                _collections = page.Results ?? new List<V3Collection>();
-                ShowCollections();
-            }
-            catch (Exception ex)
-            {
-                RecordDebug("collections", ex);
-                ShowEmpty(CollectionsEmpty, ex);
-            }
+            CatalogOverlay.Visibility = Visibility.Collapsed;
         }
 
+        async void CatalogFilter_Changed(object sender, RoutedEventArgs e)
+        {
+            if (!_initialized) return;
+            await LoadCatalogAsync();
+        }
+
+        async void CatalogMore_Click(object sender, RoutedEventArgs e)
+        {
+            await LoadCatalogAsync(true);
+        }
         void ShowCollections()
         {
             _collectionsMode = true;
             CollectionsList.ItemTemplate = (DataTemplate)Resources["CollectionTemplate"];
-            CollectionsList.ItemsSource = _collections;
+            CollectionsList.ItemsSource = _collections == null ? null : _collections.Where(c => c != null && !c.IsSystem).ToList();
             CollectionsBack.Visibility = Visibility.Collapsed;
-            CollectionsTitle.Text = string.Empty;
+            CollectionsTitle.Text = Strings.Get("MyCollectionsHeader");
             ShowEmpty(CollectionsEmpty, _collections == null || _collections.Count == 0, Strings.Get("CollectionsEmpty.Text"));
         }
 
@@ -1316,7 +1367,7 @@ namespace LunaStore.App
 
         void UpdateHeaderUser(string name, string avatarUrl)
         {
-            HeaderUserName.Text = string.IsNullOrWhiteSpace(name) ? "Guest" : name;
+            HeaderUserName.Text = string.IsNullOrWhiteSpace(name) ? Strings.Get("GuestText") : name;
             if (!string.IsNullOrWhiteSpace(avatarUrl))
             {
                 HeaderAvatarBrush.ImageSource = new BitmapImage(new Uri(avatarUrl));
@@ -1353,6 +1404,8 @@ namespace LunaStore.App
                 ProfileAvatarBrush.ImageSource = null;
                 NotificationsButton.Visibility = Visibility.Collapsed;
                 NotificationsBadge.Visibility = Visibility.Collapsed;
+                _collections = null;
+                ShowCollections();
                 return;
             }
 
@@ -1402,6 +1455,20 @@ namespace LunaStore.App
                     ProfileAppsList.ItemsSource = null;
                 }
 
+                try
+                {
+                    var colPage = await App.Client.GetCollectionsAsync(me.Id, 100);
+                    _collections = (colPage.Results ?? new List<V3Collection>()).Where(c => c != null && !c.IsSystem).ToList();
+                    ShowCollections();
+                }
+                catch (Exception ex)
+                {
+                    _collections = new List<V3Collection>();
+                    RecordDebug("collections", ex);
+                    ShowCollections();
+                    ShowEmpty(CollectionsEmpty, ex);
+                }
+
                 SignedOut.Visibility = Visibility.Collapsed;
                 SignedIn.Visibility = Visibility.Visible;
             }
@@ -1429,7 +1496,6 @@ namespace LunaStore.App
                 LoginPassword.Password = string.Empty;
                 LoginTotp.Text = string.Empty;
                 await LoadProfileAsync();
-                await LoadCollectionsAsync();
                 NotificationPoller.Start();
                 _ = NotificationPoller.CheckAsync();
                 await ShowRateDialogAsync();
@@ -1493,7 +1559,6 @@ namespace LunaStore.App
             }
 
             await LoadProfileAsync();
-            ShowCollections();
         }
 
         async void ProfileRefresh_Click(object sender, RoutedEventArgs e)
@@ -1558,11 +1623,11 @@ namespace LunaStore.App
             try
             {
                 var result = await SelfUpdate.InstallDownloadedFileAsync(file, method, code, false);
-                await new ContentDialog { Title = Strings.Get("DownloadsTitle.Text"), Content = result, CloseButtonText = "OK" }.ShowAsync();
+                await new ContentDialog { Title = Strings.Get("DownloadsTitle.Text"), Content = result, CloseButtonText = Strings.Get("OkButtonText") }.ShowAsync();
             }
             catch (Exception ex)
             {
-                await new ContentDialog { Title = Strings.Get("DownloadsTitle.Text"), Content = ex.Message, CloseButtonText = "OK" }.ShowAsync();
+                await new ContentDialog { Title = Strings.Get("DownloadsTitle.Text"), Content = ex.Message, CloseButtonText = Strings.Get("OkButtonText") }.ShowAsync();
             }
             finally
             {
@@ -1746,8 +1811,8 @@ namespace LunaStore.App
                 {
                     Title = n.Title ?? string.Empty,
                     Content = n.Content ?? string.Empty,
-                    MetaLine = (n.CreatedAt.HasValue ? n.CreatedAt.Value.ToLocalTime().ToString("g") : string.Empty)
-                        + (n.ReadAt == null ? "  ·  " + Strings.Get("UnreadLabel") : string.Empty),
+                    MetaLine = (n.CreatedAt.HasValue ? App.FormatDateTime(n.CreatedAt.Value) : string.Empty)
+                        + (n.ReadAt == null ? "  \u00B7  " + Strings.Get("UnreadLabel") : string.Empty),
                     UnreadDotVisibility = n.ReadAt == null ? Visibility.Visible : Visibility.Collapsed,
                     ItemOpacity = n.ReadAt == null ? 1.0 : 0.75
                 }).ToList();
@@ -1761,7 +1826,7 @@ namespace LunaStore.App
                     maxPage = _notificationsPage - 1;
                 }
                 NotificationsPageText.Text = Strings.Get("PageLabel") + " " + _notificationsPage + " / " + maxPage
-                    + "  ·  " + Strings.Get("UnreadLabel") + ": " + page.UnreadCount;
+                    + "  \u00B7  " + Strings.Get("UnreadLabel") + ": " + page.UnreadCount;
                 NotificationsPrevButton.IsEnabled = _notificationsPage > 1;
                 NotificationsNextButton.IsEnabled = !string.IsNullOrEmpty(page.Next) || _notificationsPage < maxPage;
             }
@@ -1960,7 +2025,7 @@ namespace LunaStore.App
         async Task RefreshStorageAsync()
         {
             var bytes = await App.Downloads.GetManagedStorageBytesAsync();
-            StorageUsageText.Text = Strings.Get("StorageUsedText") + ": " + FormatSize(bytes);
+            StorageUsageText.Text = Strings.Get("StorageUsedText") + ": " + Ui.FormatSize(bytes);
             ClearCacheButton.IsEnabled = bytes > 0;
         }
 
@@ -1978,22 +2043,6 @@ namespace LunaStore.App
             Settings.LastDebug = line;
         }
 
-
-        static string FormatSize(long bytes)
-        {
-            if (bytes >= 1024L * 1024L)
-            {
-                return (bytes / 1024d / 1024d).ToString("0.0") + " MB";
-            }
-
-            if (bytes >= 1024)
-            {
-                return (bytes / 1024d).ToString("0.0") + " KB";
-            }
-
-            var b = (Settings.Language ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "B" : "Б";
-            return bytes + " " + b;
-        }
 
         static void ShowEmpty(TextBlock block, bool empty, string message)
         {

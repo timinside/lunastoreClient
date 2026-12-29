@@ -73,7 +73,7 @@ namespace LunaStore.App.Services
                 {
                     Title = Strings.Get("InstallMethod4"),
                     Content = panel,
-                    PrimaryButtonText = "OK",
+                    PrimaryButtonText = Strings.Get("OkButtonText"),
                     SecondaryButtonText = Strings.Get("CancelText")
                 };
                 if (await dlg.ShowAsync() != ContentDialogResult.Primary)
@@ -107,12 +107,21 @@ namespace LunaStore.App.Services
                     var baseText = string.IsNullOrWhiteSpace(store.Message) ? Strings.Get("RateLimitText") : store.Message;
                     if (store.RetryAfter.HasValue && store.RetryAfter.Value.TotalSeconds > 0)
                     {
-                        baseText += " " + Strings.Get("RateLimitRetryText") + " " + Math.Ceiling(store.RetryAfter.Value.TotalSeconds) + "s";
+                        var seconds = Math.Ceiling(store.RetryAfter.Value.TotalSeconds).ToString(App.UiCulture);
+                        baseText += " " + Strings.Get("RateLimitRetryText") + " " + seconds + " " + Strings.Get("SecondsShort");
                     }
                     return baseText;
                 }
             }
             return error == null ? string.Empty : error.Message;
+        }
+
+        public static string FormatSize(long bytes)
+        {
+            var culture = App.UiCulture;
+            if (bytes >= 1024 * 1024) return (bytes / 1024d / 1024d).ToString("0.#", culture) + " " + Strings.Get("SizeUnitMb");
+            if (bytes >= 1024) return (bytes / 1024d).ToString("0.#", culture) + " " + Strings.Get("SizeUnitKb");
+            return bytes.ToString(culture) + " " + Strings.Get("SizeUnitB");
         }
     }
 }

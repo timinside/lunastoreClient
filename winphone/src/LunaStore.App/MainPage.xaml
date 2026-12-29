@@ -91,102 +91,82 @@
         </Grid.RowDefinitions>
 
         <Grid Padding="12,8,12,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Button Click="Logo_Click" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,8,0" MinWidth="0" MinHeight="0">
-                <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" />
-            </Button>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="LunaStore" Style="{StaticResource SubtitleTextBlockStyle}" />
-                <TextBlock x:Name="VersionText" Margin="6,0,0,0" VerticalAlignment="Bottom" FontSize="12" Foreground="{ThemeResource MutedBrush}" />
-            </StackPanel>
-            <Button Grid.Column="2" x:Name="ProfileHeaderButton" Click="ProfileHeader_Click" Background="Transparent" BorderThickness="0" Padding="4,2">
-                <StackPanel Orientation="Horizontal">
-                    <Grid x:Name="HeaderAvatarGrid" Width="28" Height="28" Margin="0,0,6,0">
-                        <Ellipse Fill="{ThemeResource CardBrush}" />
-                        <Ellipse>
-                            <Ellipse.Fill>
-                                <ImageBrush x:Name="HeaderAvatarBrush" Stretch="UniformToFill" />
-                            </Ellipse.Fill>
-                        </Ellipse>
-                        <SymbolIcon x:Name="HeaderAvatarPlaceholder" Symbol="Contact" />
-                    </Grid>
-                    <TextBlock x:Name="HeaderUserName" Text="Guest" VerticalAlignment="Center" MaxWidth="120" TextTrimming="CharacterEllipsis" />
+            <Grid x:Name="NormalHeaderPanel">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Click="Logo_Click" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,8,0" MinWidth="0" MinHeight="0">
+                    <Image Width="24" Height="24" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" />
+                </Button>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="LunaStore" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="VersionText" Margin="6,0,0,0" VerticalAlignment="Bottom" FontSize="12" Foreground="{ThemeResource MutedBrush}" />
                 </StackPanel>
-            </Button>
-            <Button Grid.Column="3" x:Name="NotificationsButton" Click="Notifications_Click" Background="Transparent" BorderThickness="0" Visibility="Collapsed">
-                <Grid>
-                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA8F;" FontSize="18" VerticalAlignment="Center" />
-                    <Border x:Name="NotificationsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
-                        <TextBlock x:Name="NotificationsBadgeText" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,3,1" />
-                    </Border>
-                </Grid>
-            </Button>
-            <Button Grid.Column="4" x:Name="SettingsHeaderButton" Click="SettingsHeader_Click" Background="Transparent" BorderThickness="0">
-                <SymbolIcon Symbol="Setting" />
-            </Button>
-            <Button Grid.Column="5" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0">
-                <SymbolIcon Symbol="Refresh" />
-            </Button>
-            <Button Grid.Column="6" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0">
-                <Grid>
-                    <SymbolIcon Symbol="Download" />
-                    <Border x:Name="DownloadsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
-                        <TextBlock x:Name="DownloadsBadgeText" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,3,1" />
-                    </Border>
-                </Grid>
-            </Button>
-        </Grid>
-        <Pivot x:Name="Tabs" Grid.Row="1" SelectionChanged="Tabs_SelectionChanged">
-            <PivotItem x:Uid="HomeTab">
-                <ScrollViewer>
-                    <StackPanel Margin="12,8">
-                        <TextBlock x:Uid="WelcomeTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
-                        <TextBlock x:Uid="WelcomeText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,4,0,12" />
-                        <TextBlock x:Uid="QuickCategoriesHeader" Margin="0,0,0,4" Foreground="{ThemeResource MutedBrush}" />
-                        <local:WrapPanel x:Name="HomeCategoriesPanel" Margin="0,0,0,12" />
-                        <TextBlock x:Uid="AppOfDayHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,0,0,8" />
-                        <Grid x:Name="AppOfDayCard" Style="{StaticResource CardStyle}" Tapped="AppOfDay_Tapped">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <Image x:Name="AppOfDayIcon" Width="64" Height="64" Stretch="Uniform" />
-                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                                <TextBlock x:Name="AppOfDayTitle" Style="{StaticResource BodyTextBlockStyle}" />
-                                <TextBlock x:Name="AppOfDaySlogan" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
-                            </StackPanel>
+                <Button Grid.Column="2" x:Name="SearchHeaderButton" Click="SearchHeader_Click" Background="Transparent" BorderThickness="0" Padding="6,2" MinWidth="0" VerticalAlignment="Center">
+                    <SymbolIcon Symbol="Find" />
+                </Button>
+                <Button Grid.Column="3" x:Name="ProfileHeaderButton" Click="ProfileHeader_Click" Background="Transparent" BorderThickness="0" Padding="4,2" MinWidth="0">
+                    <StackPanel Orientation="Horizontal">
+                        <Grid x:Name="HeaderAvatarGrid" Width="28" Height="28" Margin="0,0,6,0">
+                            <Ellipse Fill="{ThemeResource CardBrush}" />
+                            <Ellipse>
+                                <Ellipse.Fill>
+                                    <ImageBrush x:Name="HeaderAvatarBrush" Stretch="UniformToFill" />
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <SymbolIcon x:Name="HeaderAvatarPlaceholder" Symbol="Contact" />
                         </Grid>
-                        <TextBlock x:Uid="EditorsChoiceHeader" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,16,0,8" />
-                        <ListView x:Name="HomeList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" SelectionMode="None">
-                            <ListView.ItemContainerStyle>
-                                <Style TargetType="ListViewItem">
-                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
-                                </Style>
-                            </ListView.ItemContainerStyle>
-                        </ListView>
+                        <TextBlock x:Name="HeaderUserName" VerticalAlignment="Center" MaxWidth="88" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
-                </ScrollViewer>
-            </PivotItem>
-            <PivotItem x:Uid="CatalogTab">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
-                        <CheckBox x:Name="CatalogFreeOnlyCheck" x:Uid="CatalogFreeOnlyCheck" Checked="CatalogFilter_Changed" Unchecked="CatalogFilter_Changed" />
-                    </StackPanel>
-                    <ListView Grid.Row="1" x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
+                </Button>
+                <Button Grid.Column="4" x:Name="NotificationsButton" Click="Notifications_Click" Background="Transparent" BorderThickness="0" Padding="6,2" MinWidth="0" Visibility="Collapsed">
+                    <Grid>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA8F;" FontSize="18" VerticalAlignment="Center" />
+                        <Border x:Name="NotificationsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
+                            <TextBlock x:Name="NotificationsBadgeText" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,3,1" />
+                        </Border>
+                    </Grid>
+                </Button>
+                <Button Grid.Column="5" x:Name="SettingsHeaderButton" Click="SettingsHeader_Click" Background="Transparent" BorderThickness="0" Padding="6,2" MinWidth="0">
+                    <SymbolIcon Symbol="Setting" />
+                </Button>
+                <Button Grid.Column="6" x:Name="RefreshTabButton" Click="RefreshTab_Click" Background="Transparent" BorderThickness="0" Padding="6,2" MinWidth="0">
+                    <SymbolIcon Symbol="Refresh" />
+                </Button>
+                <Button Grid.Column="7" x:Name="DownloadsButton" Click="Downloads_Click" Background="Transparent" BorderThickness="0" Padding="6,2" MinWidth="0">
+                    <Grid>
+                        <SymbolIcon Symbol="Download" />
+                        <Border x:Name="DownloadsBadge" Background="{ThemeResource SystemControlBackgroundAccentBrush}" CornerRadius="8" MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed">
+                            <TextBlock x:Name="DownloadsBadgeText" Foreground="White" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,3,1" />
+                        </Border>
+                    </Grid>
+                </Button>
+            </Grid>
+            <Grid x:Name="SearchHeaderPanel" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="HeaderSearchInput" x:Uid="HeaderSearchBox" VerticalAlignment="Center" TextChanged="HeaderSearchInput_TextChanged" KeyDown="HeaderSearchInput_KeyDown" />
+                <Button Grid.Column="1" x:Name="SearchHeaderCloseButton" Click="SearchHeaderClose_Click" Background="Transparent" BorderThickness="0" Padding="6,2" MinWidth="0" Margin="6,0,0,0" VerticalAlignment="Center">
+                    <SymbolIcon Symbol="Cancel" />
+                </Button>
+            </Grid>
+        </Grid>
+        <Grid x:Name="HomeRoot" Grid.Row="1">
+            <ScrollViewer>
+                <StackPanel Margin="12,8,12,24">
+                    <TextBlock x:Uid="WelcomeTitle" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="WelcomeText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,4,0,12" />
+                    <StackPanel x:Name="HomeCategoriesPanel" Margin="0,0,0,12" />
+                    <ListView x:Name="HomeList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}" SelectionMode="None">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -194,74 +174,76 @@
                             </Style>
                         </ListView.ItemContainerStyle>
                     </ListView>
-                    <TextBlock Grid.Row="1" x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-                    <Button Grid.Row="2" x:Name="CatalogMoreButton" x:Uid="CatalogMoreButton" HorizontalAlignment="Center" Margin="0,4,0,12" Visibility="Collapsed" Click="CatalogMore_Click" />
-                    <ProgressRing Grid.Row="1" x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
-                </Grid>
-            </PivotItem>
+                    <TextBlock x:Uid="HomeEndText" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Margin="0,16,0,8" HorizontalAlignment="Center" TextAlignment="Center" />
+                    <Button x:Name="OpenCatalogButton" x:Uid="OpenCatalogButton" HorizontalAlignment="Stretch" Click="OpenCatalog_Click" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
 
-            <PivotItem x:Uid="SearchTab">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Margin="12,8,12,0">
-                        <TextBox x:Uid="SearchBox" x:Name="SearchInput" MinWidth="220" KeyDown="SearchInput_KeyDown" TextChanged="SearchInput_TextChanged" />
-                        <Button x:Uid="SearchButton" Margin="8,0,0,0" Click="Search_Click" />
-                    </StackPanel>
-                    <StackPanel Grid.Row="1" Margin="12,8">
-                        <ListView x:Name="SuggestionsList" MaxHeight="120" IsItemClickEnabled="True" ItemClick="SuggestionsList_ItemClick" Visibility="Collapsed">
-                            <ListView.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" Margin="0,4">
-                                        <Image Width="28" Height="28" Source="{Binding IconUrl}" Stretch="UniformToFill" />
-                                        <TextBlock Text="{Binding Title}" Margin="8,0,0,0" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
-                    </StackPanel>
-                                        <ListView Grid.Row="2" x:Name="SearchList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
-                        <ListView.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                <Setter Property="HorizontalAlignment" Value="Stretch" />
-                            </Style>
-                        </ListView.ItemContainerStyle>
-                    </ListView>
-                    <TextBlock Grid.Row="2" x:Name="SearchEmpty" x:Uid="SearchEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-                    <Button Grid.Row="3" x:Name="SearchMoreButton" x:Uid="SearchMoreButton" HorizontalAlignment="Center" Margin="0,4,0,12" Visibility="Collapsed" Click="SearchMore_Click" />
-                </Grid>
-            </PivotItem>
+        <Grid x:Name="CatalogOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Padding="12,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button Click="CatalogClose_Click" Background="Transparent" BorderThickness="0">
+                    <SymbolIcon Symbol="Back" />
+                </Button>
+                <TextBlock Grid.Column="1" x:Uid="CatalogTitle" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </Grid>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="12,0,12,0">
+                <CheckBox x:Name="CatalogFreeOnlyCheck" x:Uid="CatalogFreeOnlyCheck" Checked="CatalogFilter_Changed" Unchecked="CatalogFilter_Changed" />
+            </StackPanel>
+            <ListView Grid.Row="2" x:Name="CatalogList" IsItemClickEnabled="True" ItemClick="OnAppClick" ItemTemplate="{StaticResource AppTemplate}">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+            <TextBlock Grid.Row="2" x:Name="CatalogEmpty" x:Uid="CatalogEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+            <ProgressRing Grid.Row="2" x:Name="CatalogRing" IsActive="False" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,24,0,0" />
+            <Button Grid.Row="3" x:Name="CatalogMoreButton" x:Uid="CatalogMoreButton" HorizontalAlignment="Center" Margin="0,4,0,12" Visibility="Collapsed" Click="CatalogMore_Click" />
+        </Grid>
 
-            <PivotItem x:Uid="CollectionsTab">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-                    <StackPanel Margin="12,8">
-                        <StackPanel Orientation="Horizontal">
-                            <Button x:Name="CollectionsBack" Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Visibility="Collapsed" Click="CollectionsBack_Click" />
-                            <TextBlock x:Name="CollectionsTitle" Margin="8,0,0,0" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </StackPanel>
-                                        <ListView Grid.Row="1" x:Name="CollectionsList" IsItemClickEnabled="True" ItemClick="OnCollectionClick" ItemTemplate="{StaticResource AppTemplate}">
-                        <ListView.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                <Setter Property="HorizontalAlignment" Value="Stretch" />
-                            </Style>
-                        </ListView.ItemContainerStyle>
-                    </ListView>
-                    <TextBlock Grid.Row="1" x:Name="CollectionsEmpty" x:Uid="CollectionsEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-                </Grid>
-            </PivotItem>
-
-        </Pivot>
+        <Grid x:Name="SearchPreviewPanel" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Top" HorizontalAlignment="Stretch" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,4">
+            <StackPanel>
+                <ProgressRing x:Name="SearchPreviewRing" Width="32" Height="32" IsActive="False" Margin="0,10" HorizontalAlignment="Center" Visibility="Collapsed" />
+                <TextBlock x:Name="SearchPreviewStatus" Margin="16,12" TextWrapping="Wrap" Foreground="{ThemeResource MutedBrush}" Visibility="Collapsed" HorizontalAlignment="Center" TextAlignment="Center" />
+                <ListView x:Name="SearchPreviewList" IsItemClickEnabled="True" ItemClick="SearchPreviewList_ItemClick" SelectionMode="None" Padding="0">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="12,8" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Image Width="40" Height="40" Source="{Binding IconUrl}" Stretch="Uniform" />
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="{Binding Slogan}" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource MutedBrush}" Style="{StaticResource CaptionTextBlockStyle}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <Button x:Name="SearchPreviewMoreButton" x:Uid="SearchPreviewMore" Click="SearchPreviewMore_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Margin="8,0,8,0" Visibility="Collapsed" Foreground="{ThemeResource SystemControlForegroundAccentBrush}" />
+            </StackPanel>
+        </Grid>
 
         <Grid x:Name="HealthErrorOverlay" Grid.Row="1" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
@@ -337,6 +319,23 @@
                                     </DataTemplate>
                                 </ListView.ItemTemplate>
                             </ListView>
+                            <Grid Margin="0,16,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="CollectionsBack" Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" Visibility="Collapsed" Click="CollectionsBack_Click" Margin="0,0,8,0" Padding="6,2" MinWidth="0" VerticalAlignment="Center" />
+                                <TextBlock x:Name="CollectionsTitle" Grid.Column="1" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </Grid>
+                            <ListView x:Name="CollectionsList" IsItemClickEnabled="True" ItemClick="OnCollectionClick" ItemTemplate="{StaticResource CollectionTemplate}" SelectionMode="None">
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                            </ListView>
+                            <TextBlock x:Name="CollectionsEmpty" x:Uid="CollectionsEmpty" Visibility="Collapsed" Margin="0,8" Foreground="{ThemeResource MutedBrush}" TextWrapping="Wrap" />
                         </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
@@ -617,10 +616,11 @@
             </ScrollViewer>
         </Grid>
         <Grid x:Name="SplashOverlay" Grid.RowSpan="2" Background="#4A4A9A" Visibility="Visible">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
                 <Image Width="96" Height="96" Source="ms-appx:///Assets/logo.png" Stretch="Uniform" />
-                <ProgressRing IsActive="True" Width="48" Height="48" Margin="0,24,0,0" Foreground="White" />
-                <TextBlock x:Name="SplashStatusText" Margin="0,12,0,0" Foreground="#CCFFFFFF" HorizontalAlignment="Center" TextAlignment="Center" />
+                <ProgressRing x:Name="SplashRing" IsActive="True" Width="48" Height="48" Margin="0,24,0,0" Foreground="White" />
+                <TextBlock x:Name="SplashStatusText" Margin="0,12,0,0" Foreground="#CCFFFFFF" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+                <Button x:Name="SplashExitButton" Margin="0,16,0,0" HorizontalAlignment="Center" Visibility="Collapsed" Click="SplashExit_Click" />
             </StackPanel>
         </Grid>
     </Grid>

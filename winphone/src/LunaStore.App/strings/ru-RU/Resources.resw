@@ -15,7 +15,7 @@
   <data name="CollectionsEmpty.Text" xml:space="preserve"><value>Коллекций нет</value></data>
   <data name="CollectionsSignIn" xml:space="preserve"><value>Войдите в профиль, чтобы открыть коллекции</value></data>
   <data name="ProfileTab.Header" xml:space="preserve"><value>Профиль</value></data>
-  <data name="ProfileGuest.Text" xml:space="preserve"><value>Войдите, чтобы ставить лайки и собирать коллекции.</value></data>
+  <data name="ProfileGuest.Text" xml:space="preserve"><value>Войдите, чтобы сохранять приложения и собирать коллекции.</value></data>
   <data name="UsernameBox.PlaceholderText" xml:space="preserve"><value>Логин</value></data>
   <data name="PasswordBox.PlaceholderText" xml:space="preserve"><value>Пароль</value></data>
   <data name="TotpBox.PlaceholderText" xml:space="preserve"><value>Код двухфакторной проверки</value></data>
@@ -32,7 +32,7 @@
   <data name="LangUk" xml:space="preserve"><value>Українська</value></data>
   <data name="LangBe" xml:space="preserve"><value>Беларуская</value></data>
   <data name="LangKk" xml:space="preserve"><value>Қазақша</value></data>
-  <data name="RestartHint.Text" xml:space="preserve"><value>Смена языка применится после перезапуска приложения.</value></data>
+  <data name="RestartHint.Text" xml:space="preserve"><value>Язык интерфейса переключается сразу, без перезапуска приложения.</value></data>
   <data name="AboutText.Text" xml:space="preserve"><value>LunaStore для Windows 10 Mobile. Каталог приложений, сборки и загрузки LunaStore.</value></data>
   <data name="LoginRequired" xml:space="preserve"><value>Укажите логин и пароль</value></data>
   <data name="InstallButton.Content" xml:space="preserve"><value>Скачать</value></data>
@@ -233,8 +233,6 @@
   <data name="SettingsGroupUpdates.Text" xml:space="preserve"><value>Обновления и уведомления</value></data>
   <data name="ServerResetButton.Content" xml:space="preserve"><value>По умолчанию</value></data>
   <data name="ServerInvalidText" xml:space="preserve"><value>Неверный адрес сервера</value></data>
-
-
   <data name="SelfAppPageText" xml:space="preserve"><value>Вы просматриваете страницу клиента, которого вы используете
 Установлена последняя версия клиента</value></data>
   <data name="SelfAppUpdateText" xml:space="preserve"><value>Обновить клиент</value></data>
@@ -281,5 +279,37 @@
   <data name="ReviewSortRatingDesc" xml:space="preserve"><value>Сначала высокие оценки</value></data>
   <data name="ReviewSortRatingAsc" xml:space="preserve"><value>Сначала низкие оценки</value></data>
   <data name="ReviewFilterAllRatings" xml:space="preserve"><value>Все оценки</value></data>
+  <data name="OkButtonText" xml:space="preserve"><value>ОК</value></data>
+  <data name="GuestText" xml:space="preserve"><value>Гость</value></data>
+  <data name="ChooseLanguageTitle" xml:space="preserve"><value>Выберите язык интерфейса</value></data>
+  <data name="HeaderSearchBox.PlaceholderText" xml:space="preserve"><value>Поиск приложений</value></data>
+  <data name="SearchPreviewMore.Content" xml:space="preserve"><value>Показать больше</value></data>
+  <data name="SearchResultsTitle" xml:space="preserve"><value>Результаты поиска</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>LunaStore для Windows 10 Mobile. Каталог приложений, сборки и загрузки LunaStore.</value></data>
+  <data name="SizeUnitB" xml:space="preserve"><value>Б</value></data>
+  <data name="SizeUnitKb" xml:space="preserve"><value>КБ</value></data>
+  <data name="SizeUnitMb" xml:space="preserve"><value>МБ</value></data>
+  <data name="DownloadProgressOfFormat" xml:space="preserve"><value>{0}% из {1}</value></data>
+  <data name="InstallMissingDependenciesFormat" xml:space="preserve"><value>Ошибка установки: в системе не установлены следующие компоненты: {0}.</value></data>
+  <data name="InstallFailedText" xml:space="preserve"><value>Ошибка установки.</value></data>
+  <data name="SecondsShort" xml:space="preserve"><value>с</value></data>
+  <data name="LanguageAllText" xml:space="preserve"><value>Все языки</value></data>
+  <data name="MyCollectionsHeader.Text" xml:space="preserve"><value>Мои коллекции</value></data>
+  <data name="TileDownloading" xml:space="preserve"><value>Загрузка приложений</value></data>
+  <data name="TileMoreWaitingFormat" xml:space="preserve"><value>Ещё в очереди: {0}</value></data>
+  <data name="TileDownloadActive" xml:space="preserve"><value>Идёт загрузка</value></data>
+  <data name="TileUpdatesFormat" xml:space="preserve"><value>Обновлений: {0}</value></data>
+  <data name="TileOpenApp" xml:space="preserve"><value>Откройте LunaStore</value></data>
+  <data name="TileCheckedFormat" xml:space="preserve"><value>Проверено: {0}</value></data>
+  <data name="TileUpToDate" xml:space="preserve"><value>Все приложения обновлены</value></data>
+  <data name="HomeEndText.Text" xml:space="preserve"><value>На этом пока всё. Откройте каталог, чтобы увидеть больше приложений.</value></data>
+  <data name="OpenCatalogButton.Content" xml:space="preserve"><value>Открыть каталог</value></data>
+  <data name="CatalogTitle.Text" xml:space="preserve"><value>Каталог</value></data>
+  <data name="FirstRunRestartText" xml:space="preserve"><value>Обновление установлено. Перезапустите приложение для применения.</value></data>
+  <data name="MarkdownNoteLabel" xml:space="preserve"><value>Примечание</value></data>
+  <data name="MarkdownTipLabel" xml:space="preserve"><value>Совет</value></data>
+  <data name="MarkdownImportantLabel" xml:space="preserve"><value>Важно</value></data>
+  <data name="MarkdownWarningLabel" xml:space="preserve"><value>Предупреждение</value></data>
+  <data name="MarkdownCautionLabel" xml:space="preserve"><value>Осторожно</value></data>
+  <data name="InstalledOnDeviceText" xml:space="preserve"><value>Установлено на устройстве</value></data>
 </root>
-

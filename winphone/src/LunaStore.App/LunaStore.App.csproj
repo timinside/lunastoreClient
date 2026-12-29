@@ -65,6 +65,9 @@
     <Compile Include="AppDetailPage.xaml.cs">
       <DependentUpon>AppDetailPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="SearchResultsPage.xaml.cs">
+      <DependentUpon>SearchResultsPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Services\VaultTokenStore.cs" />
     <Compile Include="Services\Settings.cs" />
     <Compile Include="Services\Downloads.cs" />
@@ -97,6 +100,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="AppDetailPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="SearchResultsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

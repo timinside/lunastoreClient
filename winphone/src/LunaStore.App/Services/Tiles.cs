@@ -84,30 +84,28 @@ namespace LunaStore.App.Services
                 updater.EnableNotificationQueue(false);
                 updater.Clear();
 
-                var lang = (Settings.Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name ?? string.Empty).StartsWith("en", StringComparison.OrdinalIgnoreCase);
                 var line1 = string.Empty;
                 var line2 = string.Empty;
 
                 if (queueActive)
                 {
-                    line1 = lang ? "Downloading..." : "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430...";
+                    line1 = Strings.Get("TileDownloading");
                     line2 = queueWaiting > 0
-                        ? (lang ? (queueWaiting + " more waiting") : ("\u0415\u0449\u0451 \u0432 \u043E\u0447\u0435\u0440\u0435\u0434\u0438: " + queueWaiting))
-                        : (lang ? "Current download is active" : "\u0418\u0434\u0451\u0442 \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430");
+                        ? string.Format(App.UiCulture, Strings.Get("TileMoreWaitingFormat"), queueWaiting)
+                        : (!string.IsNullOrWhiteSpace(queueTitle) ? queueTitle : Strings.Get("TileDownloadActive"));
                 }
                 else if (updatesCount > 0)
                 {
-                    line1 = lang ? ("Updates: " + updatesCount) : ("\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F: " + updatesCount);
-                    line2 = lang ? "Open LunaStore" : "\u041E\u0442\u043A\u0440\u043E\u0439 LunaStore";
+                    line1 = string.Format(App.UiCulture, Strings.Get("TileUpdatesFormat"), updatesCount);
+                    line2 = Strings.Get("TileOpenApp");
                 }
                 else
                 {
-                    line1 = lang ? "LunaStore" : "LunaStore";
+                    line1 = "LunaStore";
                     line2 = lastCheck.HasValue
-                        ? ((lang ? "Checked: " : "\u041F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E: ") + FormatTime(lastCheck.Value))
-                        : (lang ? "Everything is up to date" : "\u0412\u0441\u0451 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u043E");
+                        ? string.Format(App.UiCulture, Strings.Get("TileCheckedFormat"), App.FormatDateTime(lastCheck.Value))
+                        : Strings.Get("TileUpToDate");
                 }
-
                 var doc = new XmlDocument();
                 doc.LoadXml(BuildCard(line1, line2));
                 var n = new TileNotification(doc);
@@ -154,15 +152,6 @@ namespace LunaStore.App.Services
                 + "<text hint-style=\"captionSubtle\" hint-wrap=\"true\">" + l2 + "</text>"
                 + "</binding>"
                 + "</visual></tile>";
-        }
-
-        static string FormatTime(DateTimeOffset value)
-        {
-            var dt = value.ToLocalTime();
-            var f = Settings.TimeFormat ?? "system";
-            if (f == "24") return dt.ToString("dd.MM.yyyy HH:mm");
-            if (f == "12") return dt.ToString("dd.MM.yyyy h:mm tt", System.Globalization.CultureInfo.InvariantCulture);
-            return dt.ToString("g");
         }
 
         static string Safe(string value)

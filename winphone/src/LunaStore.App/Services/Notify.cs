@@ -32,7 +32,7 @@ namespace LunaStore.App.Services
             {
                 var t = WebUtility.HtmlEncode(title ?? string.Empty);
                 var b = WebUtility.HtmlEncode(body ?? string.Empty);
-                var r = WebUtility.HtmlEncode(readLabel ?? "Read");
+                var r = WebUtility.HtmlEncode(string.IsNullOrEmpty(readLabel) ? Strings.Get("NotificationReadAction") : readLabel);
                 var xml = new XmlDocument();
                 xml.LoadXml("<toast launch=\"notif:" + id + "\"><visual><binding template=\"ToastGeneric\"><text>" + t + "</text><text>" + b + "</text></binding></visual><actions><action activationType=\"foreground\" arguments=\"notif-read:" + id + "\" content=\"" + r + "\"/></actions></toast>");
                 var toast = new ToastNotification(xml) { Tag = "n" + id, Group = "lunastore" };
