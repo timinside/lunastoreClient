@@ -104,7 +104,7 @@ namespace LunaStore.App
         {
             try
             {
-                Windows.ApplicationModel.Resources.ResourceContext.SetGlobalQualifierValue("Language", tag);
+                Windows.ApplicationModel.Resources.Core.ResourceContext.SetGlobalQualifierValue("Language", tag);
             }
             catch { }
         }

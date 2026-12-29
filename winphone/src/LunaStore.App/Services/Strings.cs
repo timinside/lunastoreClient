@@ -88,7 +88,7 @@ namespace LunaStore.App.Services
                     var nr = map.GetValue(candidate, ctx);
                     if (nr != null)
                     {
-                        var value = nr.Resolve(ctx).ValueAsString;
+                        var value = nr.ValueAsString;
                         if (!string.IsNullOrEmpty(value)) return value;
                     }
                 }

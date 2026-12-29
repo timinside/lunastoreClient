@@ -36,6 +36,8 @@ namespace LunaStore.App
         internal static bool ReopenSettingsOnNextMain;
         bool _docsReady;
         long _appOfDayId;
+        List<V3Application> _catalogItems = new List<V3Application>();
+
         int _catalogOffset;
         const int CatalogPageSize = 50;
         bool _catalogLoading;
@@ -184,7 +186,8 @@ namespace LunaStore.App
         {
             if (string.IsNullOrWhiteSpace(link)) return App.DocsBaseUrl;
             if (link.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || link.StartsWith("https://", StringComparison.OrdinalIgnoreCase)) return link;
-            var origin = new Uri(App.DocsBaseUrl).GetLeftPart(UriPartial.Authority);
+            var baseUri = new Uri(App.DocsBaseUrl);
+            var origin = baseUri.GetComponents(UriComponents.SchemeAndServer, UriFormat.UriEscaped);
             return origin + (link.StartsWith("/", StringComparison.Ordinal) ? link : "/" + link);
         }
 
@@ -874,6 +877,28 @@ namespace LunaStore.App
             SyncPlatform(platform);
             await LoadCatalogAsync();
             await LoadHomeAsync();
+        }
+
+
+
+        string GetSelectedPlatform()
+
+        {
+
+            return Settings.Platform;
+
+        }
+
+
+
+        static List<V3Application> Visible(IEnumerable<V3Application> apps)
+
+        {
+
+            if (apps == null) return new List<V3Application>();
+
+            return apps.Where(a => a != null && a.Id != SelfUpdate.AppId).ToList();
+
         }
 
         async Task LoadCatalogAsync(bool append = false)
