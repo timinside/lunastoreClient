@@ -295,6 +295,23 @@ namespace LunaStore.App
             }
         }
 
+        async Task ShowLanguageApplyScreenAsync(string lang)
+        {
+            Settings.LanguageChosen = true;
+            App.ApplyLanguage(lang, false);
+            SplashOverlay.Visibility = Visibility.Visible;
+            SplashRing.IsActive = true;
+            SplashRing.Visibility = Visibility.Visible;
+            SplashExitButton.Visibility = Visibility.Collapsed;
+            SplashStatusText.Text = Strings.Get("SelfUpdateInstalling");
+            await Task.Delay(3000);
+            SplashRing.IsActive = false;
+            SplashRing.Visibility = Visibility.Collapsed;
+            SplashStatusText.Text = Strings.Get("FirstRunRestartText");
+            SplashExitButton.Content = Strings.Get("HealthExitButton.Content");
+            SplashExitButton.Visibility = Visibility.Visible;
+        }
+
         async Task<bool> EnsureLanguageChosenAsync()
         {
             if (Settings.LanguageChosen) return false;
@@ -323,19 +340,7 @@ namespace LunaStore.App
             {
                 if (rb.IsChecked == true) { lang = (string)rb.Tag; break; }
             }
-            Settings.LanguageChosen = true;
-            App.ApplyLanguage(lang, false);
-            SplashOverlay.Visibility = Visibility.Visible;
-            SplashRing.IsActive = true;
-            SplashRing.Visibility = Visibility.Visible;
-            SplashExitButton.Visibility = Visibility.Collapsed;
-            SplashStatusText.Text = Strings.Get("SelfUpdateInstalling");
-            await Task.Delay(3000);
-            SplashRing.IsActive = false;
-            SplashRing.Visibility = Visibility.Collapsed;
-            SplashStatusText.Text = Strings.Get("FirstRunRestartText");
-            SplashExitButton.Content = Strings.Get("HealthExitButton.Content");
-            SplashExitButton.Visibility = Visibility.Visible;
+            await ShowLanguageApplyScreenAsync(lang);
             return true;
         }
 
@@ -627,7 +632,7 @@ namespace LunaStore.App
 
         static ComboBoxItem Item(string tag, string text) => new ComboBoxItem { Tag = tag, Content = text };
 
-        void LanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        async void LanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (!_languageReady || !(LanguageBox.SelectedItem is ComboBoxItem item))
             {
@@ -636,8 +641,10 @@ namespace LunaStore.App
 
             var tag = item.Tag as string;
             if (string.IsNullOrWhiteSpace(tag)) return;
-            ReopenSettingsOnNextMain = true;
-            App.ApplyLanguage(tag, true);
+            if (string.Equals(Settings.Language, tag, StringComparison.OrdinalIgnoreCase)) return;
+            SettingsOverlay.Visibility = Visibility.Collapsed;
+            ProfileOverlay.Visibility = Visibility.Collapsed;
+            await ShowLanguageApplyScreenAsync(tag);
         }
 
         void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
